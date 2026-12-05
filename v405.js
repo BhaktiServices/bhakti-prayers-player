@@ -13,7 +13,7 @@
   var HQ={"de":"Aufnahme Prabhus","en":"Recording Prabhus","fr":"Enregistrement Prabhus","es":"Grabación Prabhus","ru":"Запись Prabhus","hi":"रिकॉर्डिंग Prabhus","pt":"Gravação Prabhus"};
   function lg(){ return (typeof lang!=="undefined"&&B[lang])?lang:"en"; }
   function key(id){ return "bpp-prabhus-"+id; }
-  function on(id){ try{ return localStorage.getItem(key(id))==="prabhus"; }catch(e){ return false; } }
+  function on(id){ return true; } /* [Grok-Bot] V5.39+: Mtj-Aufnahme entfernt, nur noch Rec: Pbj */
   function marks(o){ return M.map(function(x){ return x==null?null:Math.round((x+o)*10)/10; }); }
   function seq(o){ var s=[]; M.forEach(function(x,k){ if(x!=null) s.push([Math.round((x+o)*10)/10,k]); }); return s; }
   var R={audio:F, audioAlt:["https://cdn.jsdelivr.net/gh/BhaktiServices/bhakti-prayers-player@main/"+F], youtube:YT, youtubeStart:S,
@@ -30,7 +30,7 @@
     try{ localStorage.setItem(key(id),on(id)?"alt":"prabhus"); }catch(e){}
     var was=false; try{ was=(typeof isPlaying==="function")&&isPlaying(); }catch(e){}
     try{ play(PRAYERS.indexOf(c),true,was); }catch(e){} paint(); }
-  function paint(){ return; /* [Grok.com] Button von v415 */  var c=cur(), b=document.getElementById("bppRec405");
+  function paint(){ var b=document.getElementById("bppRec405"); if(b) b.style.display="none"; return; /* [Grok-Bot] kein Rec-Umschalter mehr (nur Pbj) */  var c=cur(), b2=document.getElementById("bppRec405");
     if(!b){ var now=document.getElementById("now"); if(!now) return;
       b=document.createElement("button"); b.type="button"; b.id="bppRec405"; b.style.cssText="display:none;margin:4px 0 6px;font-size:.85rem;padding:4px 10px";
       b.addEventListener("click",function(e){ e.stopPropagation(); sw(); }); now.parentNode.insertBefore(b,now.nextSibling); }

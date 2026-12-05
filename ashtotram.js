@@ -119,7 +119,7 @@
     P.zeilen=zeilen;
     P.titel=P.titel||"Paramahamsa Śrī Svāmī Vishwananda Aṣṭottaram";
   }
-  P.audio=P.audio||"audio/ashtotram.mp3";
+  P.audio=P.audio||"audio/ashtotram-prabhus.mp3"; /* [Grok-Bot] nur noch Pbj */
   P.preferFile=true;
   /* [Grok.com] Abend: dieselben 108 Namen, eigene Folge nach dem Abend-Guru-Stotram */
   var E=PRAYERS.find(function(p){ return p.id==="ashtotram-abend"; });

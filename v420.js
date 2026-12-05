@@ -14,7 +14,7 @@ window.BPP_BUILD="4.20"; window.BPP_SHOW="4.20";
   function nowT(){ try{ return (typeof ytOn!=="undefined"&&ytOn)?(typeof ytTime==="number"?ytTime:0):(a().currentTime||0); }catch(e){ return 0; } }
   function rateOf(id){ try{ var m=JSON.parse(ls("bpp-rate")||"{}")||{}; return typeof m[id]==="number"?m[id]:1; }catch(e){ return 1; } }
   function hasSpn(){ var b=document.getElementById("bppRec402"); return !!(b&&b.style.display!=="none"); }
-  function recOf(id){ if(ls("bpp-spn-"+id)==="spn"&&hasSpn()) return "spn"; if(RECS[id]) return ls(recKey(id))==="prabhus"?"pbj":"mtj"; return hasSpn()?"mtj":""; }
+  function recOf(id){ if(ls("bpp-spn-"+id)==="spn"&&hasSpn()) return "spn"; if(id==="ashtotram"||id==="ashtotram-abend") return "pbj"; if(RECS[id]) return ls(recKey(id))==="prabhus"?"pbj":"mtj"; return hasSpn()?"mtj":""; }
   function link(){
     var P=cur(), u=location.origin+location.pathname; if(!P) return u;
     var q=new URLSearchParams(); q.set("p",P.id);
@@ -42,7 +42,7 @@ window.BPP_BUILD="4.20"; window.BPP_SHOW="4.20";
   var q=new URLSearchParams(location.search), pid=q.get("p"); if(!pid) return;
   var rec=(q.get("rec")||"").toLowerCase();
   if(rec==="pbj"||rec==="mtj"||rec==="spn"){
-    if(RECS[pid]) ls(recKey(pid), rec==="pbj"?"prabhus":(pid==="guru-stotram"?"frau":"alt"));
+    if(RECS[pid]) ls(recKey(pid), (rec==="pbj"||pid==="ashtotram"||pid==="ashtotram-abend")?"prabhus":(pid==="guru-stotram"?"frau":"alt"));
     ls("bpp-spn-"+pid, rec==="spn"?"spn":"alt"); }
   var rpq=(q.get("rep")||"").toLowerCase(); if(/^(str|one|list|all|off)$/.test(rpq)) ls("bpp-rep435",rpq); /* [Grok-Bot] V4.35 */
   var c=parseInt(q.get("cols"),10); if(c>=1&&c<=3) ls("bpp-cols",String(c));

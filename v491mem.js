@@ -12,6 +12,7 @@ window.BPP_BUILD="4.91"; window.BPP_SHOW="4.91";
   function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
   function recOf(id){
     if(ls("bpp-spn-"+id)==="spn") return "spn";
+    if(id==="ashtotram"||id==="ashtotram-abend") return "pbj";
     if(RECS[id]) return ls(id==="guru-stotram"?"bpp-gs-rec":"bpp-prabhus-"+id)==="prabhus"?"pbj":"mtj";
     return "";
   }
@@ -24,7 +25,7 @@ window.BPP_BUILD="4.91"; window.BPP_SHOW="4.91";
     ls("bpp-spn-"+id,"alt");
     if(!RECS[id]) return;
     var key=id==="guru-stotram"?"bpp-gs-rec":"bpp-prabhus-"+id;
-    ls(key, rec==="pbj"?"prabhus":(id==="guru-stotram"?"frau":"alt"));
+    ls(key, (rec==="pbj"||id==="ashtotram"||id==="ashtotram-abend")?"prabhus":(id==="guru-stotram"?"frau":"alt"));
   }
 
   /* Guard: while restoring, do not let pause/timeupdate overwrite saved time with 0 */
