@@ -5,6 +5,7 @@
    klaren Phrasen-Einsatz behalten den alten Wert (unsicher markiert).
    MP3↔YT: keine konstante Offset-Verschiebung (andere Tempi ~16,4 s vs ~20 s/Strophe) → getrennt gemessen.
    Fix Start: Str. 0 MP3 8,2→9,7 s (erster Gesangs-Einsatz); mehrere spätere Drifts korrigiert. */
+/* [Grok-Bot] Kavacham Mtj-Sync (V5.39+): file = 55 Strophen (Index 0-54, Str. 50 dreimal), so dass v251 nichts mehr nachschiebt (vorher: 51 Eintraege -> v251 verschob alle Strophen ab "Garjantam" doppelt, Anzeige ab 8:09 um zwei bis vier Strophen zu spaet). Zeiten neu gemessen (Demucs, Melodie-Raster, Pausen, MMS-Forced-Alignment). */
 window.BPP_BUILD="4.71"; window.BPP_SHOW="4.71";
 
 (function(){
@@ -12,13 +13,14 @@ window.BPP_BUILD="4.71"; window.BPP_SHOW="4.71";
   var URL_SYNC="sync/nrsimha-mtj.json?v=471";
   /* Fallback = gemessen (identisch zur Sync-Datei, Stand V4.71) */
   var FALLBACK_FILE=[
-    [9.7,0],[25.6,1],[41.5,2],[58.3,3],[75.2,4],[91.0,5],[107.3,6],[123.7,7],
-    [140.0,8],[156.2,9],[172.8,10],[193.2,11],[205.6,12],[221.7,13],[237.9,14],[258.4,15],
+    [9.7,0],[25.6,1],[41.9,2],[58.3,3],[75.2,4],[91.0,5],[107.3,6],[123.7,7],
+    [140.0,8],[156.2,9],[172.8,10],[189.2,11],[205.6,12],[221.7,13],[237.9,14],[254.3,15],
     [270.4,16],[286.5,17],[302.6,18],[318.9,19],[335.2,20],[350.7,21],[366.4,22],[381.7,23],
-    [397.2,24],[412.5,25],[426.9,26],[439.4,27],[458.6,28],[473.8,29],[519.9,30],[540.4,31],
-    [551.2,32],[573.5,33],[584.9,34],[607.1,35],[624.2,36],[652.6,37],[675.5,38],[703.7,39],
-    [720.6,40],[737.2,41],[764.7,42],[788.5,43],[803.8,44],[816.2,45],[829.8,46],[842.4,47],
-    [846.2,48],[905.1,49],[920.4,50]
+    [397.2,24],[412.5,25],[427.8,26],[443.4,27],[458.6,28],[473.8,29],[489.2,30],[504.4,31],
+    [519.9,32],[540.4,33],[554.9,34],[570.1,35],[584.8,36],[607.1,37],[629.7,38],[652.6,39],
+    [675.2,40],[697.9,41],[720.3,42],[742.5,43],[765.0,44],[783.8,45],[799.4,46],[815.0,47],
+    [830.5,48],[846.2,49],[861.7,49],[877.2,49],[891.0,50],[908.0,51],[919.0,52],[937.3,53],
+    [954.0,54]
   ];
   var FALLBACK_YT=[
     [5.2,0],[25.2,1],[45.2,2],[65.3,3],[85.3,4],[105.5,5],[125.5,6],[145.5,7],
@@ -42,7 +44,7 @@ window.BPP_BUILD="4.71"; window.BPP_SHOW="4.71";
     out.sort(function(a,b){ return a[0]-b[0]; });
     return out.length?out:null;
   }
-  function marksOf(seq){ return seq.map(function(e){ return e[0]; }); }
+  function marksOf(seq){ var m=[]; seq.forEach(function(e){ if(m[e[1]]==null) m[e[1]]=e[0]; }); return m; } /* [Grok-Bot] Kavacham Mtj-Sync: Marke je Strophenindex (erster Eintrag), nicht je Listenplatz */
 
   function apply(fileSeq, ytSeq){
     if(typeof PRAYERS==="undefined") return;
