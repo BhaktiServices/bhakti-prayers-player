@@ -189,7 +189,7 @@ window.BPP_BUILD="5.40"; window.BPP_SHOW="5.40";
     var act=myActive()?myPos():-1; if(act>=0){ var ord=[]; for(var n=0;n<ids.length+1;n++) ord.push(n); var o=ord.splice(from,1)[0]; ord.splice(to,0,o); ss(PK,String(ord.indexOf(act))); }
     save(ids); render(); paintBtn(); }
   /* Klick auf normalen Menue-Eintrag: eigene Liste nicht mehr aktiv (v183 setzt bpp-head ohnehin neu) */
-  document.addEventListener("change",function(e){ if(e.target&&e.target.closest&&e.target.closest("#bppSel select")) { if(myActive()) ss("bpp-head",e.target.title||""); } },true);
+  document.addEventListener("change",function(e){ if(e.target&&(e.target.id==="bppMySel541"||!e.target.closest||!e.target.closest("#bppSel select"))) return; if(myActive()) ss("bpp-head",e.target.title||""); },true);
   function tick(){ try{ hook(); trackPos(); paintBtn(); }catch(e){} }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",tick); else tick();
   setInterval(tick,400);
