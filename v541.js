@@ -1,5 +1,6 @@
 /* [Grok-Bot] V5.41: Umschalten zwischen festem Menue „Meine Gebete“ (wie Morgen-/Abendgebet: Auswahlmenue in der Zeile, Antippen spielt, Repeat „Liste“ gilt) und dem Bearbeiten-Fenster (Liste, Katalog, ≡ / ▲▼ / ✕).
-   Taste „✎ Bearbeiten“ / „✓ Fertig“ (Zustand in localStorage "bpp-myfix541": "1" = fest, "0" = bearbeiten; Standard fest). Die eigene Liste bleibt in "bpp-my540". */
+   Taste „✎ Bearbeiten“ / „✓ Fertig“ (Zustand in localStorage "bpp-myfix541": "1" = fest, "0" = bearbeiten; Standard fest). Die eigene Liste bleibt in "bpp-my540".
+   V5.41.1: Nach „Fertig“ blieb das feste Auswahlmenü nicht offen, weil v540 alle 400 ms #bppMy540 ans Ende von #bppSel schob und v541 das Select danach wieder einfügte – DOM-Verschieben schließt ein offenes <select>. #bppMy540 bleibt jetzt letztes Kind, das Select wird nicht mehr verschoben, solange es offen ist. */
 window.BPP_BUILD="5.41"; window.BPP_SHOW="5.41";
 (function(){
   if(window.bppV541) return; window.bppV541=1;
@@ -62,14 +63,20 @@ window.BPP_BUILD="5.41"; window.BPP_SHOW="5.41";
     if(!ed){ ed=document.createElement("button"); ed.type="button"; ed.id="bppMyEd541";
       ed.addEventListener("click",function(e){ e.preventDefault(); e.stopPropagation(); setEdit(!editing); }); }
     var btn=document.getElementById("bppMy540");
-    if(btn&&btn.parentNode===box){ if(sel.parentNode!==box||sel.previousElementSibling!==btn) box.insertBefore(sel, btn.nextSibling);
-      if(ed.parentNode!==box||ed.previousElementSibling!==sel) box.insertBefore(ed, sel.nextSibling); }
-    else { if(sel.parentNode!==box) box.appendChild(sel); if(ed.parentNode!==box) box.appendChild(ed); }
+    /* Reihenfolge fest: Select, Bearbeiten-Taste, dann #bppMy540 als letztes Kind.
+       Sonst setzt v540 paintBtn das Button-Element alle 400 ms ans Ende, v541 holt das Select nach –
+       und ein offenes natives Auswahlmenü klappt sofort wieder zu (nach „Fertig“ sichtbar). */
+    var ok=sel.parentNode===box && ed.parentNode===box && sel.nextElementSibling===ed &&
+      (!btn || (btn.parentNode===box && ed.nextElementSibling===btn && box.lastElementChild===btn));
+    if(!ok && document.activeElement!==sel){
+      box.appendChild(sel); box.appendChild(ed); if(btn&&btn.parentNode===box) box.appendChild(btn); }
     return box; }
   var MENU={de:"Meine Gebete",en:"My Prayers",fr:"Mes prières",es:"Mis oraciones",ru:"Мои молитвы",hi:"मेरी प्रार्थनाएँ",pt:"Minhas orações",cz:"Moje modlitby"};
   function menuName(){ try{ var b=document.getElementById("bppMy540"); if(b){ var a=b.getAttribute("aria-label"); if(a) return a; } }catch(e){} return MENU[lg()]||MENU.en; }
   function fill(){ if(!sel) return; var t=L(), list=ids(), p=myOn()?myPos():-1, menu=menuName();
+    var open=document.activeElement===sel; /* offenes Select nicht umbauen, sonst klappt es zu */
     var want="|"+lg()+"|"+list.join(",")+"|"+p+"|"+menu;
+    if(open){ var on=myOn(); if(sel.classList.contains("cur")!==on) sel.classList.toggle("cur",on); return; }
     if(sel.getAttribute("data-sig")!==want){ sel.setAttribute("data-sig",want); sel.innerHTML="";
       var o0=document.createElement("option"); o0.value=""; o0.className="ph"; o0.textContent="\u2605 "+menu; sel.appendChild(o0);
       if(!list.length){ var oe=document.createElement("option"); oe.value="edit"; oe.textContent=t.empty; sel.appendChild(oe); }
@@ -80,7 +87,8 @@ window.BPP_BUILD="5.41"; window.BPP_SHOW="5.41";
     if(sel.value!=="") sel.value="";
     sel._g=sel._g||{head:"",items:[]}; sel._g.head=menu;
     var on=myOn(); if(sel.classList.contains("cur")!==on) sel.classList.toggle("cur",on);
-    sel.setAttribute("aria-label",menu); sel.title=menu+(list.length?(" · "+list.length):""); }
+    if(sel.getAttribute("aria-label")!==menu) sel.setAttribute("aria-label",menu);
+    var tt=menu+(list.length?(" · "+list.length):""); if(sel.title!==tt) sel.title=tt; }
   function paintEd(){ if(!ed) return; var t=L(), narrow=window.innerWidth<=600;
     var lab=editing?(narrow?t.shortD:t.done):(narrow?t.shortE:t.edit);
     if(ed.textContent!==lab) ed.textContent=lab;
