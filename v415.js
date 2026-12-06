@@ -36,21 +36,22 @@ window.BPP_BUILD="4.18"; window.BPP_SHOW="4.18";
     var t=document.getElementById("lyrTitle"); if(!t) return;
     var p=cur(); if(!p) return;
     var sh=document.getElementById("bppShare");
-    var map={"guru-stotram":"bppRec387","kavacham":"bppRec408","suprabhatam":"bppRec415"}; /* [Grok-Bot] Govinda ohne Mtj: kein Rec-Umschalter Pbj/Mtj */
-    if(p.id==="govinda"){ var g=document.getElementById("bppRec408"); if(g) g.style.display="none"; return; }
+    var map={"guru-stotram":"bppRec387","govinda":"bppRec408","kavacham":"bppRec408","suprabhatam":"bppRec415"}; /* [Grok-Bot] Govinda: Rec: Pbj bleibt, kein Mtj */
     var id=map[p.id]; if(!id) return;
     var b=document.getElementById(id);
     if(!b){ b=document.createElement("button"); b.type="button"; b.id=id; b.className="bppRec";
       b.addEventListener("click",function(e){ e.stopPropagation(); 
         /* [Grok-Bot] V4.19: Umschalten direkt ueber localStorage (window.sw387/405/408 gab es nie -> Taste war wirkungslos, Mtj nicht mehr erreichbar) */
-        var o=recOn(p.id); try{ localStorage.setItem(recKey(p.id),o?(p.id==="guru-stotram"?"frau":"alt"):"prabhus"); if(!o&&p.id==="govinda") localStorage.setItem("bpp-spn-govinda","alt"); }catch(e){}
+        var p2=cur()||p, o=recOn(p2.id);
+        try{ if(p2.id==="govinda"){ localStorage.setItem(recKey(p2.id),"prabhus"); localStorage.setItem("bpp-spn-govinda","alt"); }
+          else localStorage.setItem(recKey(p2.id),o?(p2.id==="guru-stotram"?"frau":"alt"):"prabhus"); }catch(e){}
         var was=false; try{ was=(typeof isPlaying==="function")&&isPlaying(); }catch(e){}
-        try{ putSong(p.id,{line:0,time:0}); }catch(e){} try{ play(PRAYERS.indexOf(p),true,was); }catch(e){}
+        try{ putSong(p2.id,{line:0,time:0}); }catch(e){} try{ play(PRAYERS.indexOf(p2),true,was); }catch(e){}
       }); }
     var o=recOn(p.id); b.setAttribute("aria-pressed",o?"true":"false");
-    b.textContent=o?"Rec: Pbj":"Rec: Mtj";
+    b.textContent=(o||p.id==="govinda")?"Rec: Pbj":"Rec: Mtj"; /* [Grok-Bot] Govinda: Taste bleibt Pbj */
     b.classList.toggle("pbj",o);
-    b.title=TIPS[lg()][o?0:1];
+    b.title=TIPS[lg()][(o||p.id==="govinda")?0:1];
     b.style.display="";
     if(sh&&sh.parentNode===t) t.insertBefore(b,sh); else if(b.parentNode!==t) t.appendChild(b);
     /* andere Buttons nicht verstecken */
