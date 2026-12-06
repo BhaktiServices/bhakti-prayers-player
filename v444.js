@@ -23,7 +23,7 @@ window.BPP_BUILD="4.44"; window.BPP_SHOW="4.44";
   function on(){ try{ return localStorage.getItem(K)==="1"; }catch(e){ return false; } }
   function cur(){ try{ return (typeof i!=="undefined"&&i>=0&&typeof PRAYERS!=="undefined")?PRAYERS[i]:null; }catch(e){ return null; } }
   function isG(){ var P=cur(); return !!(P&&P.id===ID); }
-  function mtj(){ var pb=false; try{ pb=localStorage.getItem("bpp-prabhus-govinda")==="prabhus"; }catch(e){} var yt=false; try{ yt=(typeof ytOn!=="undefined"&&!!ytOn); }catch(e){} return !pb&&!yt; }
+  function mtj(){ return false; } /* [Grok-Bot] Mtj-Aufnahme entfernt; Sargam war nur fuer Mtj gemessen, nicht auf HQ uebertragen */
   function norm(s){ return String(s||"").replace(/\s*2x\s*$/i,"").replace(/[\s\u00a0]+/g," ").trim(); }
   var st=document.createElement("style");
   st.textContent="body:not(.menu-full) .sg444b,body:not(.sg444g) .sg444b{display:none!important}"+
@@ -61,7 +61,7 @@ window.BPP_BUILD="4.44"; window.BPP_SHOW="4.44";
       Array.prototype.forEach.call(B.querySelectorAll(".ftr,.fch"),function(e){ var q=parseFloat(e.style.fontSize); if(q) e.style.fontSize=(q*0.93).toFixed(1)+"px"; }); } } } }
   var lastP=null;
   function paint(){ var P=cur(); if(P!==lastP){ lastP=P; IDX=null; }
-    var g=isG(); document.body.classList.toggle("sg444g",g);
+    var g=isG()&&mtj(); document.body.classList.toggle("sg444g",g);
     var bc=document.getElementById("btnCh"); btnState(mkBtn("btnSg444", bc, true));
     var fc=document.getElementById("bppFsCh"); btnState(mkBtn("bppFsSg444", fc, true));
     var show=g&&on(), ok=mtj();

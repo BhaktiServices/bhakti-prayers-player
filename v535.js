@@ -56,8 +56,9 @@ window.BPP_BUILD="5.39"; window.BPP_SHOW="5.39";
   var CDN="https://cdn.jsdelivr.net/gh/BhaktiServices/bhakti-prayers-player@main/";
   function lg(){ return (typeof lang!=="undefined"&&TAG[lang])?lang:"en"; }
   function K(id){ return "bpp-svd-"+id; }
-  function sel(id){ try{ var v=parseInt(localStorage.getItem(K(id)),10); var n=(CF[id]||[]).length; return (v>=1&&v<=n)?v:0; }catch(e){ return 0; } }
-  function setSel(id,v){ try{ if(v) localStorage.setItem(K(id),String(v)); else localStorage.removeItem(K(id)); }catch(e){} }
+  var HQ_ONLY={"govinda":1}; /* [Grok-Bot] Govinda: Mtj entfernt, nur noch Rec: HQ 1/2, Standard HQ 1 */
+  function sel(id){ try{ var v=parseInt(localStorage.getItem(K(id)),10); var n=(CF[id]||[]).length; if(v>=1&&v<=n) return v; return HQ_ONLY[id]?1:0; }catch(e){ return HQ_ONLY[id]?1:0; } }
+  function setSel(id,v){ try{ if(HQ_ONLY[id]){ var n=(CF[id]||[]).length||1; v=(!v||v<1)?1:(v>n?1:v); localStorage.setItem(K(id),String(v)); return; } if(v) localStorage.setItem(K(id),String(v)); else localStorage.removeItem(K(id)); }catch(e){} }
   function strip(u){ return String(u||"").split("?")[0]; }
   var hooked={};
   function chain(P,k,fn,tag){ tag=tag||"c"; /* fn(prevValue, sel) -> Wert; vorhandene Zugriffe bleiben darunter erhalten */

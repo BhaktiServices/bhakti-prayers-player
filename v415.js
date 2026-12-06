@@ -36,7 +36,8 @@ window.BPP_BUILD="4.18"; window.BPP_SHOW="4.18";
     var t=document.getElementById("lyrTitle"); if(!t) return;
     var p=cur(); if(!p) return;
     var sh=document.getElementById("bppShare");
-    var map={"guru-stotram":"bppRec387","govinda":"bppRec408","kavacham":"bppRec408","suprabhatam":"bppRec415"}; /* [Grok-Bot] Aṣṭottaram ohne Mtj: kein Rec-Umschalter */
+    var map={"guru-stotram":"bppRec387","kavacham":"bppRec408","suprabhatam":"bppRec415"}; /* [Grok-Bot] Govinda ohne Mtj: kein Rec-Umschalter Pbj/Mtj */
+    if(p.id==="govinda"){ var g=document.getElementById("bppRec408"); if(g) g.style.display="none"; return; }
     var id=map[p.id]; if(!id) return;
     var b=document.getElementById(id);
     if(!b){ b=document.createElement("button"); b.type="button"; b.id=id; b.className="bppRec";

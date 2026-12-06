@@ -14,7 +14,8 @@ window.BPP_BUILD="4.20"; window.BPP_SHOW="4.20";
   function nowT(){ try{ return (typeof ytOn!=="undefined"&&ytOn)?(typeof ytTime==="number"?ytTime:0):(a().currentTime||0); }catch(e){ return 0; } }
   function rateOf(id){ try{ var m=JSON.parse(ls("bpp-rate")||"{}")||{}; return typeof m[id]==="number"?m[id]:1; }catch(e){ return 1; } }
   function hasSpn(){ var b=document.getElementById("bppRec402"); return !!(b&&b.style.display!=="none"); }
-  function recOf(id){ if(ls("bpp-spn-"+id)==="spn"&&hasSpn()) return "spn"; if(id==="ashtotram"||id==="ashtotram-abend") return "pbj"; if(RECS[id]) return ls(recKey(id))==="prabhus"?"pbj":"mtj"; return hasSpn()?"mtj":""; }
+  function recHq(id){ try{ var v=parseInt(ls("bpp-svd-"+id),10); var n=id==="govinda"?2:0; if(v===2&&n>1) return "hq2"; }catch(e){} return "hq"; }
+  function recOf(id){ if(id==="govinda") return recHq(id); if(ls("bpp-spn-"+id)==="spn"&&hasSpn()) return "spn"; if(id==="ashtotram"||id==="ashtotram-abend") return "pbj"; if(RECS[id]) return ls(recKey(id))==="prabhus"?"pbj":"mtj"; return hasSpn()?"mtj":""; }
   function link(){
     var P=cur(), u=location.origin+location.pathname; if(!P) return u;
     var q=new URLSearchParams(); q.set("p",P.id);
@@ -41,7 +42,9 @@ window.BPP_BUILD="4.20"; window.BPP_SHOW="4.20";
   /* Empfang */
   var q=new URLSearchParams(location.search), pid=q.get("p"); if(!pid) return;
   var rec=(q.get("rec")||"").toLowerCase();
-  if(rec==="pbj"||rec==="mtj"||rec==="spn"){
+  if(pid==="govinda"&&/^(?:hq|svd)([12])?$/.test(rec)){ var n=RegExp.$1?parseInt(RegExp.$1,10):1; ls("bpp-svd-govinda", String(n===2?2:1)); }
+  else if(pid==="govinda"&&(rec==="pbj"||rec==="mtj"||rec==="spn")){ ls("bpp-svd-govinda","1"); ls("bpp-spn-govinda","alt"); ls("bpp-prabhus-govinda","alt"); }
+  else if(rec==="pbj"||rec==="mtj"||rec==="spn"){
     if(RECS[pid]) ls(recKey(pid), (rec==="pbj"||pid==="ashtotram"||pid==="ashtotram-abend")?"prabhus":(pid==="guru-stotram"?"frau":"alt"));
     ls("bpp-spn-"+pid, rec==="spn"?"spn":"alt"); }
   var rpq=(q.get("rep")||"").toLowerCase(); if(/^(str|one|list|all|off)$/.test(rpq)) ls("bpp-rep435",rpq); /* [Grok-Bot] V4.35 */
