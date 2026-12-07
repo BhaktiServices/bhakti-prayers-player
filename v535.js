@@ -79,18 +79,14 @@ window.BPP_BUILD="5.39"; window.BPP_SHOW="5.39";
         chain(P,"preferFile",function(v){ return S()?true:v; });
         ["marksFile","seqFile","marksYt","seqYt"].forEach(function(k){ chain(P,k,function(v){ var s=S(); if(!s||SAME[id]) return v; var pr=proposed(id,s); return (k==="marksFile"&&pr)?pr.slice():[]; }); });
       }
-      if(id==="final-prayers"){ svd18(P);
-        chain(P,"quelle",function(v){ var t=typeof v==="string"?v:""; if(!S()||!t) return v; return t.replace(/ \u00b7 Ton: Sunday Prayers \([^)]*\)/," \u00b7 Ton: Rec: HQ = Studio-Aufnahme SVD (svd-vishnu-arati.mp3, 192 kbit/s, nur Str. 1\u201313)")+" \u00b7 Str. 19 (HQ): SVD Morning Prayers with Chords V0424K, S. 18"; },"q"); }
+      if(id==="final-prayers"){ /* [Grok-Bot] V5.46: Str. 19 gemeinsamer Text in v546.js, keine HQ-Sonderfassung */
+        chain(P,"quelle",function(v){ var t=typeof v==="string"?v:""; if(!S()||!t) return v; return t.replace(/ \u00b7 Ton: Sunday Prayers \([^)]*\)/," \u00b7 Ton: Rec: HQ = Studio-Aufnahme SVD (svd-vishnu-arati.mp3, 192 kbit/s, nur Str. 1\u201313)"); },"q"); }
       if(id==="hanuman"){
         chain(P,"audio",function(v){ var u=typeof v==="string"?UP[strip(v)]:null; return u?u:v; },"u");
       }
     });
     var c=cur(); if(c&&CF[c.id]&&sel(c.id)){ c._bppEstMarks=0; c._bppEstYt=0; c._bppEstSrc=""; } }
-  /* [Grok-Bot] V5.45/V5.42: Str. 19 (frueher 18, Glorifications) bei Rec: HQ nach dem SVD-Heft (MorningPrayers_SVD_with_chords_V0424K.pdf, S. 18 "Bolo - Glorifications"); bei Mtj bleibt der bisherige Text (Sunday Prayers). Uebersetzungen (en/ue/...) nennen bereits genau diese SVD-Reihe. Zeilenform "... kī jay" wie im Heft (Heft-Text, keine eigene Ergaenzung) */
-  var SVD18="prem se bolo\n\u2026 \u015br\u012b lak\u1e63m\u012b n\u0101r\u0101ya\u1e47a bhagav\u0101n k\u012b jay\n\u2026 \u015br\u012b g\u0101yatr\u012b dev\u012b m\u0101t\u0101 k\u012b jay\n\u2026 \u015br\u012b vi\u1e6d\u1e6dhala rukmi\u1e47\u012b \u015bipivi\u1e63\u1e6da k\u012b jay\n\u2026 \u015br\u012b datt\u0101treya bhagav\u0101n k\u012b jay\n\u2026 \u015br\u012b gaur\u012b \u015ba\u1e45kara bhagav\u0101n k\u012b jay\n\u2026 \u015br\u012b vi\u1e6d\u1e6dhala giridh\u0101r\u012b parabrahma\u1e47e k\u012b jay\n\u2026 \u015br\u012b mah\u0101vat\u0101ra kriy\u0101 b\u0101b\u0101ji k\u012b jay\n\u2026 \u015br\u012b r\u0101m\u0101nuja \u0101c\u0101rya k\u012b jay\nprem se bolo sat-gurudeva \u015br\u012b sw\u0101m\u012b\nvishwananda mah\u0101prabhu k\u012b... jai!";
-  function svd18(P){ try{ var Z=P.zeilen; if(!Array.isArray(Z)) return; var z=null; for(var k=0;k<Z.length;k++){ if(Z[k]&&Z[k].nr==="19"&&Z[k]._v392){ z=Z[k]; break; } }
-      if(!z||z._v544) return; var d=Object.getOwnPropertyDescriptor(z,"sa"); if(!d||d.get) return; var orig=z.sa; z._v544=1;
-      Object.defineProperty(z,"sa",{configurable:true,enumerable:true,get:function(){ return sel("final-prayers")?SVD18:orig; },set:function(v){ orig=v; }}); }catch(e){} }
+  /* [Grok-Bot] V5.46: svd18/SVD18 entfernt – Str. 19 ist ein gemeinsamer Text (v546.js), gleich bei HQ und Mtj. */
   function proposed(id,s){ var r=(PROP[id]&&PROP[id][String(s)])||null; if(r&&id==="hanuman"){ var P=null; try{ P=PRAYERS.find(function(p){ return p.id==="hanuman"; }); }catch(e){}
       var n=P&&P.zeilen?P.zeilen.length:r.length; if(n===r.length+1) r=[null].concat(r); } return r; } /* V5.36: Hanuman-Vorschlag gilt fuer die Pbj-Anordnung (1,2,Refrain,4..27); in der Mtj-Anordnung (mit Intro-Doha) bleibt das Intro ohne Marke */
   function cur(){ return (typeof i!=="undefined"&&i>=0&&typeof PRAYERS!=="undefined")?PRAYERS[i]:null; }
