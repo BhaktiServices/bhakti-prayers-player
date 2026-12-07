@@ -3,7 +3,7 @@
    Gleicher Wortlaut bei Rec: HQ und Rec: Mtj.
    V5.46b: zwei Bloecke, jeweils eine kleine Ueberschriftzeile
    „(Sri Peetha Nilaya)“ bzw. „(Shri Vitthal Dham)“ (Schreibweise nach Claus);
-   darueber und darunter der gemeinsam gesungene Text. Uebersetzungen unveraendert.
+   darueber und darunter der gemeinsam gesungene Text; vor Mahavatara zwei Leerzeilen (V5.46c). Uebersetzungen unveraendert.
    Akkorde und Marken unveraendert. */
 (function(){
   if(window.bppV546) return; window.bppV546=1;
@@ -20,6 +20,7 @@
     "… śrī dattātreya bhagavān kī... jai!",
     "… śrī gaurī śaṅkara bhagavān kī... jai!",
     "… śrī viṭṭhala giridhārī parabrahmaṇe kī... jai!",
+    "","",
     "… śrī mahāvatāra kriyā bābāji kī... jai!",
     "… śrī rāmānuja ācārya kī... jai!",
     "prem se bolo sat-gurudeva śrī swāmī",
@@ -38,7 +39,8 @@
     if(document.getElementById("bpp546css")) return;
     var s=document.createElement("style"); s.id="bpp546css";
     s.textContent=".rowline .sa .ln .bppLoc545{font-size:.78em;font-weight:500;opacity:.7;letter-spacing:0;font-family:inherit}"+
-      ".rowline .sa .ln:has(.bppLoc545){margin:.2em 0 .05em;line-height:1.2}";
+      ".rowline .sa .ln:has(.bppLoc545){margin:.2em 0 .05em;line-height:1.2}"+
+      ".rowline .sa .ln:empty{display:block;height:1.28em;line-height:1.28em}";
     (document.head||document.documentElement).appendChild(s);
   }
   function find19(P){
@@ -53,7 +55,7 @@
       var P=null;
       for(var i=0;i<PRAYERS.length;i++){ if(PRAYERS[i]&&PRAYERS[i].id==="final-prayers"){ P=PRAYERS[i]; break; } }
       var z=find19(P); if(!z) return false;
-      if(z._v546b && z.sa===SA && z.en===TR.en) return false;
+      if(z._v546c && z.sa===SA && z.en===TR.en) return false;
       try{ Object.defineProperty(z,"sa",{configurable:true,enumerable:true,writable:true,value:SA}); }
       catch(e){ z.sa=SA; }
       Object.keys(TR).forEach(function(k){ z[k]=TR[k]; });
@@ -61,7 +63,7 @@
       if(!lc[0]) lc[0]=z.ch||"C";
       while(lc.length<n) lc.push("");
       z.lineCh=lc.slice(0,n);
-      z._v546=1; z._v546b=1; z._v544=1;
+      z._v546=1; z._v546b=1; z._v546c=1; z._v544=1;
       return true;
     }catch(e){ return false; }
   }
