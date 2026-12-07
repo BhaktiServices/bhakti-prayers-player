@@ -46,7 +46,7 @@
   }
   function find19(P){
     if(!P||!P.zeilen) return null;
-    for(var k=0;k<P.zeilen.length;k++){ if(P.zeilen[k]&&P.zeilen[k].nr==="19") return P.zeilen[k]; }
+    for(var k=0;k<P.zeilen.length;k++){ if(P.zeilen[k]&&P.zeilen[k].nr==="18") return P.zeilen[k]; /* [Grok-Bot] V5.47: nach Merge Str. 16+17 ist Glorifications 18 */ }
     return null;
   }
   function apply(){
