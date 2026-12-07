@@ -1,15 +1,15 @@
 /* [Grok-Bot] V3.89: Der Menueeintrag Final Prayers (CD-Aufnahme) wird ersetzt durch "Viṣṇu Bhagavān Āratī mit Final Prayers"
    (gleiche Menuestelle, id final-prayers). Ton: audio/final-prayers-sunday.mp3 (Sunday Prayers, YouTube WpcqK0Y7YjE 2:14:31 bis Ende).
-   Text: Str. 1–12 = vorhandener Text vishnu-arati (Prathana S. 22 / S. 28 / S. 38, inkl. Chākar-Teil Giridhārī Lāla),
-   Str. 13–22 = vorhandene Final Prayers (v324, SVD-Heft V0424K). Nichts neu gedichtet. V3.88-Umschalttaste entfaellt (v388.js nicht mehr geladen).
+   Text: Str. 1–13 = vorhandener Text vishnu-arati (Prathana S. 22 / S. 28 / S. 38, inkl. Wdh. von Str. 1 als Str. 10 und Chākar-Teil Giridhārī Lāla),
+   Str. 14–23 = vorhandene Final Prayers (v324, SVD-Heft V0424K). Nichts neu gedichtet. V3.88-Umschalttaste entfaellt (v388.js nicht mehr geladen).
    Zeitmarken per Spracherkennung, ungefaehr (Str. 11/12 geschaetzt). */
 window.BPP_BUILD="3.89"; window.BPP_SHOW="3.89";
 (function(){
   if(window.bppV389) return; window.bppV389=1;
   var ID="final-prayers", F="audio/final-prayers-sunday2.mp3" /* [Grok-Bot] V3.91 gekuerzt */;
   var CDN="https://cdn.jsdelivr.net/gh/BhaktiServices/bhakti-prayers-player@main/"+F;
-  var T=[0,17,35,53,77,99,117,139,154,185,207,225,259,281,294,302,309,317,343,367,376,404]; /* [Grok-Bot] V3.98: Str. 21 379->376 ("jai jai śrī rādhe" 6:15,6), Str. 22 395->404 ("puṇḍalīk varade" 6:44,3), per Gesangsspur (demucs) + Whisper */ /* [Grok-Bot] V3.91: MP3 vorne 11,0 s gekuerzt, Marken -11 s, Str. 18 auf Beginn "prem se bolo" */
-  var SEQ=T.map(function(t,k){ return [k?t:0,k]; }), SEQYT=SEQ.map(function(e){ return [e[0]+8071,e[1]]; });
+  var T=[0,17,35,53,77,99,117,139,154,null,185,207,225,259,281,294,302,309,317,343,367,376,404]; /* [Grok-Bot] V5.45: nach 154 (Str. 9) Luecke fuer ungesungene Str. 10 (Wdh. Str. 1, nur in HQ); bisherige Marken 185 ff. (Chakar + Final Prayers) rutschen auf Str. 11–23. Zeiten unveraendert. */ /* [Grok-Bot] V3.98: Str. 22 379->376 ("jai jai śrī rādhe" 6:15,6), Str. 23 395->404 ("puṇḍalīk varade" 6:44,3), per Gesangsspur (demucs) + Whisper */ /* [Grok-Bot] V3.91: MP3 vorne 11,0 s gekuerzt, Marken -11 s */
+  var SEQ=T.map(function(t,k){ return [k?t:0,k]; }).filter(function(e,k){ return k===0||e[0]!=null; }), SEQYT=SEQ.map(function(e){ return [e[0]+8071,e[1]]; });
   var TI={de:"Viṣṇu Bhagavān Āratī mit Final Prayers",en:"Viṣṇu Bhagavān Āratī with Final Prayers",fr:"Viṣṇu Bhagavān Āratī avec Final Prayers",
     es:"Viṣṇu Bhagavān Āratī con Final Prayers",ru:"Вишну Бхагаван Арати с Final Prayers",hi:"विष्णु भगवान आरती और Final Prayers",pt:"Viṣṇu Bhagavān Āratī com Final Prayers"};
   var H={
@@ -28,13 +28,13 @@ window.BPP_BUILD="3.89"; window.BPP_SHOW="3.89";
     var P=PRAYERS.find(function(p){ return p.id===ID; }), A=PRAYERS.find(function(p){ return p.id==="vishnu-arati"; });
     if(!P||!A||!P._v324) return null;
     if(hooked===P) return P;
-    var fin=P.zeilen.map(cp); fin.forEach(function(z){ var n=parseInt(z.nr,10); if(n) z.nr=String(n+12); });
+    var fin=P.zeilen.map(cp); fin.forEach(function(z){ var n=parseInt(z.nr,10); if(n) z.nr=String(n+13); /* [Grok-Bot] V5.45: Arati hat 13 Strophen */ });
     ZZ=A.zeilen.map(cp).concat(fin);
     /* [Grok-Bot] V3.91: Str. 18 zeilenweise mit Aufnahme abgeglichen – nicht gesungene Lobpreisungen einzeln in Klammern, gesungene ergaenzt */
-    fin.forEach(function(z){ if(z.nr!=="18"||z._v392) return; z._v392=1; /* [Grok-Bot] V3.92 Wortlaut gesungener Teil vom Nutzer */
+    fin.forEach(function(z){ if(z.nr!=="19"||z._v392) return; /* [Grok-Bot] V5.45: alte Str. 18 ist jetzt 19 */ z._v392=1; /* [Grok-Bot] V3.92 Wortlaut gesungener Teil vom Nutzer */
       z.sa="prem se bolo\n… śrī lakṣmī nārāyaṇa bhagavān kī... jai!\n… śrī Bhutabhrsteshwarnath nrisimha bhagavan ki... jai!\n… śrī rādha kṛṣṇa kanhaiya-lāla kī... jai!\n… śrī mahāvatāra kriyā bābāji kī... jai!\n… śrī rāmānuja ācārya kī... jai!\n(… śrī gāyatrī devī mātā kī jay)\n(… śrī viṭṭhala rukmiṇī śipiviṣṭa kī jay)\n(… śrī dattātreya bhagavān kī jay)\n(… śrī gaurī śaṅkara bhagavān kī jay)\n(… śrī viṭṭhala giridhārī parabrahmaṇe kī jay)\nprem se bolo sat-gurudeva śrī swāmī\nvishwananda mahāprabhu kī... jai!";
       if(z.lineCh&&z.lineCh.length<14) z.lineCh=z.lineCh.concat(["","",""]).slice(0,14); });
-    var Q="Str. 1–12 Viṣṇu Āratī: "+(A.quelle||"")+" · Str. 13–22 Final Prayers: "+(P.quelle||"").replace(/ · Ton:.*$/,"")+" · Ton: Sunday Prayers (YouTube WpcqK0Y7YjE, ab 2:14:31 bis Ende) · Akkorde Str. 13 (Tvam eva) und 19 (Mahā Sudarśana) abgeglichen mit SPN Morning & Evening Prayers, S. 18";
+    var Q="Str. 1–13 Viṣṇu Āratī: "+(A.quelle||"")+" · Str. 14–23 Final Prayers: "+(P.quelle||"").replace(/ · Ton:.*$/,"")+" · Ton: Sunday Prayers (YouTube WpcqK0Y7YjE, ab 2:14:31 bis Ende) · Akkorde Str. 14 (Tvam eva) und 20 (Mahā Sudarśana) abgeglichen mit SPN Morning & Evening Prayers, S. 18";
     var PR={zeilen:ZZ,_v324:ZZ,audio:F,audioAlt:[CDN],preferFile:true,youtube:"WpcqK0Y7YjE",youtubeStart:8071,seqFile:SEQ,marksFile:T.map(function(t,k){return k?t:0;}),
       seqYt:SEQYT,marksYt:SEQYT.map(function(e){return e[0];}),quelle:Q,hinweis:A.hinweis||P.hinweis};
     Object.keys(PR).forEach(function(k){ Object.defineProperty(P,k,{configurable:true,enumerable:true,get:function(){ return PR[k]; },set:function(){}}); });
