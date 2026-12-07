@@ -1,22 +1,25 @@
 /* [Grok-Bot] V5.46 Vishnu-Arati Str. 19: gemeinsamer Text fuer SVD und SPN
    (SPN Morning&EveningPrayers V1223G S. 18 und SVD MorningPrayers V0424K S. 18).
-   Gleicher Wortlaut bei Rec: HQ und Rec: Mtj. Tempel-eigene Zeilen vorn klein
-   mit „(Shree Peetha Nilaya)“ bzw. „(Sri Vitthal Dham)“ gekennzeichnet.
-   Uebersetzungen: vorhandener Wortlaut bleibt, nur die bisher fehlenden
-   Namen Nṛsiṁha und Rādhā Kṛṣṇa sind mit (G+) ergaenzt. Akkorde und Marken unveraendert. */
+   Gleicher Wortlaut bei Rec: HQ und Rec: Mtj.
+   V5.46b: zwei Bloecke, jeweils eine kleine Ueberschriftzeile
+   „(Sri Peetha Nilaya)“ bzw. „(Shri Vitthal Dham)“ (Schreibweise nach Claus);
+   darueber und darunter der gemeinsam gesungene Text. Uebersetzungen unveraendert.
+   Akkorde und Marken unveraendert. */
 (function(){
   if(window.bppV546) return; window.bppV546=1;
-  function loc(place, rest){ return '<span class="bppLoc545">('+place+') </span>'+rest; }
+  function head(place){ return '<span class="bppLoc545">('+place+')</span>'; }
   var SA=[
     "prem se bolo",
     "… śrī lakṣmī nārāyaṇa bhagavān kī... jai!",
-    loc("Shree Peetha Nilaya","… śrī bhūtabhṛteśvarnāth nṛsiṁha bhagavān kī... jai!"),
-    loc("Shree Peetha Nilaya","… śrī rādhā kṛṣṇa kanhaiya-lāla kī... jai!"),
-    loc("Sri Vitthal Dham","… śrī gāyatrī devī mātā kī... jai!"),
-    loc("Sri Vitthal Dham","… śrī viṭṭhala rukmiṇī śipiviṣṭa kī... jai!"),
-    loc("Sri Vitthal Dham","… śrī dattātreya bhagavān kī... jai!"),
-    loc("Sri Vitthal Dham","… śrī gaurī śaṅkara bhagavān kī... jai!"),
-    loc("Sri Vitthal Dham","… śrī viṭṭhala giridhārī parabrahmaṇe kī... jai!"),
+    head("Sri Peetha Nilaya"),
+    "… śrī bhūtabhṛteśvarnāth nṛsiṁha bhagavān kī... jai!",
+    "… śrī rādhā kṛṣṇa kanhaiya-lāla kī... jai!",
+    head("Shri Vitthal Dham"),
+    "… śrī gāyatrī devī mātā kī... jai!",
+    "… śrī viṭṭhala rukmiṇī śipiviṣṭa kī... jai!",
+    "… śrī dattātreya bhagavān kī... jai!",
+    "… śrī gaurī śaṅkara bhagavān kī... jai!",
+    "… śrī viṭṭhala giridhārī parabrahmaṇe kī... jai!",
     "… śrī mahāvatāra kriyā bābāji kī... jai!",
     "… śrī rāmānuja ācārya kī... jai!",
     "prem se bolo sat-gurudeva śrī swāmī",
@@ -34,8 +37,8 @@
   function css(){
     if(document.getElementById("bpp546css")) return;
     var s=document.createElement("style"); s.id="bpp546css";
-    s.textContent=".rowline .sa .ln .bppLoc545{font-size:.72em;font-weight:500;opacity:.7;margin-right:.4em;white-space:nowrap;letter-spacing:0;font-family:inherit}"+
-      ".rowline .sa .ln:has(.bppLoc545){white-space:normal}";
+    s.textContent=".rowline .sa .ln .bppLoc545{font-size:.78em;font-weight:500;opacity:.7;letter-spacing:0;font-family:inherit}"+
+      ".rowline .sa .ln:has(.bppLoc545){margin:.2em 0 .05em;line-height:1.2}";
     (document.head||document.documentElement).appendChild(s);
   }
   function find19(P){
@@ -50,7 +53,7 @@
       var P=null;
       for(var i=0;i<PRAYERS.length;i++){ if(PRAYERS[i]&&PRAYERS[i].id==="final-prayers"){ P=PRAYERS[i]; break; } }
       var z=find19(P); if(!z) return false;
-      if(z._v546 && z.sa===SA && z.en===TR.en) return false;
+      if(z._v546b && z.sa===SA && z.en===TR.en) return false;
       try{ Object.defineProperty(z,"sa",{configurable:true,enumerable:true,writable:true,value:SA}); }
       catch(e){ z.sa=SA; }
       Object.keys(TR).forEach(function(k){ z[k]=TR[k]; });
@@ -58,7 +61,7 @@
       if(!lc[0]) lc[0]=z.ch||"C";
       while(lc.length<n) lc.push("");
       z.lineCh=lc.slice(0,n);
-      z._v546=1; z._v544=1;
+      z._v546=1; z._v546b=1; z._v544=1;
       return true;
     }catch(e){ return false; }
   }
