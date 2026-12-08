@@ -109,7 +109,7 @@ window.BPP_BUILD="4.80"; window.BPP_SHOW="4.80";
     b.title=TIPS[tipLg()][o?0:1];
     b.setAttribute("aria-pressed",o?"true":"false");
     b.style.display="";
-    if(sh&&sh.parentNode===t) t.insertBefore(b,sh); else if(b.parentNode!==t) t.appendChild(b);
+    if(sh&&sh.parentNode===t){ if(b.nextSibling!==sh||b.parentNode!==t) t.insertBefore(b,sh); } else if(b.parentNode!==t) t.appendChild(b); /* [Grok-Bot] V5.46: nur verschieben, wenn die Taste falsch liegt – sonst geht ein Klick verloren, wenn die Taste zwischen Maus-Druck und Loslassen neu eingefügt wird */
   }
   function tick(){
     if(typeof PRAYERS==="undefined") return;

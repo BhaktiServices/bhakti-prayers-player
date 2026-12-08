@@ -53,7 +53,7 @@ window.BPP_BUILD="4.18"; window.BPP_SHOW="4.18";
     b.classList.toggle("pbj",o);
     b.title=TIPS[lg()][(o||p.id==="govinda")?0:1];
     b.style.display="";
-    if(sh&&sh.parentNode===t) t.insertBefore(b,sh); else if(b.parentNode!==t) t.appendChild(b);
+    if(sh&&sh.parentNode===t){ if(b.nextSibling!==sh||b.parentNode!==t) t.insertBefore(b,sh); } else if(b.parentNode!==t) t.appendChild(b); /* [Grok-Bot] V5.46: nur verschieben, wenn die Taste falsch liegt – sonst geht ein Klick verloren, wenn die Taste zwischen Maus-Druck und Loslassen neu eingefügt wird */
     /* andere Buttons nicht verstecken */
   }
   addSupra(); addMang(); setInterval(function(){ addSupra(); addMang(); place(); },300);
