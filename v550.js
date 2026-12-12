@@ -1,0 +1,127 @@
+/* [Grok-Bot] V5.50 Play-Modus: waehrend der Wiedergabe (Mitsingen an) so weit hochscrollen, dass oben nur die
+   Playerzeile steht (Transport + Audio-Leiste) und die Lyrics viel Platz haben. Auf schmalen/niedrigen Bildschirmen
+   wird die Zeile Follow/Big/Columns/Menu+ eingeklappt; ein kleiner Knopf "..." rechts in der Transportzeile holt sie
+   zurueck. Ausrichtung beim Wiedergabestart und danach bei jedem 3. Strophenwechsel; hat der Nutzer in den letzten
+   5 s selbst gescrollt oder getippt, wird nicht eingegriffen. Bei Pause wieder normale Ansicht.
+   Abstimmung: die Lyrics selbst setzt weiter pinStanza/v250 (aktuelle Strophe oben im Lyrics-Fenster); hier wird nur
+   die Seite gescrollt. v437 haelt nach Nutzer-Scroll 10 s die Seitenposition - deshalb richten wir nur aus, wenn der
+   Nutzer >=5 s (tatsaechlich: wir pruefen 5 s) nichts getan hat, und wiederholen eine Ausrichtung nur, solange der
+   Nutzer nicht selbst scrollt. */
+(function(){
+  if(window.bppV550) return; window.bppV550=1;
+  var QUIET=5000, EVERY=3;
+  var mode=false, more=false, n=0, lastKey=null, lastUser=0, savedY=null, progUntil=0, realignT=[], sess=0;
+  function $(s){ return document.querySelector(s); }
+  function A(){ return document.getElementById("a"); }
+  function playing(){
+    try{ if(typeof ytOn!=="undefined" && ytOn) return !!ytPlaying; }catch(e){}
+    var a=A(); return !!(a && a.src && !a.paused && !a.ended);
+  }
+  function follow(){ try{ return !!autoScroll; }catch(e){ return true; } }
+  function fsOn(){ var f=document.getElementById("bppFs"); return !!(f && f.classList.contains("on")); }
+  function notesOn(){ return document.body.classList.contains("bpp-notes-on503"); }
+  function compact(){ return innerWidth<1000 || innerHeight<560; }
+  function landscape(){ return innerWidth>innerHeight && innerHeight<560; }
+  var css=
+  "body.bpp550-on.bpp550-cp #lyrTitle{display:none!important}"+
+  "body.bpp550-on.bpp550-cp.bpp550-c #bppL5{display:none!important}"+
+  "body.bpp550-on #lyrics{max-height:calc(100vh - var(--bpp550-h,80px) - 22px)!important;height:calc(100vh - var(--bpp550-h,80px) - 22px)!important}"+
+  "#bpp550More{display:none;margin-left:auto;min-width:34px;padding:2px 8px;border-radius:8px;font-size:1rem;line-height:1.2}"+
+  "body.bpp550-on.bpp550-cp #bpp550More{display:inline-flex;align-items:center;justify-content:center}"+
+  "body.bpp550-on.bpp550-tr #lyrics .stanza{padding-top:4px;padding-bottom:4px}";
+  var st=document.createElement("style"); st.id="bpp550css"; st.textContent=css; document.head.appendChild(st);
+  var btn=null;
+  function mkBtn(){
+    if(btn && btn.isConnected) return btn;
+    var l3=document.getElementById("bppL3"); if(!l3) return null;
+    btn=document.createElement("button"); btn.type="button"; btn.id="bpp550More"; btn.textContent="\u2026";
+    btn.title="Men\u00fc-Zeile ein/aus"; btn.setAttribute("aria-label","Men\u00fc-Zeile ein/aus");
+    btn.addEventListener("click", function(e){ e.stopPropagation(); more=!more; applyCls(); setTimeout(function(){ if(mode) align(true); }, 60); });
+    l3.appendChild(btn); return btn;
+  }
+  function applyCls(){
+    var b=document.body, cp=compact();
+    b.classList.toggle("bpp550-on", mode);
+    b.classList.toggle("bpp550-cp", mode && cp);
+    b.classList.toggle("bpp550-c", mode && cp && !more);
+    b.classList.toggle("bpp550-tr", mode && landscape());
+    if(btn){ btn.textContent=more?"\u25b2":"\u2026"; btn.setAttribute("aria-expanded", more?"true":"false"); }
+    if(mode){ var bar=$(".bar"); if(bar) document.documentElement.style.setProperty("--bpp550-h", Math.round(bar.getBoundingClientRect().height)+"px"); }
+  }
+  function setY(y){
+    progUntil=Date.now()+900;
+    try{ window.scrollTo({top:y, behavior:"smooth"}); }catch(e){ window.scrollTo(0,y); }
+  }
+  function target(){
+    var bar=$(".bar"); if(!bar) return null;
+    return Math.max(0, Math.round(bar.getBoundingClientRect().top + window.scrollY));
+  }
+  /* force=true: Start/Knopf, ohne 5-s-Pruefung */
+  function align(force){
+    if(!mode) return false;
+    if(!force && Date.now()-lastUser<QUIET) return false;
+    applyCls();
+    var my=sess;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      if(!mode || my!==sess) return;
+      if(!force && Date.now()-lastUser<QUIET) return;
+      applyCls();
+      var t=target(); if(t==null) return;
+      setY(t);
+      /* nachziehen, falls Layout (Fonts, Lyrics-Hoehe) sich noch aendert oder anderer Code zurueckscrollt */
+      realignT.forEach(clearTimeout); realignT=[];
+      [350,900,1600].forEach(function(d){ realignT.push(setTimeout(function(){
+        if(!mode || my!==sess) return;
+        if(Date.now()-lastUser<Math.min(QUIET, d+200) && !force) return;
+        if(!force && Date.now()-lastUser<QUIET) return;
+        applyCls(); var t2=target(); if(t2!=null && Math.abs(window.scrollY-t2)>3) setY(t2);
+      }, d)); });
+    }); });
+    return true;
+  }
+  function enter(){
+    if(mode) return;
+    mode=true; more=false; n=0; sess++; lastKey=curKey();
+    savedY=window.scrollY;
+    mkBtn(); applyCls();
+    setTimeout(function(){ if(mode) align(true); }, 250);
+  }
+  function leave(){
+    if(!mode) return;
+    mode=false; more=false; sess++; realignT.forEach(clearTimeout); realignT=[];
+    applyCls();
+    /* normale Ansicht: zurueck zur Position vor dem Play-Modus, ausser der Nutzer hat selbst gescrollt */
+    if(savedY!=null && Date.now()-lastUser>1500){ var y=savedY; setTimeout(function(){ if(!mode) setY(y); }, 60); }
+    savedY=null;
+  }
+  function curKey(){
+    var on=document.querySelector("#lyrics .stanza.on"); if(!on) return null;
+    var all=document.querySelectorAll("#lyrics .stanza"); return Array.prototype.indexOf.call(all,on)+":"+(on.dataset.start||"");
+  }
+  function tick(){
+    mkBtn();
+    var want=playing() && follow() && !fsOn() && !notesOn();
+    if(want && !mode) enter();
+    else if(!want && mode) leave();
+    if(!mode) return;
+    applyClsIfChanged();
+    var k=curKey();
+    if(k!=null && lastKey!=null && k!==lastKey){
+      n++;
+      if(n%EVERY===0) setTimeout(function(){ align(false); }, 450); /* nach pinStanza/v250 */
+    }
+    if(k!=null) lastKey=k;
+  }
+  var lastCls="";
+  function applyClsIfChanged(){ var s=[innerWidth,innerHeight,more,compact()].join(","); if(s!==lastCls){ lastCls=s; applyCls(); } }
+  setInterval(tick, 250);
+  function user(e){
+    if(e && e.target && e.target.closest && e.target.closest("#bpp550More")) return;
+    lastUser=Date.now();
+  }
+  ["wheel","touchmove","pointerdown","keydown"].forEach(function(t){ window.addEventListener(t, user, {capture:true, passive:true}); });
+  window.addEventListener("scroll", function(){ if(Date.now()>progUntil && mode){ /* Scroll ohne unser Zutun = Nutzer (auch Schwung) */ if(!window.__bpp550prog) {} } }, {passive:true});
+  window.addEventListener("resize", function(){ if(mode){ applyCls(); setTimeout(function(){ align(false); }, 300); } });
+  window.addEventListener("orientationchange", function(){ if(mode){ setTimeout(function(){ applyCls(); align(false); }, 500); } });
+  window.bppV550api={ state:function(){ return {mode:mode, more:more, n:n, lastUserAgo:Date.now()-lastUser, sy:window.scrollY, target:target(), compact:compact()}; }, align:align };
+})();
