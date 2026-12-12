@@ -29,9 +29,35 @@
   function pid(){ return (typeof i!=="undefined"&&i>=0&&PRAYERS[i])?PRAYERS[i].id:null; }
   function sh(c){ try{ return typeof shiftChordLine==="function"?shiftChordLine(c,steps):c; }catch(e){ return c; } }
   function esc(s){ return String(s).replace(/[&<>]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); }
-  function build(t,an,raw){ var h="",p=0; if(!an.length) return esc(t); an=an.slice().sort(function(a,b){return a[0]-b[0];});
+  /* [Grok-Bot] V5.51: Akkord auf den Silbenanfang (Pruefbericht BPP-Kontrolleur: ~800 Akkorde standen ein Zeichen zu weit rechts,
+     auf dem Vokal statt am Silbenanfang, z. B. Guru Stotram „maṇḍalāk|āraṃ“). Regel: Steht der Akkord innerhalb eines Wortes
+     auf einem Vokal (oder auf dem 2. Konsonanten einer Gruppe / dem h eines Aspiraten), wandert er nach links auf den Silbenanfang:
+     meist 1 Zeichen (maṇḍalā|kāraṃ), bei Aspirata/Gruppen bis 3 (|bhā, |brahma, |dhyāna). Unveraendert bleiben: Wortanfaenge, Akkorde auf einem Konsonanten direkt nach einem Vokal (schon Silbenanfang),
+     Akkorde auf Leerzeichen/Satzzeichen, ṃ/ṁ/ḥ, Vokal nach Vokal (ausser ai/au/aa-Schreibung). Ausgenommen laut Bericht: Ashtotram,
+     Mukunda, Bhajare. Kein Verschieben vor/auf den vorherigen Akkord. */
+  var NOSNAP={"ashtotram":1,"ashtotram-abend":1,"mukunda":1,"bhajare":1};
+  var reL=/[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]/, reV=/[aeiouAEIOU\u0101\u012B\u016B\u0100\u012A\u016A\u1E5B\u1E5D\u1E5A\u1E5C\u1E37\u1E39\u1E36\u0113\u014D\u0112\u014C]/, reCoda=/[\u1E43\u1E41\u1E25\u1E42\u1E40\u1E24]/;
+  function isL(c){ return !!c&&reL.test(c); } function isV(c){ return !!c&&reV.test(c); } function isC(c){ return isL(c)&&!isV(c)&&!reCoda.test(c); }
+  var reASP=/[kgcjṭḍtdpbsKGCJṬḌTDPBS]/, reNAS=/[nmṅñṇNMṄÑṆ]/, reGL=/[ryvlwRYVLW]/;
+  function uStart(t,k){ var c=t[k], b=t[k-1]; if((c==="h"||c==="H")&&k>0&&reASP.test(b||"")) return k-1; if(c==="ṣ"&&(b==="k"||b==="K")) return k-1; if(c==="ñ"&&(b==="j"||b==="J")) return k-1; return k; }
+  /* Silbenanfang vor dem Vokal an Stelle v: letzter Konsonant (Aspirata wie bh/dh/ph, kṣ, jñ als ein Laut), davor nur ein Konsonant + r/y/v/l (z. B. br, dr, vy, dhy), nie Nasal/r/h davor (govin|dam, sam|pat, sar|vam, prah|lāda) */
+  function onsetOf(t,v){ if(!(v>0)||!isC(t[v-1])) return v; var s=uStart(t,v-1);
+    if(reGL.test(t[s])&&s>0&&isC(t[s-1])){ var u=uStart(t,s-1); if(!reNAS.test(t[u])&&!reGL.test(t[u])&&!/[hH]/.test(t[u])) s=u; }
+    return s; }
+  function onset(t,p){ if(!(p>0)||p>=t.length) return p; var c=t[p], b=t[p-1]; if(!isL(c)||!isL(b)) return p;
+    if(/[\u0300-\u036F]/.test(t.slice(Math.max(0,p-4),p+3))) return p;
+    if(isV(c)){ var v=p;
+      if(isV(b)){ var lc=c.toLowerCase(), lb=b.toLowerCase(); if(lb==="a"&&(lc==="i"||lc==="u"||lc==="a")) v=p-1; else return p; }
+      return Math.min(p,onsetOf(t,v)); }
+    if(isC(c)){ var w=p+1; while(w<t.length&&isC(t[w])) w++; if(w>=t.length||!isV(t[w])) return p; var s=onsetOf(t,w); return s<p?s:p; }
+    return p; }
+  function snap(t,an){ var id=pid(); if(NOSNAP[id]||!an||!an.length) return an; var out=[], last=-1, lastLen=0, L=window.bppSnap551||(window.bppSnap551={n:0,log:[]});
+    an.slice().sort(function(a,b){return a[0]-b[0];}).forEach(function(x){ var p=x[0], q=onset(t,p); if(q!==p&&last>=0&&q-last<lastLen+1) q=p; /* kein Zusammenruecken mit dem vorigen Akkord */ if(q<=last) q=p; if(q<=last) return;
+      if(q!==p){ L.n++; if(L.log.length<4000) L.log.push([id,t,p,q,x[1]]); } out.push(q!==p?[q,x[1],p]:[q,x[1]]); last=q; lastLen=String(x[1]).length; });
+    return out; }
+  function build(t,an,raw){ var h="",p=0; if(!an.length) return esc(t); an=snap(t,an); /* [Grok-Bot] V5.51 */
     if(an.length&&an[0][0]>0){ h+=esc(t.slice(0,an[0][0])); p=an[0][0]; }
-    for(var j=0;j<an.length;j++){ var e=j+1<an.length?an[j+1][0]:t.length; h+="<span class='s361'><span class='k361'>"+esc(raw?an[j][1]:sh(an[j][1]))+"</span>"+esc(t.slice(an[j][0],e))+"</span>"; p=e; }
+    for(var j=0;j<an.length;j++){ var e=j+1<an.length?an[j+1][0]:t.length; h+="<span class='s361'"+(an[j].length>2?" data-o551='"+an[j][2]+"'":"")+"><span class='k361'>"+esc(raw?an[j][1]:sh(an[j][1]))+"</span>"+esc(t.slice(an[j][0],e))+"</span>"; p=e; }
     return h; }
   function toks(raw){ var r=[],m,re=/\S+/g; while((m=re.exec(raw))) r.push([m.index,m[0]]); return r; }
   /* Akkorde ohne Heft-Position verteilen; raw = bereits transponierte Akkordzeile */

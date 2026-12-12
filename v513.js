@@ -398,18 +398,21 @@ window.BPP_BUILD="5.13"; window.BPP_SHOW="5.13";
 (function(){
   if(window.bppV513seek) return; window.bppV513seek=1;
 
-  var resumeTarget=0, resumeUsed=false, reachedResume=false, locked=false, allowUntil=0, allowWhy="";
+  var resumeTarget=0, resumeId=null, resumeUsed=false, reachedResume=false, locked=false, allowUntil=0, allowWhy=""; /* [Grok-Bot] V5.51: resumeId */
   var backLog=[], t0=Date.now();
   var proto=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,"currentTime");
   try{
     var m=JSON.parse(window.bppBootMem||localStorage.getItem("bpp-mem")||"{}")||{};
     var id=m.lastId, st=(m.songs&&id&&m.songs[id])||{};
-    resumeTarget=+st.time||0;
+    resumeTarget=+st.time||0; resumeId=id||null;
   }catch(e){}
   if(!(resumeTarget>=3)) resumeTarget=0;
 
   function near(a,b,d){ return isFinite(a)&&isFinite(b)&&Math.abs(a-b)<=(d==null?1.6:d); }
   function now(){ return Date.now(); }
+  /* [Grok-Bot] V5.51: Resume-Zeit nur fuer das eigene Lied (sonst startete z. B. Ganesha Mantra bei der Zeit von Durga Calisa) */
+  function curId(el){ var c=null; try{ c=el&&el.getAttribute&&el.getAttribute("data-prayer"); }catch(e){} if(!c){ try{ c=(typeof i==="number"&&i>=0&&PRAYERS[i])?PRAYERS[i].id:null; }catch(e){} } return c; }
+  function tgt(el){ if(!(resumeTarget>=3)) return 0; var c=curId(el); if(!resumeId||!c||c!==resumeId) return 0; return resumeTarget; }
   function userOk(){
     if(now()<allowUntil) return true;
     /* [Grok-Bot] V5.22: nur Gesten an der Audio-Leiste (bppUserSeekOk513), nicht jeder Seitenklick */
@@ -459,16 +462,17 @@ window.BPP_BUILD="5.13"; window.BPP_SHOW="5.13";
     inGuard=true;
     try{
     v=+v;
+    var RT=tgt(el);
     var cur=0;
     try{ cur=proto.get.call(el); }catch(e){}
     var repWhy=isRepeatSeek(cur,v);
     if(userOk() || repWhy){
-      if(resumeTarget>=3&&!resumeUsed&&near(v,resumeTarget,2)) markResume();
+      if(RT>=3&&!resumeUsed&&near(v,RT,2)) markResume();
       if(repWhy){ locked=false; backLog=[]; window.bppSeekWatchdog513=0; }
       return setter.call(el,v);
     }
     /* genau ein automatisches Resume */
-    if(!resumeUsed && resumeTarget>=3 && near(v, resumeTarget, 2) && cur < resumeTarget+0.5){
+    if(!resumeUsed && RT>=3 && near(v, RT, 2) && cur < RT+0.5){
       markResume();
       return setter.call(el,v);
     }
@@ -480,7 +484,7 @@ window.BPP_BUILD="5.13"; window.BPP_SHOW="5.13";
        Ausnahme: Src-Reload hat currentTime auf 0 gesetzt, bevor die Resume-Position
        je gehalten wurde – dann den einen Resume-Seek zu Ende führen. */
     if(resumeUsed || window.bppResumeOnce504 || window.bppResumeOnce){
-      var stillBefore=resumeTarget>=3 && cur<resumeTarget-0.3 && near(v,resumeTarget,2) && !reachedResume && (now()-t0<12000);
+      var stillBefore=RT>=3 && cur<RT-0.3 && near(v,RT,2) && !reachedResume && (now()-t0<12000);
       if(stillBefore){
         return setter.call(el,v);
       }
@@ -500,7 +504,7 @@ window.BPP_BUILD="5.13"; window.BPP_SHOW="5.13";
       return cur;
     }
     /* vor dem Resume: nur Ziel oder harmloses 0->ziel */
-    if(resumeTarget>=3 && near(v, resumeTarget, 2)){
+    if(RT>=3 && near(v, RT, 2)){
       markResume();
       return setter.call(el,v);
     }
@@ -572,7 +576,7 @@ window.BPP_BUILD="5.13"; window.BPP_SHOW="5.13";
         if(want && want!==curId && (userOk() || autoRep)){
           var st=0;
           try{ st=+((typeof songState==="function"&&songState(want).time)||0); }catch(e){}
-          resumeTarget=st>=3?st:0;
+          resumeTarget=st>=3?st:0; resumeId=want;
           resumeUsed=false;
           window.bppAllowSeek513("play-switch", 2500);
         } else if(want && want===curId && (userOk() || autoRep || mode==="str")){
@@ -615,16 +619,17 @@ window.BPP_BUILD="5.13"; window.BPP_SHOW="5.13";
   function completeResume(){
     try{
       if(reachedResume) return;
-      if(!(resumeTarget>=3)) return;
       if(now()-t0>12000) return;
       var el=document.getElementById("a"); if(!el) return;
+      var RT=tgt(el); if(!(RT>=3)) return; /* [Grok-Bot] V5.51: nur fuer das Lied des Resume-Ziels */
       var cur=0; try{ cur=el.currentTime; }catch(e){}
-      if(cur>=resumeTarget+0.4){ reachedResume=true; markResume(); return; }
+      if(cur>=RT+0.4){ reachedResume=true; markResume(); return; }
       if(el.readyState<1 || !isFinite(el.duration)) return;
-      if(cur < resumeTarget-0.3){
+      if(RT>=el.duration-1) return;
+      if(cur < RT-0.3){
         /* Als Resume-Owner den einen Seek zu Ende führen (nach Src-Reload auf 0). */
         inGuard=true;
-        try{ proto.set.call(el, resumeTarget); }finally{ inGuard=false; }
+        try{ proto.set.call(el, RT); }finally{ inGuard=false; }
         markResume();
       }
     }catch(e){}
@@ -642,7 +647,7 @@ window.BPP_BUILD="5.13"; window.BPP_SHOW="5.13";
   window.bppV513SeekApi={
     locked:function(){ return locked; },
     used:function(){ return resumeUsed; },
-    target:function(){ return resumeTarget; },
+    target:function(){ return resumeTarget; }, targetId:function(){ return resumeId; },
     reset:function(){ locked=false; backLog=[]; window.bppSeekWatchdog513=0; }
   };
 })();

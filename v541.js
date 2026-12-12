@@ -2,7 +2,7 @@
    „✎ Liste bearbeiten“ ist ein Eintrag im Auswahlmenü „★ Meine Gebete“ (auch bei leerer Liste); „✓ Fertig“ steht oben im Fenster. Zustand in localStorage "bpp-myfix541" ("1" = fest, "0" = bearbeiten; Standard fest). Liste in "bpp-my540".
    V5.41.1: Offenes Select nicht im DOM verschieben (sonst klappt es zu). #bppMy540 bleibt letztes Kind.
    V5.41.2: Kein eigener ✎-Knopf mehr in der Menüzeile. Auf schmalen Schirmen kurze Labels ohne Ellipse, bei Bedarf zwei Zeilen. */
-window.BPP_BUILD="5.41"; window.BPP_SHOW="5.41";
+window.BPP_BUILD=window.BPP_SHOW=(window.BPP_VERSION||"5.41"); /* [Grok-Bot] V5.51: Anzeige folgt BPP_VERSION (index.html) */
 (function(){
   if(window.bppV541) return; window.bppV541=1;
   var K="bpp-myfix541";

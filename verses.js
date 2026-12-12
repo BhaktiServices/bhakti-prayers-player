@@ -24,15 +24,15 @@
       { n:"3", lines:[ L("mīnākṛtekamaṭha-rūpa varāha mūrte"), L("trai-vikramāya guhane bṛḥ rāma rāma"), L("śrī rāmakṛṣṇa yadu nandana kalki rūpa"), L("gopāla kṛṣṇa"+R) ] },
       { n:"4", lines:[ L("govinda mādhava mukunda parāt pareśa"), L("dāmodarābja dhara nandaka dhāri śauri"), L("gogopa gopijana sambṛta dhīna bandho"), L("gopi janapriya"+R) ] },
       { n:"5", lines:[ L("kṣīrābdhiśāyin bhujagādhi patalpaśāyin"), L("sat bhakta hṛt sadhanaśāyin ramāṅgaśāyin"), L("śrī gopa bhāma mṛdu talpa sukādhīśāyin"), L("gogopa vallabha"+R) ] },
-      { n:"6", lines:[ L("śrī kaśyapātri sukha nārada gautamādi"), L("brahmaṛṣi saṅgamani saṅgava bhāra teśauḥ"), L("tiṣṭanti deva tava darśana bhagya hetoḥ"), L("gopāla sekara"+R) ] },
-      { n:"7", lines:[ L("mandhārajādhi tulasī dala mallikādyaiḥ"), L("mālyāni añjali pute samūdhā haranti"), L("tiṣṭanti tvat bhavata dhāra tale munīndraḥ"), L("rādhā manohara"+R) ] },
+      { n:"6", lines:[ L("śrī kaśyapātri sukha nārada gautamādi"), L("brahmaṛṣi saṅgamani saṅgava bhāra teśauḥ"), L("tiṣṭhanti deva tava darśana bhagya hetoḥ"), L("gopāla sekara"+R) ] },
+      { n:"7", lines:[ L("mandhārajādhi tulasī dala mallikādyaiḥ"), L("mālyāni añjali pute samūdhā haranti"), L("tiṣṭhanti tvat bhavata dhāra tale munīndraḥ"), L("rādhā manohara"+R) ] },
       { n:"8", lines:[ L("vedatrayam patati gautama kannaguhyāḥ"), L("gayanti sat guṇa gaṇau varadāsa vargāḥ"), L("sankīrtayanti tava nāma kadhāvi śeṣāḥ"), L("śrī nāradādi ṛṣayā tava suprabhātam") ] },
       { n:"9", lines:[ L("govardhano dharaṇa gopa kiśora gopa gopi"), L("janāmṛta suveṣa bhavābdi pota"), L("trilokya mohana sumaṅgala divya deha"), L("śrī rukmiṇīśa varadha tava suprabhātam") ] },
       { n:"10", lines:[ L("śrī vatsa cina śaraṇāgata pārijāta"), L("bhaktārti bhañjana kṛpākara dhīna-bhando"), L("dityānta gāyati janapriya divya rūpa"), L("śrī nanda gopa tanayā tava suprabhātam") ] },
       { n:"11", lines:[ L("padmākṣa padma-mukha padma-dharā prameya"), L("padmālayāsra hṛta-padma nivāsa śauri"), L("padmodbhavāti surasevita pāda-padma"), L("padmādhi nātha"+R) ] },
       { n:"12", lines:[ L("vṛndātale viharanāya mahendra vandyā"), L("kandarpa darpa hara tinya sudheśa rūpa"), L("candrā nanāya sidha candana lipna dehā"), L("govinda yādhava"+R) ] },
       { n:"13", lines:[ L("śrī nanda nandana yaśodā kumāra dhīrā"), L("maīyānga dhinada vicona supuṣpa hārā"), L("nīlam bhudhāḥ su śarīra ramā vihārā"), L("gopāla deva"+R) ] },
-      { n:"14", lines:[ L("śrībhai śrījān bhavati satya suganti bhadrā"), L("śrī mitravinda divasaḥ prabhū putṛ kādhyaiḥ"), L("tiṣṭanti divya bhavame tava seva nārdham"), L("gopi mana priya"+R) ] },
+      { n:"14", lines:[ L("śrībhai śrījān bhavati satya suganti bhadrā"), L("śrī mitravinda divasaḥ prabhū putṛ kādhyaiḥ"), L("tiṣṭhanti divya bhavame tava seva nārdham"), L("gopi mana priya"+R) ] },
       { n:"15", lines:[ L("śrī kṛṣṇa acyuta ananta mukunda śauri"), L("rādhā manohara janārdana cakrapāne"), L("nāmāni divya munai-yurna niśam vadanti"), L("brāhmi muhūrta samaye tava suprabhātam") ] },
       { n:"Schluss ", lines:[ L("śrī kṛṣṇa suprabhātam","D",4), L("ye pathanti aharniśam",""), L("bhūri kṛtān mahā pāpān","G",5), L("śrī kṛṣṇar-graha hetukam","D") ] }
     ]);
