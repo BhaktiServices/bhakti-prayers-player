@@ -31,7 +31,7 @@ window.BPP_BUILD="3.15"; window.BPP_SHOW="3.15";
   var q=new URLSearchParams(location.search), pid=q.get("p"); if(!pid) return;
   function go(){
     if(typeof PRAYERS==="undefined"||typeof play!=="function") return setTimeout(go,200);
-    var idx=PRAYERS.findIndex(function(p){ return p.id===pid; }); if(idx<0) return;
+    var idx=PRAYERS.findIndex(function(p){ return p.id===pid; }); if(idx<0){ go.n=(go.n||0)+1; if(go.n<75) setTimeout(go,200); return; } /* [Grok-Bot] V5.51: HQ-Eintraege (svd-*) legt v535 erst nach dem ersten Listenaufbau an - bis 15 s warten statt leerer Player */
     var l=(q.get("lang")||"").toLowerCase(); if(l==="cs") l="cz";
     if(LS.indexOf(l)<0){ l="en"; (navigator.languages||[navigator.language||""]).some(function(x){ x=String(x).slice(0,2).toLowerCase(); if(x==="cs") x="cz"; if(LS.indexOf(x)>=0){ l=x; return true; } }); }
     try{ if(lang!==l) setLang(l); }catch(e){}

@@ -17,7 +17,7 @@ window.BPP_BUILD="5.33"; window.BPP_SHOW="5.33";
 (function(){
   if(window.bppV533) return; window.bppV533=1;
 
-  var lastTick=Date.now(), hiddenAt=0, mismatchSince=0, manualSeen=0, manualK=null, pendSince=0, lastGoodT=0, lastWake=0;
+  var lastTick=Date.now(), hiddenAt=0, mismatchSince=0, manualSeen=0, manualK=null, pendSince=0, lastGoodT=0, lastGoodSrc="", lastWake=0; /* [Grok-Bot] V5.51: lastGoodSrc */
 
   function now(){ return Date.now(); }
   function media(){ return document.getElementById("a"); }
@@ -83,7 +83,7 @@ window.BPP_BUILD="5.33"; window.BPP_SHOW="5.33";
     var a=media(); if(!a) return;
     try{
       if(!a.error || a.error.code!==2 || !a.getAttribute("src")) return; /* nur Netzfehler */
-      var t=a.currentTime||lastGoodT||0;
+      var t=a.currentTime||(a.getAttribute("src")===lastGoodSrc?lastGoodT:0)||0; /* [Grok-Bot] V5.51: keine Zeit eines anderen Lieds */
       a.load();
       a.addEventListener("loadedmetadata", function(){
         try{ if(typeof window.bppAllowSeek513==="function") window.bppAllowSeek513("wake-recover", 3000); }catch(e){}
@@ -117,7 +117,7 @@ window.BPP_BUILD="5.33"; window.BPP_SHOW="5.33";
   setInterval(function(){
     var t=now(), gap=t-lastTick; lastTick=t;
     if(gap>4000) wake("gap");
-    try{ var a=media(); if(a && !a.error && isFinite(a.currentTime) && a.currentTime>0) lastGoodT=a.currentTime; }catch(e){}
+    try{ var a=media(); if(a && !a.error && isFinite(a.currentTime) && a.currentTime>0){ lastGoodT=a.currentTime; lastGoodSrc=a.getAttribute("src")||""; } }catch(e){}
     if(!ready()||!autoOn()||!playing()){ mismatchSince=0; return; }
     var tg=target(); if(!tg){ mismatchSince=0; return; }
     var ck=curK();

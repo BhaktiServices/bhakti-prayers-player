@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#041236"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BPPlayer"><!-- [Grok-Bot] V3.41 -->
 <title>Bhakti Prayers Player V5.21</title>
 <script>/* [Grok-Bot] V3.30: zentrale Version - aeltere Skripte (V1.66 usw.) koennen Kopf und Titel nicht mehr kurz ueberschreiben */
-window.BPP_VERSION="5.41";
+window.BPP_VERSION="5.51";
 /* [Grok-Bot] V5.33: lokale Skripte, die nicht laden (z. B. Netz nach dem Ruhemodus weg), fuer den Mischstand-Schutz merken */
 window.bppScriptFail533=[]; window.addEventListener("error",function(e){ try{ var t=e&&e.target; if(t&&t.tagName==="SCRIPT"&&t.src&&t.src.indexOf(location.origin)===0) window.bppScriptFail533.push(t.src); }catch(x){} },true);
 window.BPP_YT_ENABLED=false; /* [Grok-Bot] V5.13: YouTube vorerst aus; Schalter, Code bleibt */
@@ -27,6 +27,8 @@ window.bppWrapMarkers489=function(to,from){
   if(!has && !location.search && !L.getItem("bpp-first-run-done")) history.replaceState(null,"",location.pathname+"?p=guru-stotram&t=0&rec=pbj&cols=2&chords=zeile&tr=1&src=mp3"+location.hash);
   L.setItem("bpp-first-run-done","1"); }catch(e){} })();
 try{ window.bppBootMem=localStorage.getItem("bpp-mem"); }catch(e){} /* [Grok-Bot] V3.62: Stand vor dem Start merken (Position wiederherstellen) */
+try{ (function(){ var q=new URLSearchParams(location.search).get("p"); if(!q||!window.bppBootMem) return; var M={"vishnu-arati":"final-prayers","hanuman-bhavani":"hanuman"}; q=M[q]||q;
+  var m=JSON.parse(window.bppBootMem)||{}; if(m.lastId&&m.lastId!==q){ delete m.lastId; window.bppBootMem=JSON.stringify(m); } })(); }catch(e){} /* [Grok-Bot] V5.51: Direktlink auf ein anderes Lied -> keine Resume-Zeit des vorigen Lieds (v362/v477/v504/v513 lesen bppBootMem) */
 (function(){
   var V="V"+window.BPP_VERSION, RX=/V\d+\.\d+[a-z]?/g;
   try{
@@ -232,7 +234,7 @@ body.show-ch .rowline .rch{display:block}
 <script src="lang-en.js"></script>
 <script src="govinda.js?v=17"></script>
 <!-- [Grok.com] kavacham.js?v=30: Nrsimha-Gebet von Heft Seite 12 ans Ende des Kavacam -->
-<script src="kavacham.js?v=31"></script>
+<script src="kavacham.js?v=32"></script>
 <script src="morning-prayers.js"></script>
 <script src="ramanuja.js?v=1"></script>
 <script src="bhajare.js?v=1"></script>
@@ -241,7 +243,7 @@ body.show-ch .rowline .rch{display:block}
 <script src="kavacham-chords.js?v=2"></script><!-- [Grok.com] Kavacam Akkorde je Zeile, nach dem allgemeinen Teiler -->
 <script src="hanuman-yt.js?v=2"></script>
 <script src="hanuman2.js?v=6"></script><!-- [Grok.com] Hanuman Pandita Bhavani unter Weitere -->
-<script src="verses.js?v=38"></script>
+<script src="verses.js?v=39"></script>
 <script src="transpose.js"></script>
 <script src="autoscroll.js?v=55"></script>
 <script src="marks.js?v=42"></script>
@@ -250,7 +252,7 @@ body.show-ch .rowline .rch{display:block}
 <script src="saprem.js?v=3"></script>
 <script src="vchalisa.js?v=1"></script>
 <script src="v490.js?v=4902"></script><!-- V4.90 data owner before initial prayer/session restoration -->
-<script src="prayers-v333.js?v=377"></script><!-- [Grok-Bot] V3.33 Durga Calisa, Panduranga Arati, Vedic Chants -->
+<script src="prayers-v333.js?v=378"></script><!-- [Grok-Bot] V3.33 Durga Calisa, Panduranga Arati, Vedic Chants -->
 <script src="v222.js?v=4901"></script><!-- [Grok.com] YouTube Bhakti Marga Music, nur wo noch keins steht -->
 <script src="v221.js?v=222"></script><!-- [Grok.com] Heft-Reihenfolge, Ashtottaram --><!-- [Grok.com] Om aus der Abend-MP3, nicht in den Lyrics -->
 <script src="listview.js?v=41"></script>
@@ -779,7 +781,7 @@ layoutLyrics();
 <script src="v312.js?v=4901"></script><!-- [Grok-Bot] V3.12 Vishwananda Calisa Strophen, Akkorde, Zeiten -->
 <script src="v313.js?v=1"></script><!-- [Grok-Bot] V3.13 Taste P = Play/Pause -->
 <script src="v314.js?v=2"></script><!-- [Grok-Bot] V3.14 Telegram-Quelle -->
-<script src="v315.js?v=3"></script><!-- [Grok-Bot] V3.15 Direktlinks + Teilen -->
+<script src="v315.js?v=4"></script><!-- [Grok-Bot] V3.15 Direktlinks + Teilen -->
 <script src="v316.js?v=14"></script><!-- [Grok-Bot] V3.16 Hilfe-Sprechblase -->
 <script src="v317.js?v=1"></script><!-- [Grok-Bot] V3.17 Menues nach SVD-Heften -->
 <script src="v318.js?v=2"></script><!-- [Grok-Bot] V3.18 Hilfe neben Sprachwahl -->
@@ -825,7 +827,7 @@ layoutLyrics();
 <script src="v360.js?v=1"></script><!-- [Grok-Bot] V3.60 Pfeiltasten markieren Strophe, Enter springt -->
 <!-- [Grok-Bot] V3.63: v361.js ersetzt durch v363.js -->
 <script src="v362.js?v=3"></script><!-- [Grok-Bot] V3.62 Position nach Neustart, VSN-Korrekturen -->
-<script src="v365.js?v=4901"></script><!-- [Grok-Bot] V3.65 Narasimha 4 hare-e nach Heft (ersetzt v364.js) -->
+<script src="v365.js?v=4902"></script><!-- [Grok-Bot] V3.65 Narasimha 4 hare-e nach Heft (ersetzt v364.js) -->
 <script src="v366.js?v=463"></script><!-- [Grok-Bot] V3.66 Offline-Status links unten, Orte 24 h -->
 <script src="v367.js?v=4"></script><!-- [Grok-Bot] V3.67 Sri/Bhu/Nila/Narayana Suktam mit Aufnahme -->
 <script src="v368.js?v=1"></script><!-- [Grok-Bot] V3.68 Narayana Schlusszeile -->
@@ -940,7 +942,7 @@ layoutLyrics();
 <script src="v504.js?v=1"></script><!-- [Grok-Bot] V5.04: Resume-Seek nur einmal (kein 1s-Loop) -->
 <script src="v510.js?v=9"></script><!-- [Grok-Bot] V5.10/V5.20/V5.21: Mitsingen-Marken; Groß-Fit aus -->
 <script src="v511.js?v=521"></script><!-- [Grok-Bot] V5.11/V5.21: Standard-Spalten nach Breite; Groß-2-Spalten aus -->
-<script src="v513.js?v=7"></script><!-- [Grok-Bot] V5.13/V5.18: Seek-Watchdog, manuelle/Repeat-Seeks frei -->
+<script src="v513.js?v=8"></script><!-- [Grok-Bot] V5.13/V5.18: Seek-Watchdog, manuelle/Repeat-Seeks frei -->
 <script src="v514.js?v=1"></script><!-- [Grok-Bot] V5.14: Stile Swami, Rishi, Brahmachari -->
 <script src="v515.js?v=11"></script><!-- [Grok-Bot] V5.15/V5.21: YT aus, Kontrast, Kopf ≤430px; Groß-Layout aus -->
 <script src="v518.js?v=1"></script><!-- [Grok-Bot] V5.18: manuelle Sprünge + Wiederholen am Watchdog vorbei --><script src="v520.js?v=2"></script><!-- [Grok-Bot] V5.20: Mitsingen lückenhafte Marken --><script src="v521.js?v=2"></script><!-- [Grok-Bot] V5.21: Groß/Anzeige wie V4.91, Noten aus, heutige Fixes behalten -->
@@ -957,14 +959,15 @@ layoutLyrics();
 <script src="v530.js?v=1"></script><!-- [Grok-Bot] V5.30: nach 1-Prayer-Wiederholung folgt die Normalansicht wieder den Lyrics -->
 <script src="v531.js?v=1"></script><!-- [Grok-Bot] V5.31: nur eine Instanz spielt gleichzeitig (Tabs, Fenster, PWA, gleicher Browser) -->
 <script src="v532.js?v=1"></script><!-- [Grok-Bot] V5.32: Normalansicht und Groß zeigen dieselbe Strophennummer -->
-<script src="v533.js?v=1"></script><!-- [Grok-Bot] V5.33: Mitsingen bleibt nach Ruhemodus an der Aufnahme (Wächter + Aufwachen) -->
+<script src="v533.js?v=2"></script><!-- [Grok-Bot] V5.33: Mitsingen bleibt nach Ruhemodus an der Aufnahme (Wächter + Aufwachen) -->
 <script src="v534.js?v=1"></script><!-- [Grok-Bot] V5.34: Groß bleibt bei der Aufnahme und passt nach dem Drehen in die Breite -->
 <script src="v535.js?v=17"></script><!-- [Grok-Bot] V5.35: neue Studio-Aufnahmen Samstag SVD (192 kbit/s): gleiche Darbietung = bessere Datei, sonst Zusatz-Taste Rec: SVD -->
 <script src="v546.js?v=5"></script><!-- [Grok-Bot] V5.46d Vishnu-Arati Str. 18 (nach Merge): Leerzeile und (all) vor Mahavatara -->
 <script src="v540.js?v=2"></script><!-- [Grok-Bot] V5.40: Meine Gebete (eigene Liste) + Repeat Liste ueberarbeitet -->
-<script src="v541.js?v=3"></script><!-- [Grok-Bot] V5.41: festes Menue Meine Gebete + Taste Bearbeiten/Fertig -->
+<script src="v541.js?v=4"></script><!-- [Grok-Bot] V5.41: festes Menue Meine Gebete + Taste Bearbeiten/Fertig -->
 <script src="v547.js?v=1"></script><!-- [Grok-Bot] V5.48: offline ohne gespeicherte HQ-Datei automatisch auf die gespeicherte Aufnahme (Pbj/Mtj); Rec-Tasten verlieren keine Klicks mehr -->
 <script src="v550.js?v=1"></script><!-- [Grok-Bot] V5.50: Play-Modus - oben nur Playerzeile, Lyrics mit viel Platz; Ausrichtung bei Start und jedem 3. Strophenwechsel -->
+<script src="v551.js?v=1"></script><!-- [Grok-Bot] V5.51: Versionsanzeige folgt BPP_VERSION; EN-Oberflaeche ohne deutsche Resttexte -->
 <script>/* [Grok-Bot] V5.33: Mischstand-Schutz. Nach dem Ruhemodus konnte ein alter Service Worker zu dieser index.html
    alte oder fehlende Skripte liefern (z. B. v307.js ohne V5.30-Fix, v530–v533 fehlten) – dann lief Mitsingen nicht
    mit. Erkennt das einmalig und lädt sauber neu, sobald das Netz wieder da ist (höchstens 1x in 10 min). */
