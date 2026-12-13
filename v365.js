@@ -36,8 +36,8 @@
   /* [Grok-Bot] V5.55b: Str. 1 (und Wdh. Str. 10) nach SVD Morning Prayers with chords V0424K S. 17 (Claus 13.12.2026):
      G auf "hare" (1a), F/C bzw. hier vorhandene Akkorde auf "janoṁ"/"saṅkaṭa" (1c/1d), F auf "kare" (1e), G F C ueber jaya/jagadīśa/hare (1f).
      Akkorde selbst bleiben wie in der App (1b C statt SVD F; 1c ohne SVD-"(G)"; 1f ohne mittleres F des SVD-Hefts). */
-  var VA_STR2={"swāmī jaya jagadīśa hare":[[[6,"C"],[20,"G"]]],
-    "bhakta janoṁ ke saṅkaṭa":[[[7,"F"],[16,"C"]]],"dasa janoṁ ke saṅkaṭa":[[[0,"G"],[5,"F"],[14,"C"]]],"kṣaṇa me dūra kare":[[[0,"G"],[14,"F"]]],
+  var VA_STR2={"swāmī jaya jagadīśa hare":[[[6,"F"],[20,"G"]],[[6,"C"],[20,"G"]]],
+    "bhakta janoṁ ke saṅkaṭa":[[[0,"(G)"],[7,"F"],[16,"C"]],[[7,"F"],[16,"C"]]], /* V5.57: SVD S. 17 (G) F C */"dasa janoṁ ke saṅkaṭa":[[[0,"G"],[5,"F"],[14,"C"]]],"kṣaṇa me dūra kare":[[[0,"G"],[14,"F"]]],
     "jo dhyāve phala pāve":[[[0,"C"]]],"duḥkha binase mana kā":[[[0,"F"],[19,"G"]]],"swāmī duḥkha binase mana kā":[[[6,"F"],[25,"G"]]],
     "sukha sampatti ghara āve (2)":[[[0,"(G)"],[9,"F"],[21,"C"]]],"sukha sampatti ghara āve":[[[0,"(G)"],[9,"F"],[21,"C"]]],"kaṣṭa miṭe tana kā":[[[0,"G"],[16,"F"]]],
     "oṁ jaya jagadīśa hare":[[[3,"G"],[14,"F"],[19,"C"]],[[0,"C"],[17,"G"]],[[3,"G"],[17,"C"]]],"oṁ jay jagadīśa hare":[[[3,"G"],[13,"F"],[18,"C"]]],
@@ -50,6 +50,10 @@
   var TXTM={"final-prayers":VA_STR2,"vishnu-arati":VA_STR2,
     "giridhari-arati":{"mane chākar rākho jī giridhārī lāla":[[[5,"C"],[12,"G"],[18,"C"],[25,"F"]]],"chākar rākho jī giridhārī lāla":[[[0,"C"],[7,"G"],[13,"C"],[20,"F"]]],
       "chākar rākho jī shyam mhane":[[[0,"C"],[7,"G"],[13,"C"],[16,"F"]]],"chākar rākho jī govinda mhane":[[[0,"C"],[7,"G"],[13,"C"],[18,"F"]]]}};
+  /* [Grok-Bot] V5.57: Heft-Abgleich (Claus 13.12.2026) - Akkordlagen, die klar vom Heft abweichen, je Zeilentext korrigiert.
+     Quelle: Prathana (with chords) bzw. SVD with chords, wo Prathana fuer die Zeile keine Lage hat; nur wenn die Akkordfolge passt (seq). */
+  var FIX557={"guru-stotram":{"tat padaṃ darśitaṃ yena":[[[0,"C"],[15,"G"]]],"tasmai śrī gurave namaḥ":[[[0,"G"],[13,"C"]]]},"narasimha":{"jaya jagadīśa hare-e,":[[[16,"F"],[19,"C"]]],"jaya nṛśiṅga dev,":[[[5,"Bb"]]]},"lakshmi-arati":{"oṃ jaya lakṣmī mātā":[[[3,"G"],[15,"C"]]]},"kavacham":{"catur bhujaṁ komalāṅgaṁ":[[[0,"Bb"],[15,"C"],[20,"F"]]],"svarṇa kuṇḍala śobhitam":[[[0,"Gm"],[15,"C"],[20,"Dm"]]],"garutmatā ca vinayāt":[[[0,"Bb"],[13,"C"],[17,"Dm"]]],"sva hṛt kamala saṁ-vāsaṁ":[[[0,"Dm"],[10,"Bb"],[15,"C"],[19,"Dm"]]],"vaktraṁ pātvindu vadanaṁ":[[[0,"Bb"],[17,"C"],[21,"Dm"]]],"karau me deva varado":[[[0,"Bb"],[14,"C"],[18,"F"]]],"guhyaṁ me pātu guhyānāṁ":[[[0,"Bb"],[15,"C"],[20,"Dm"]]],"diśi me sarvatomukhaḥ":[[[0,"Gm"],[13,"C"],[18,"Dm"]]],"idaṁ nṛsiṁha kavacaṁ":[[[0,"Bb"],[13,"C"],[17,"F"]]],"putravān dhanavān loke":[[[0,"Dm"],[9,"Bb"],[14,"C"],[18,"Dm"]]],"vṛś-cikoraga sambhūta":[[[4,"Dm"],[10,"Bb"],[16,"C"],[19,"Dm"]]],"bhuje vā tāla pātre vā":[[[0,"Bb"],[14,"C"],[20,"F"]]],"sarva maṅgala maṅgalyaṁ":[[[0,"Bb"],[14,"C"],[20,"F"]]],"tilakaṁ vinyased yas tu":[[[0,"Bb"],[13,"C"],[21,"F"]]],"saṁ-harantaṁ bharantaṁ":[[[0,"Bb"],[13,"C"],[16,"F"]]],"iti śrī brahmāṇḍa purāṇe":[[[4,"Dm"],[12,"Bb"],[18,"C"],[22,"Dm"]]],"jaya nṛśiṅga dev":[[[5,"Bb"]]]},"hanuman":{"buddhi hīna tanu jāni-ke":[[[0,"D"],[17,"C"]]],"bala buddhi vidyā dehu mohi":[[[18,"C"]]],"jaya hanumān jñāna guna sāgara":[[[0,"D"],[13,"C"]]],"rāma dūta atulita bala dhāmā":[[[13,"C"]]],"añjani putra pavana suta nāmā":[[[0,"G"],[15,"D"]]],"śrī rām jai rām jai jai rām":[[[0,"D"],[16,"C"]]]},"vchalisa":{"Satguru Dev Ke Prem Se":[[[20,"F"]]]},"panduranga-arati":{"pāve jivalagā jai dev jai dev":[[[11,"G"],[18,"D"]]],"jagaduddhārāsāṭhī rāyā tū phirasī":[[[20,"G"],[26,"D"]]],"mhaṇunī śaraṇa ālo tuze caraṇāsī":[[[21,"G"],[24,"A"]]],"pāve jivalagā jai dev jai dev ://":[[[11,"G"],[18,"D"]]]},"final-prayers":{"tvam eva vidyā draviṇaṁ tvam eva":[[[20,"F"],[29,"G"]]],"tvam eva sarvaṁ mama deva deva (2×)":[[[5,"Am"],[12,"C"],[21,"G"],[26,"C"]]],"tamaso mā jyotir gamaya":[[[0,"C"],[10,"F"],[21,"C"]]],"mṛtyor mā amṛtaṁ gamaya":[[[0,"G"],[10,"F"],[21,"C"]]],"lokāḥ samastāḥ sukhino bhavantu (3×)":[[[0,"C"],[10,"Bb"],[15,"F"],[29,"C"]]],"parasmai parabrahmaṇe paraṁjyotiṣe svāhā":[[[0,"Bm"],[35,"C"]]]},"vishnu-arati":null}; FIX557["vishnu-arati"]=FIX557["final-prayers"];
+  function fix557(id,t,src){ var C=FIX557[id]&&FIX557[id][t]; if(!C||!src) return null; var s=norm(src.textContent); for(var k=0;k<C.length;k++){ if(seq(C[k])===s) return C[k]; } return null; }
   var XFER={"narasimha-abend":"narasimha"};
   var NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
   function cpar(c){ var m=/^\(?([A-G])([#b]?)([^)]*)\)?$/.exec(String(c)); if(!m) return null; return [(NOTE[m[1]]+(m[2]==="#"?1:m[2]==="b"?11:0))%12,m[3],c.charAt(0)==="("]; }
@@ -132,6 +136,7 @@
         var an=BYTXT[id]?null:M[zi+"/"+li], raw=false;
         if(BYTXT[id]&&TXT[id]){ var tq=TXT[id][norm(t)]; if(tq&&(!src||norm(src.textContent)===seq(tq))) an=tq; } /* [Grok-Bot] V4.43 */
         if(!an||BYTXT[id]){ var tn=norm(t), mm=multi(id,tn,src); if(mm&&(!an||an===(TXT[id]||{})[tn])) an=mm; } if(!an){ var xa=xfer(id,norm(t),src); if(xa){ an=xa; raw=true; } } /* [Grok-Bot] V5.55 */
+        var fx=fix557(id,norm(t),src); if(fx){ an=fx; raw=false; } /* [Grok-Bot] V5.57 */
         if(!an){ if(!src) return; an=dist(t,src.textContent); raw=true; if(!an) return; }
         var col=src?getComputedStyle(src).color:"";
         if(src) src.classList.add("h361");
@@ -147,6 +152,7 @@
       if(ov){ an=ov; } else if(an&&src&&norm(src.textContent)!==seq(an)) an=null;
       if(!an&&src&&TXT2[id]&&TXT2[id][t]) TXT2[id][t].forEach(function(a){ if(!an&&norm(src.textContent)===seq(a)) an=a; });
       if(!an&&!ov){ var mm=multi(id,t,src); if(mm) an=mm; } if(!an&&!ov){ var xa=xfer(id,t,src); if(xa){ an=xa; raw=true; } } /* [Grok-Bot] V5.55 */
+      if(!ov){ var fx=fix557(id,t,src); if(fx){ an=fx; raw=false; } } /* [Grok-Bot] V5.57 */
       if(!an){ if(!src) return; an=dist(t,src.textContent); raw=true; if(!an) return; }
       var col=src?getComputedStyle(src).color:"";
       if(src) src.classList.add("h361");

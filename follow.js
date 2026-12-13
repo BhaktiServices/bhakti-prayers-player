@@ -72,7 +72,7 @@ if(document.readyState==="loading"){ document.write('<script src="v177.js?v=179"
 /* [Grok-Bot] V1.78: Akkorde Giridhari Arati und Vishnu Arati Str. 2-9 nach "Morning Prayer SVD with Chords" (v178.js). */
 if(document.readyState==="loading"){ document.write('<script src="v178.js?v=178"><\/script>'); }
 /* [Grok-Bot] V1.79: Hanuman Chalisa Uebersetzung nach SVD-Heft S. 46-48, Vishnu Arati Str. 1 Akkorde Musikerheft, Giridhari Arati mit Ton (v179.js). */
-if(document.readyState==="loading"){ document.write('<script src="v179.js?v=180"><\/script>'); }
+if(document.readyState==="loading"){ document.write('<script src="v179.js?v=181"><\/script>'); }
 /* [Grok-Bot] V1.80: Giridhari Arati mit den Mira-Strophen der Aufnahme, Uebersetzung und Abfolge (v180.js). */
 if(document.readyState==="loading"){ document.write('<script src="v180.js?v=181"><\/script>'); }
 /* [Grok-Bot] V1.81-V1.83: Ganzseiten-Modus zum Mitlesen (v183.js ersetzt v181/v182: Ende-Bildschirm, voriges/naechstes Prayer, Wiederholen). */

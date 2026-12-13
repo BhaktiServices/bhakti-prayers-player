@@ -24,7 +24,7 @@ window.BPP_BUILD="1.79";
   }
   var V=by("vishnu-arati");
   if(V && V.zeilen){
-    var C1={"1a":"C        G","1b":"C             G","1c":"F        C","1d":"G     F    C","1e":"G         F","1f":"G        C"};
+    var C1={"1a":"C        G","1b":"F             G","1c":"(G)   F        C","1d":"G     F    C","1e":"G         F","1f":"G   F    C"}; /* [Grok-Bot] V5.57: 1b F statt C, 1c mit (G), 1f G F C nach SVD with chords S. 17 (Claus 13.12.2026) */
     V.zeilen.forEach(function(z){ if(C1[z.nr]) z.ch=C1[z.nr]; });
     if((V.quelle||"").indexOf("Musikerheft")<0) V.quelle=(V.quelle||"")+" \u00b7 Akkorde Str. 1: Musikerheft";
   }
