@@ -22,7 +22,7 @@
       v("1a", "Bm     A", "Yatindraya Karuna Karaya - Mangala Mangalame,", "Dem Herrn der Entsagenden, dem Quell des Erbarmens, Segen über Segen.", "To the lord of renunciates, the source of compassion, auspiciousness."),
       v("1b", "Bm     A", "Prapatti Dharmaika Ratāya - Mangala Mangalame", "Dem, der ganz im Weg der Hingabe (Prapatti) aufgeht, Segen über Segen.", "To him wholly devoted to the path of surrender (prapatti), auspiciousness."),
       R(),
-      v("2a", "Bm     A", "Saligram Pratishithaya - Mangala Mangalame,", "Dem, der in Saligram gegründet ist, Segen über Segen.", "To him established in Saligram, auspiciousness."),
+      v("2a", "Bm     A", "Saligram Pratishthitaya - Mangala Mangalame,", "Dem, der in Saligram gegründet ist, Segen über Segen.", "To him established in Saligram, auspiciousness."),
       v("2b", "Bm     A", "Tridhanda Dhārine – Godhagrajaya - Mangala Mangalame", "Dem Träger des dreifachen Stabes, dem älteren Bruder Godas (Andal), Segen über Segen.", "To the bearer of the triple staff, elder brother of Goda (Andal), auspiciousness."),
       R(),
       v("3a", "Bm     A", "Rangesa Kainkary Rathaya Mangala Mangalame", "Dem, der sich am Dienst für den Herrn von Srirangam erfreut, Segen über Segen.", "To him who delights in serving the Lord of Srirangam, auspiciousness."),

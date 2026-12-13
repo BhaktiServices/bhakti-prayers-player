@@ -77,7 +77,7 @@
       v("20", C4, "tumhare bhajana rāma ko pāvai\njanama janama ke duḥkha bisarāvai\nanta kāla raghuvara pura jā-ī\njahām̐ janama hari bhakta kahā-ī",
         "Wer dich besingt, findet Rama und vergisst das Leid vieler Leben. Am Ende geht er in Ramas Reich und wird dort, wo er geboren wird, ein Geweihter Haris genannt.",
         "Whoever sings of you finds Rama and forgets the sorrow of many lives. At the end he goes to Rama's abode, and wherever he is born he is called a devotee of Hari."),
-      v("21", C4, "aura devatā citta na dhara-ī\nhanumata sehī sarva sukha kara-ī\nsankaṭa kaṭe miṭe saba pīrā\njo sumire hanumata bala vīrā",
+      v("21", C4, "aura devatā citta na dhara-ī\nhanumata sehī sarva sukha kara-ī\nsaṅkaṭa kaṭe miṭe saba pīrā\njo sumire hanumata bala vīrā",
         "Auch wer an keinen anderen Gott denkt, findet durch Hanuman alles Glück. Not und Schmerz vergehen für jeden, der an den starken, tapferen Hanuman denkt.",
         "Even without thinking of any other god, one gains all happiness through Hanuman. Troubles end and all pain fades for whoever remembers the strong and brave Hanuman."),
       v("22", C4, "jai jai jai hanumāna gosāṁ-ī\nkṛpā karahu guru deva kī nāṁ-ī\njo sata bāra pāṭa kara koī\nchūṭa-ī bandi mahā sukha hoī",

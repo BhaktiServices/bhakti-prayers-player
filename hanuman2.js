@@ -10,7 +10,7 @@
   zeilen=zeilen.filter(function(z){ return !/siyā vara rāmacandra pada/.test(z.sa||""); });
   zeilen.unshift({
     nr:"1", ch:"D     C     G     D",
-    sa:"maṅgala mūrti maruta nandana\nsakala amaṅgala mula nikandana",
+    sa:"maṅgala mūrti māruta nandana\nsakala amaṅgala mūla nikandana",
     ue:"Dohā. Sohn des Windes, Bild des Segens, der alles Unheil an der Wurzel ausreißt.",
     en:"Doha. Son of the wind, embodiment of blessing, who uproots all misfortune."
   });

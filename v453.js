@@ -64,7 +64,7 @@ window.BPP_BUILD="4.53"; window.BPP_SHOW="4.53";
       var z=baseZeilen.map(cloneZ).filter(function(x){ return !/siyā vara rāmacandra pada/.test(x.sa||""); });
       z.unshift({
         nr:"0", ch:"D     C     G     D",
-        sa:"maṅgala mūrti maruta nandana\nsakala amaṅgala mula nikandana",
+        sa:"maṅgala mūrti māruta nandana\nsakala amaṅgala mūla nikandana",
         ue:"Dohā. Sohn des Windes, Bild des Segens, der alles Unheil an der Wurzel ausreißt.",
         en:"Doha. Son of the wind, embodiment of blessing, who uproots all misfortune."
       });

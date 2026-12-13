@@ -19,7 +19,7 @@
     var o=s.zeilen.slice();
     var R=" haraye tava suprabhātam";
     s.zeilen=build(o, [
-      { n:"1", lines:[ L("śrī kṛṣṇa viṣṇu madhu sūdana kaiṭabhāre","D                              C",0), L("nārāyaṇācyuta tri-vikrama cakra-pāne","D                              C",1), L("daityādi sārja dhara śrī dhāra vāsudeva","D                              C",2), L("gopāla kṛṣṇa"+R,"D          G        D",3) ] },
+      { n:"1", lines:[ L("śrī kṛṣṇa viṣṇu madhu sūdana kaiṭabhāre","D                              C",0), L("nārāyaṇācyuta tri-vikrama cakra-pāṇe","D                              C",1), L("daityādi sārja dhara śrī dhāra vāsudeva","D                              C",2), L("gopāla kṛṣṇa"+R,"D          G        D",3) ] },
       { n:"2", lines:[ L("śrī rukmiṇīśa bhava nāśa hare murāre"), L("rādheṣa gopeṣa surūpa brahmādi vandya"), L("śrī dvārakāśraya vaikuṇṭha pate bhuvanaika mūrte"), L("gopāla deva"+R) ] },
       { n:"3", lines:[ L("mīnākṛtekamaṭha-rūpa varāha mūrte"), L("trai-vikramāya guhane bṛḥ rāma rāma"), L("śrī rāmakṛṣṇa yadu nandana kalki rūpa"), L("gopāla kṛṣṇa"+R) ] },
       { n:"4", lines:[ L("govinda mādhava mukunda parāt pareśa"), L("dāmodarābja dhara nandaka dhāri śauri"), L("gogopa gopijana sambṛta dhīna bandho"), L("gopi janapriya"+R) ] },
@@ -87,7 +87,7 @@
     var q=n.zeilen.slice();
     n.zeilen=build(q, [
       { n:"1", lines:[ L("namaste nārasiṁhāya ://",null,0), L("prahlādāh-lāda dāyine ://",null,1), L("hiraṇyākaśipur vakṣaḥ ://",null,2), L("śilā taṅka nakhālāye ://",null,3) ] },
-      { n:"2", lines:[ L("ito nṛsiṁho parato nṛsiṁho ://",null,4), L("yato yato yāmi tato nṛsiṁho ://",null,5), L("bahir nṛsiṁho hṛdaye nṛsiṁho ://",null,6), L("nṛsiṁham ādiṁ śaranam prapadye ://",null,7) ] },
+      { n:"2", lines:[ L("ito nṛsiṁho parato nṛsiṁho ://",null,4), L("yato yato yāmi tato nṛsiṁho ://",null,5), L("bahir nṛsiṁho hṛdaye nṛsiṁho ://",null,6), L("nṛsiṁham ādiṁ śaraṇam prapadye ://",null,7) ] },
       { n:"3", lines:[ L("tava kara kamala vare-e,",null,8), L("nakhām adbhuta śriṅgāṁ,",null,9), L("dalitā hiraṇyakaśipu,",null,10), L("tanu bhṛṅgam,",null,11) ] },
       { n:"4", lines:[ L("keśava dhṛta nara hari rūpa,",null,12), L("jaya jagadīśa hare-e,",null,13), L("jaya jagadīśa hare,",""), L("jaya jagadīśa hare ://",null,14) ] },
       { n:"5", lines:[ L("jaya nṛśiṅga dev,","Bb",15), L("nṛśiṅga dev,","F"), L("nṛśiṅga dev,","C"), L("nṛśiṅga dev ://","F") ] },
