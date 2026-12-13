@@ -21,6 +21,38 @@
   POS.kavacham["36/1"]=[[16,"F"],[17,"C"]];
   var FSO={kavacham:{"36/2":[],"36/3":[[0,"Bb"],[10,"C"],[17,"Dm"]]},narasimha:{}};
   var TXT2={kavacham:{"jaya jagadīśa hare":[[[16,"F"],[17,"C"]]]}};
+  /* [Grok-Bot] V5.55: Akkordpositionen Viṣṇu Bhagavān Āratī ab Str. 2 (Claus 13.12.2026).
+     Ursache: Die Āratī laeuft seit V3.90 als Teil von final-prayers; dort sucht V4.43 Heft-Positionen nur per Zeilentext in TXT["final-prayers"],
+     die Āratī-Zeilen standen aber nur unter TXT["vishnu-arati"] -> alle Zeilen fielen auf dist() zurueck. Ab Str. 2 sind die ch-Zeilen
+     reine Akkordfolgen mit je 3 Leerzeichen ("F   G"), dist() hielt sie fuer Spaltenpositionen -> Akkorde in den ersten ~10 Zeichen
+     (duḥ|kha, sam|patti, oṁ |jaya ...); V5.51 schob sie dann noch auf den Silbenanfang davor.
+     Fix 1: TXTM = Heft-Positionen je Zeilentext mit mehreren Kandidaten, Auswahl nach Akkordfolge (z. B. "oṁ jaya jagadīśa hare" C G / G C / G F C).
+       Viṣṇu Str. 2 nach SVD Morning Prayers with chords V0424K S. 17 (Prathana with chords S. 14 gleichlautend); "oṁ jaya jagadīśa hare" G F C nach SVD S. 17;
+       Chākar (G C F C) nach Prathana S. 14 (Daten V3.61 aus TXT["vishnu-arati"], auf Silbenanfang); Giridhārī-Āratī Chākar (C G C F) nach SVD S. 17.
+     Fix 2: dist() - Akkordzeilen, deren Abstaende alle genau 3 Leerzeichen sind, sind eine Akkordfolge (keine Spalten) -> wie V3.63 vorgesehen auf Wortanfaenge verteilen
+       (betrifft final-prayers, giridhari-arati, durga-chalisa, panduranga-arati, narasimha-abend).
+     Fix 3: Narasiṁha (Abend) Am F G Am = Heft-Narasiṁha Dm Bb C Dm um eine Quinte versetzt (gleicher Text, gleiche Melodie): Heft-Positionen aus TXT["narasimha"],
+       Akkordnamen aus der App-Zeile. */
+  var VA_STR2={"jo dhyāve phala pāve":[[[0,"C"]]],"duḥkha binase mana kā":[[[0,"F"],[19,"G"]]],"swāmī duḥkha binase mana kā":[[[6,"F"],[25,"G"]]],
+    "sukha sampatti ghara āve (2)":[[[0,"(G)"],[9,"F"],[21,"C"]]],"sukha sampatti ghara āve":[[[0,"(G)"],[9,"F"],[21,"C"]]],"kaṣṭa miṭe tana kā":[[[0,"G"],[16,"F"]]],
+    "oṁ jaya jagadīśa hare":[[[3,"G"],[14,"F"],[19,"C"]]],"oṁ jay jagadīśa hare":[[[3,"G"],[13,"F"],[18,"C"]]],
+    "mane chākar rākho jī giridhārī lāla":[[[12,"G"],[18,"C"],[25,"F"],[33,"C"]]],"chākar rākho jī giridhārī lāla":[[[7,"G"],[13,"C"],[20,"F"],[28,"C"]]],
+    "chākar rākho jī śyama mhane":[[[7,"G"],[13,"C"],[16,"F"],[25,"C"]]],"chākar rākho jī govinda mhane":[[[7,"G"],[13,"C"],[18,"F"],[27,"C"]]],
+    "chākar rākho jī":[[[7,"G"],[13,"C"]]],"chākar rākho jī (2)":[[[7,"G"],[13,"C"]]],
+    /* Str. 3-9: im Heft nur Akkordfolge am Zeilenende (SVD S. 17), keine Lage -> Lage wie Str. 2 (gleiche Melodie) auf Wortebene uebertragen:
+       F G: F Zeilenanfang (bei swāmī das Wort danach), G letztes Wort; (G) F C: (G) Anfang, F 2. Wort, C letztes Wort; G F: G Anfang, F letztes Wort. */
+    "śaraṇa gahuṁ maiṁ kisakī":[[[0, "F"], [18, "G"]]],"swāmī śaraṇa gahuṁ maiṁ kisakī":[[[6, "F"], [24, "G"]]],"tuma bina aura na dūjā (2)":[[[0, "(G)"], [5, "F"], [18, "C"]]],"āsa karūm maiṁ jisakī":[[[0, "G"], [15, "F"]]],"tuma antarayāmī":[[[0, "F"], [5, "G"]]],"swāmī tuma antarayāmī":[[[6, "F"], [11, "G"]]],"pāra-brahma parameśvara (2)":[[[0, "(G)"], [5, "F"], [12, "C"]]],"tuma saba-ke swāmī":[[[0, "G"], [13, "F"]]],"tuma pālana kartā":[[[0, "F"], [12, "G"]]],"swāmī tuma pālana kartā":[[[6, "F"], [18, "G"]]],"maiṁ sevaka tuma swāmī (2)":[[[0, "(G)"], [5, "F"], [17, "C"]]],"kṛpā karo bhartā":[[[0, "G"], [10, "F"]]],"sabake prāṇapati":[[[0, "F"], [7, "G"]]],"swāmī sabake prāṇapati":[[[6, "F"], [13, "G"]]],"kisa vidhi milūṁ dayāmaya":[[[0, "(G)"], [5, "F"], [17, "C"]]],"kisa vidhi milūṁ kripāmaya":[[[0, "(G)"], [5, "F"], [17, "C"]]],"tumako maiṁ kumati":[[[0, "G"], [12, "F"]]],"tuma rakṣaka mere":[[[0, "F"], [13, "G"]]],"swāmī tuma rakṣaka mere":[[[6, "F"], [19, "G"]]],"karuṇā hāta baḍhāo (2)":[[[0, "(G)"], [7, "F"], [12, "C"]]],"śaraṇa paḍā tere":[[[0, "G"], [12, "F"]]],"pāpa haro devā":[[[0, "F"], [10, "G"]]],"swāmī pāpa haro devā":[[[6, "F"], [16, "G"]]],"śraddhā bhakti baḍhāo":[[[0, "(G)"], [8, "F"], [15, "C"]]],"śraddhā prema baḍhāo":[[[0, "(G)"], [8, "F"], [14, "C"]]],"santana kī sevā":[[[0, "G"], [11, "F"]]],"swāmī saba kucha haiṁ terā":[[[6, "F"], [22, "G"]]],"tera tujhako arpana (2)":[[[0, "(G)"], [5, "F"], [13, "C"]]],"kya lāge merā":[[[0, "G"], [9, "F"]]]};
+  var TXTM={"final-prayers":VA_STR2,"vishnu-arati":VA_STR2,
+    "giridhari-arati":{"mane chākar rākho jī giridhārī lāla":[[[5,"C"],[12,"G"],[18,"C"],[25,"F"]]],"chākar rākho jī giridhārī lāla":[[[0,"C"],[7,"G"],[13,"C"],[20,"F"]]],
+      "chākar rākho jī shyam mhane":[[[0,"C"],[7,"G"],[13,"C"],[16,"F"]]],"chākar rākho jī govinda mhane":[[[0,"C"],[7,"G"],[13,"C"],[18,"F"]]]}};
+  var XFER={"narasimha-abend":"narasimha"};
+  var NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  function cpar(c){ var m=/^\(?([A-G])([#b]?)([^)]*)\)?$/.exec(String(c)); if(!m) return null; return [(NOTE[m[1]]+(m[2]==="#"?1:m[2]==="b"?11:0))%12,m[3],c.charAt(0)==="("]; }
+  function xfer(id,t,src){ var X=XFER[id]; if(!X||!TXT[X]||!src) return null; var h=TXT[X][t]; if(!h||!h.length) return null; var tk=norm(src.textContent).split(" ");
+    if(tk.length!==h.length) return null; var d=null;
+    for(var k=0;k<h.length;k++){ var a=cpar(h[k][1]), b=cpar(tk[k]); if(!a||!b||a[1]!==b[1]||a[2]!==b[2]) return null; var dd=(b[0]-a[0]+12)%12; if(d===null) d=dd; else if(d!==dd) return null; }
+    return h.map(function(a,k){ return [a[0],tk[k]]; }); }
+  function multi(id,t,src){ var C=TXTM[id]&&TXTM[id][t]; if(!C||!src) return null; var s=norm(src.textContent); for(var k=0;k<C.length;k++){ if(seq(C[k])===s) return C[k]; } return null; }
   var css=document.createElement("style");
   css.textContent=".c361{line-height:2.2!important}.s361{position:relative}.k361{position:absolute;left:0;top:-.95em;font-size:.6em;font-weight:700;line-height:1;white-space:nowrap;pointer-events:none}"+
     ".h361{display:none!important}#bppFsBox .vl.c361{line-height:2.1!important}#bppFs .k361{font-size:max(13px,.6em)}" /* [Grok-Bot] V4.14: Akkord-Mindestgroesse in Gross wie .fch */;
@@ -51,11 +83,16 @@
       return Math.min(p,onsetOf(t,v)); }
     if(isC(c)){ var w=p+1; while(w<t.length&&isC(t[w])) w++; if(w>=t.length||!isV(t[w])) return p; var s=onsetOf(t,w); return s<p?s:p; }
     return p; }
+  /* [Grok-Bot] V5.55: verteilte Akkorde (ohne Heft-Lage), die auf Leer-/Satzzeichen stehen, rücken auf den Anfang des folgenden Wortes (nicht in Ashtotram/Mukunda/Bhajare, nicht bei Heft-Lagen). */
+  var reGap=/[\s\-–—,.;:!?'’\/|]/;
+  function gapfix(t,an){ var out=[]; an=an.slice().sort(function(a,b){return a[0]-b[0];});
+    for(var k=0;k<an.length;k++){ var p=an[k][0], q=p; if(p<t.length&&reGap.test(t[p])){ while(q<t.length&&reGap.test(t[q])) q++; var nx=k+1<an.length?an[k+1][0]:t.length+1; if(q>=t.length||!isL(t[q])||q>=nx) q=p; }
+      out.push(q!==p?[q,an[k][1]]:an[k]); } return out; }
   function snap(t,an){ var id=pid(); if(NOSNAP[id]||!an||!an.length) return an; var out=[], last=-1, lastLen=0, L=window.bppSnap551||(window.bppSnap551={n:0,log:[]});
     an.slice().sort(function(a,b){return a[0]-b[0];}).forEach(function(x){ var p=x[0], q=onset(t,p); if(q!==p&&last>=0&&q-last<lastLen+1) q=p; /* kein Zusammenruecken mit dem vorigen Akkord */ if(q<=last) q=p; if(q<=last) return;
       if(q!==p){ L.n++; if(L.log.length<4000) L.log.push([id,t,p,q,x[1]]); } out.push(q!==p?[q,x[1],p]:[q,x[1]]); last=q; lastLen=String(x[1]).length; });
     return out; }
-  function build(t,an,raw){ var h="",p=0; if(!an.length) return esc(t); an=snap(t,an); /* [Grok-Bot] V5.51 */
+  function build(t,an,raw){ var h="",p=0; if(!an.length) return esc(t); if(raw&&!NOSNAP[pid()]) an=gapfix(t,an); /* [Grok-Bot] V5.55 */ an=snap(t,an); /* [Grok-Bot] V5.51 */
     if(an.length&&an[0][0]>0){ h+=esc(t.slice(0,an[0][0])); p=an[0][0]; }
     for(var j=0;j<an.length;j++){ var e=j+1<an.length?an[j+1][0]:t.length; h+="<span class='s361'"+(an[j].length>2?" data-o551='"+an[j][2]+"'":"")+"><span class='k361'>"+esc(raw?an[j][1]:sh(an[j][1]))+"</span>"+esc(t.slice(an[j][0],e))+"</span>"; p=e; }
     return h; }
@@ -64,10 +101,14 @@
   function dist(t,raw){ var tk=toks(raw), n=tk.length, L=t.length; if(!n||!L) return null;
     var ws=[]; for(var k=0;k<L;k++){ if(t[k]!==" "&&(k===0||t[k-1]===" ")&&/[^\s:\/()\-.,…!]/.test(t[k])) ws.push(k); }
     if(!ws.length) ws=[0];
-    var wide=/\S\s{3,}\S/.test(raw), pos=[];
+    var wide=/\S\s{3,}\S/.test(raw)&&!/^\S+(?: {3}\S+)+$/.test(String(raw).trim()), pos=[]; /* [Grok-Bot] V5.55: "F   G" = Akkordfolge, keine Spalten */
     if(wide&&n>1){ var mx=tk[n-1][0]||1, f=mx>=L-1?(L-2)/mx:1; for(k=0;k<n;k++) pos.push(Math.round(tk[k][0]*f)); }
     else if(n<=ws.length){ for(k=0;k<n;k++) pos.push(ws[n===1?0:Math.round(k*(ws.length-1)/(n-1))]); }
     else { for(k=0;k<n;k++) pos.push(Math.round(k*L/n)); }
+    if(!wide&&n>1&&n<=ws.length){ /* [Grok-Bot] V5.55: zu enge Nachbarn (z. B. "Am" ueber "jī " vor "C") -> vorigen Akkord ein Wort nach links, sonst naechsten nach rechts */
+      for(k=1;k<n;k++){ if(pos[k]-pos[k-1]>=tk[k-1][1].length+2) continue; var lo=k>=2?pos[k-2]+tk[k-2][1].length+2:0, mv=false;
+        for(var w=ws.length-1;w>=0;w--){ if(ws[w]<pos[k-1]&&ws[w]>=lo&&(k<2||ws[w]>pos[k-2])&&pos[k]-ws[w]>=tk[k-1][1].length+2){ pos[k-1]=ws[w]; mv=true; break; } }
+        if(!mv){ var hi=k+1<n?pos[k+1]-tk[k][1].length-2:L; for(w=0;w<ws.length;w++){ if(ws[w]>pos[k]&&ws[w]<=hi&&ws[w]-pos[k-1]>=tk[k-1][1].length+2){ pos[k]=ws[w]; break; } } } } }
     for(k=1;k<n;k++){ var g=pos[k-1]+tk[k-1][1].length+1; if(pos[k]<g) pos[k]=g; }
     var an=[]; for(k=0;k<n;k++){ if(pos[k]>=L) pos[k]=L-1; if(k&&pos[k]<=pos[k-1]) continue; an.push([pos[k],tk[k][1]]); }
     return an; }
@@ -85,6 +126,7 @@
         if(!src&&lns.length===1){ src=r.querySelector(":scope > .lch"); }
         var an=BYTXT[id]?null:M[zi+"/"+li], raw=false;
         if(BYTXT[id]&&TXT[id]){ var tq=TXT[id][norm(t)]; if(tq&&(!src||norm(src.textContent)===seq(tq))) an=tq; } /* [Grok-Bot] V4.43 */
+        if(!an||BYTXT[id]){ var tn=norm(t), mm=multi(id,tn,src); if(mm&&(!an||an===(TXT[id]||{})[tn])) an=mm; } if(!an){ var xa=xfer(id,norm(t),src); if(xa){ an=xa; raw=true; } } /* [Grok-Bot] V5.55 */
         if(!an){ if(!src) return; an=dist(t,src.textContent); raw=true; if(!an) return; }
         var col=src?getComputedStyle(src).color:"";
         if(src) src.classList.add("h361");
@@ -99,6 +141,7 @@
       var an=M[t], raw=false, ov=O[st+"/"+vk];
       if(ov){ an=ov; } else if(an&&src&&norm(src.textContent)!==seq(an)) an=null;
       if(!an&&src&&TXT2[id]&&TXT2[id][t]) TXT2[id][t].forEach(function(a){ if(!an&&norm(src.textContent)===seq(a)) an=a; });
+      if(!an&&!ov){ var mm=multi(id,t,src); if(mm) an=mm; } if(!an&&!ov){ var xa=xfer(id,t,src); if(xa){ an=xa; raw=true; } } /* [Grok-Bot] V5.55 */
       if(!an){ if(!src) return; an=dist(t,src.textContent); raw=true; if(!an) return; }
       var col=src?getComputedStyle(src).color:"";
       if(src) src.classList.add("h361");
