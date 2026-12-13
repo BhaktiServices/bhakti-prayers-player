@@ -11,14 +11,14 @@
     });
   }
   var Q="Prathana with chords · Sri Vitthal Dham · 05.04.2024";
-  var g1="C                    G", g2="C", g3="G", g4="C";
+  var g1="Am                   G", g2="Am                   C", g3="Am                   G", g4="F                    E"; /* [Grok-Bot] V5.48 preview-553: Morgen-Akkorde nach Claus */
   add({
     id:"guru-stotram",
     titel:"Guru Stotram",
     autor:"Morgengebet · Sri Vitthal Dham",
     quelle:Q,
-    hinweis:"Musikerheft Seite 5: C / G / C / G / C. Capo 0.",
-    hinweisEn:"Musicians booklet page 5: C / G / C / G / C. Capo 0.",
+    hinweis:"Morgengebet: Am G / Am C / Am G / F E.",
+    hinweisEn:"Morning prayers: Am G / Am C / Am G / F E.",
     zeilen: [].concat(
       v(1, [[g1,"akhaṇḍa maṇḍalākāraṃ","Der ungeteilte Kreis der Schöpfung"],[g2,"vyāptaṃ yena carācaram","von ihm durchdrungen, bewegt und unbewegt"],[g3,"tat padaṃ darśitaṃ yena","dessen Fuß er gezeigt hat"],[g4,"tasmai śrī gurave namaḥ","dem Śrī Guru Verehrung"]]),
       v(2, [[g1,"ajñāna timirāndhasya","Für den vom Dunkel der Unwissenheit Blinden"],[g2,"jñānāñjana śalākayā","mit der Salbe des Wissens"],[g3,"cakṣur unmīlitaṃ yena","öffnete er das Auge"],[g4,"tasmai śrī gurave namaḥ","dem Śrī Guru Verehrung"]]),
