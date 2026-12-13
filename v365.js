@@ -33,9 +33,14 @@
        (betrifft final-prayers, giridhari-arati, durga-chalisa, panduranga-arati, narasimha-abend).
      Fix 3: Narasiṁha (Abend) Am F G Am = Heft-Narasiṁha Dm Bb C Dm um eine Quinte versetzt (gleicher Text, gleiche Melodie): Heft-Positionen aus TXT["narasimha"],
        Akkordnamen aus der App-Zeile. */
-  var VA_STR2={"jo dhyāve phala pāve":[[[0,"C"]]],"duḥkha binase mana kā":[[[0,"F"],[19,"G"]]],"swāmī duḥkha binase mana kā":[[[6,"F"],[25,"G"]]],
+  /* [Grok-Bot] V5.55b: Str. 1 (und Wdh. Str. 10) nach SVD Morning Prayers with chords V0424K S. 17 (Claus 13.12.2026):
+     G auf "hare" (1a), F/C bzw. hier vorhandene Akkorde auf "janoṁ"/"saṅkaṭa" (1c/1d), F auf "kare" (1e), G F C ueber jaya/jagadīśa/hare (1f).
+     Akkorde selbst bleiben wie in der App (1b C statt SVD F; 1c ohne SVD-"(G)"; 1f ohne mittleres F des SVD-Hefts). */
+  var VA_STR2={"swāmī jaya jagadīśa hare":[[[6,"C"],[20,"G"]]],
+    "bhakta janoṁ ke saṅkaṭa":[[[7,"F"],[16,"C"]]],"dasa janoṁ ke saṅkaṭa":[[[0,"G"],[5,"F"],[14,"C"]]],"kṣaṇa me dūra kare":[[[0,"G"],[14,"F"]]],
+    "jo dhyāve phala pāve":[[[0,"C"]]],"duḥkha binase mana kā":[[[0,"F"],[19,"G"]]],"swāmī duḥkha binase mana kā":[[[6,"F"],[25,"G"]]],
     "sukha sampatti ghara āve (2)":[[[0,"(G)"],[9,"F"],[21,"C"]]],"sukha sampatti ghara āve":[[[0,"(G)"],[9,"F"],[21,"C"]]],"kaṣṭa miṭe tana kā":[[[0,"G"],[16,"F"]]],
-    "oṁ jaya jagadīśa hare":[[[3,"G"],[14,"F"],[19,"C"]]],"oṁ jay jagadīśa hare":[[[3,"G"],[13,"F"],[18,"C"]]],
+    "oṁ jaya jagadīśa hare":[[[3,"G"],[14,"F"],[19,"C"]],[[0,"C"],[17,"G"]],[[3,"G"],[17,"C"]]],"oṁ jay jagadīśa hare":[[[3,"G"],[13,"F"],[18,"C"]]],
     "mane chākar rākho jī giridhārī lāla":[[[12,"G"],[18,"C"],[25,"F"],[33,"C"]]],"chākar rākho jī giridhārī lāla":[[[7,"G"],[13,"C"],[20,"F"],[28,"C"]]],
     "chākar rākho jī śyama mhane":[[[7,"G"],[13,"C"],[16,"F"],[25,"C"]]],"chākar rākho jī govinda mhane":[[[7,"G"],[13,"C"],[18,"F"],[27,"C"]]],
     "chākar rākho jī":[[[7,"G"],[13,"C"]]],"chākar rākho jī (2)":[[[7,"G"],[13,"C"]]],
