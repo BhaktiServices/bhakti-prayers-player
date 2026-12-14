@@ -3,7 +3,7 @@
    ohne Netz aus dem Cache. Alte App-Caches werden beim Aktivieren geloescht.
    MP3 aus audio/: liegen im Cache "bpp-audio-v2" (Client v203/v481/v483). Abspielen cache-first mit Range-Antworten (206),
    damit Spulen geht; bei Treffer kein Netz (auch online). Nicht im Cache: Netz. YouTube/fremde Server am SW vorbei. V4.83: kein Sonder-Netz-First mehr fuer guru-stotram-abend. */
-var VER="5438"; // [Grok-Bot] V5.59: Versionsanzeige von 5.51 auf 5.59 nachgezogen (BPP_VERSION, version.json)
+var VER="5439"; // [Grok-Bot] V5.60: Hoch-Knopf entsperrt das Startschloss v469 (Seite sprang bei laufendem Play zurueck)
 // [Grok-Bot] V5.55 Akkordpositionen Vishnu-Arati ab Str. 2 + Akkordfolgen "F   G" auf Wortanfaenge (v365, preview-555)
 // [Grok-Bot] V5.54 IAST-Korrekturen (11 Stellen, Lookup-Keys mitgezogen, preview-554)
 // [Grok-Bot] V5.52 Hanuman Calisa: Refrain getrennt + zwischen die Strophen, Sync Mtj/Pbj/HQ (preview-552)

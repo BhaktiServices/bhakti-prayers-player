@@ -193,6 +193,18 @@ window.BPP_SHOW = "4.69";
     true
   );
 
+  /* [Grok-Bot] V5.60: Echter Klick auf den Hoch-/Runter-Knopf (#bpp559Up) entsperrt ebenfalls. Sonst setzte der Startschloss-Waechter
+     (Play per Direktlink/Listenwahl/programmatisch gestartet) die Seite nach dem Knopf sofort wieder auf 0 zurueck (Claus 14.12. Windows). */
+  document.addEventListener(
+    "click",
+    function (e) {
+      if (!locked || e.isTrusted === false) return;
+      var t = e.target;
+      if (t && t.closest && t.closest("#bpp559Up")) unlock("up-button");
+    },
+    true
+  );
+
   /* Tastatur Play (Leertaste oft Pause/Play) – nur wenn Fokus nicht in Input */
   document.addEventListener(
     "keydown",
