@@ -66,8 +66,41 @@
   function clearHold(){ holdT.forEach(clearTimeout); holdT=[]; }
   var holdTarget=null;
   function holdBack(){
-    if(holdUser){ clearHold(); return; }
+    if(holdUser || animId){ clearHold(); return; }
     var t=holdTarget; if(t!=null && Math.abs(window.scrollY-t)>2) setY(t);
+  }
+  /* [Grok-Bot] V5.59c (Wunsch Claus 14.12.2026): Knopf scrollt sichtbar, aber schnell (ca. 280 ms, ease-out) statt zu springen.
+     Eigene requestAnimationFrame-Animation; bricht ab, wenn der Nutzer waehrenddessen selbst scrollt (Rad/Wischen/Taste). */
+  var ANIM_MS=280, animId=0, animating=false, animSeq=0;
+  function cancelAnim(){ if(animId){ cancelAnimationFrame(animId); animId=0; } animating=false; }
+  function animTo(to, done){
+    cancelAnim();
+    var sc=document.scrollingElement||document.documentElement;
+    var from=window.scrollY, dist=to-from, my=++animSeq;
+    if(Math.abs(dist)<2){ setY(to); if(done) done(true); return; }
+    animating=true; progUntil=Date.now()+ANIM_MS+900;
+    var t0=performance.now();
+    function step(now){
+      if(my!==animSeq) return;
+      var p=Math.min(1,(now-t0)/ANIM_MS), e=1-Math.pow(1-p,3); /* ease-out */
+      var y=Math.round(from+dist*e);
+      progUntil=Date.now()+900;
+      sc.scrollTop=y;
+      if(p<1){ animId=requestAnimationFrame(step); }
+      else{ animId=0; animating=false; if(Math.abs(window.scrollY-to)>2) setY(to); if(done) done(true); }
+    }
+    animId=requestAnimationFrame(step);
+  }
+  function userAbort(){
+    if(!animating) return;
+    animSeq++; cancelAnim(); clearHold(); holdUser=1;
+    /* Pfeil nach Abbruch nach Lage richten */
+    setTimeout(function(){ if(raised && raisedY!=null && Math.abs(window.scrollY-raisedY)>40) unraise(); }, 0);
+  }
+  function scheduleHold(t){
+    holdTarget=t;
+    [80,250,600,1200].forEach(function(d){ holdT.push(setTimeout(holdBack, d)); });
+    holdT.push(setTimeout(clearHold, 1400));
   }
   /* [Grok-Bot] V5.59b (Wunsch Claus 14.12.2026): Umschalter. Nach dem Hochschieben zeigt der Knopf "\u2193";
      erneuter Druck scrollt zurueck an die Position vor dem Hochschieben (sonst Seitenanfang) und zeigt wieder "\u2191".
@@ -89,13 +122,8 @@
     requestAnimationFrame(function(){
       var t=target(); if(t==null) return;
       savedY=before;
-      setY(t);
       raised=true; raisedY=t; setArrow();
-      holdTarget=t;
-      /* nur innerhalb dieses einen Knopfdrucks nachhalten, falls ein anderer Baustein die Seite direkt danach
-         zurueckschiebt; Abbruch, sobald der Nutzer selbst scrollt */
-      [80,250,600,1200].forEach(function(d){ holdT.push(setTimeout(holdBack, d)); });
-      holdT.push(setTimeout(clearHold, 1400));
+      animTo(t, function(){ if(!holdUser) scheduleHold(t); });
     });
   }
   function downBack(){
@@ -104,15 +132,12 @@
     if(y==null || !isFinite(y) || y<0 || y>maxY()+2) y=0; /* gespeicherte Position nicht mehr sinnvoll */
     y=Math.min(y, maxY());
     raised=false; setArrow();
-    setY(y);
-    holdTarget=y;
-    [80,250,600,1200].forEach(function(d){ holdT.push(setTimeout(holdBack, d)); });
-    holdT.push(setTimeout(clearHold, 1400));
+    animTo(y, function(){ if(!holdUser) scheduleHold(y); });
   }
   function onUpClick(){ if(raised) downBack(); else upToBar(); }
   window.addEventListener("scroll", function(){
     if(!raised || raisedY==null) return;
-    if(Date.now()<progUntil) return; /* unser eigenes Scrollen */
+    if(animating || Date.now()<progUntil) return; /* unser eigenes Scrollen bzw. unsere Animation */
     if(Math.abs(window.scrollY-raisedY)>40) unraise();
   }, {passive:true});
   /* Stueckwechsel: steht die Playerzeile nicht mehr (nahe) oben, zurueck auf "\u2191" - ohne zu scrollen */
@@ -123,8 +148,8 @@
     if(lastPid==null){ lastPid=pid; return; }
     if(pid!==lastPid){ lastPid=pid; if(raised) setTimeout(function(){ if(!raised) return; var t=target(); if(t==null || Math.abs(window.scrollY-t)>40) unraise(); }, 400); }
   }
-  ["wheel","touchmove"].forEach(function(t){ window.addEventListener(t, function(){ if(holdT.length) holdUser=1; }, {capture:true, passive:true}); });
-  window.addEventListener("keydown", function(e){ if(holdT.length && /^(Arrow|Page|Home|End| )/.test(e.key)) holdUser=1; }, {capture:true, passive:true});
+  ["wheel","touchmove"].forEach(function(t){ window.addEventListener(t, function(e){ if(e && e.isTrusted===false) return; if(animating) userAbort(); else if(holdT.length) holdUser=1; }, {capture:true, passive:true}); });
+  window.addEventListener("keydown", function(e){ if(holdT.length && /^(Arrow|Page|Home|End| )/.test(e.key)){ if(animating) userAbort(); else holdUser=1; } }, {capture:true, passive:true});
   /* [Grok-Bot] V5.59: Am Desktop klebt oben rechts (fixed) Sprache/Style/ATMA BHOG. Steht die Menue+-Zeile nach dem
      Hochschieben dort, wuerde der Knopf verdeckt -> dann so weit nach links ruecken, dass er daneben sichtbar bleibt. */
   function avoidTopRight(){
