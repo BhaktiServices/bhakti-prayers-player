@@ -64,21 +64,64 @@
   /* Hoch-Knopf */
   var upBtn=null, holdT=[], holdUser=0;
   function clearHold(){ holdT.forEach(clearTimeout); holdT=[]; }
+  var holdTarget=null;
   function holdBack(){
     if(holdUser){ clearHold(); return; }
-    var t=target(); if(t!=null && Math.abs(window.scrollY-t)>2) setY(t);
+    var t=holdTarget; if(t!=null && Math.abs(window.scrollY-t)>2) setY(t);
   }
+  /* [Grok-Bot] V5.59b (Wunsch Claus 14.12.2026): Umschalter. Nach dem Hochschieben zeigt der Knopf "\u2193";
+     erneuter Druck scrollt zurueck an die Position vor dem Hochschieben (sonst Seitenanfang) und zeigt wieder "\u2191".
+     Scrollt der Nutzer selbst mehr als 40 px von der Hochschiebe-Position weg, wieder "\u2191". Kein automatisches Scrollen. */
+  var raised=false, savedY=null, raisedY=null;
+  function setArrow(){
+    if(!upBtn) return;
+    var lab=raised?"Zur\u00fcck nach unten":"Player nach oben"; /* (G+) Beschriftung nur Deutsch */
+    if(upBtn.textContent!==(raised?"\u2193":"\u2191")) upBtn.textContent=raised?"\u2193":"\u2191";
+    if(upBtn.title!==lab){ upBtn.title=lab; upBtn.setAttribute("aria-label",lab); }
+    upBtn.setAttribute("aria-pressed", raised?"true":"false");
+  }
+  function unraise(){ if(raised){ raised=false; } setArrow(); }
+  function maxY(){ var sc=document.scrollingElement||document.documentElement; return Math.max(0, sc.scrollHeight-innerHeight); }
   function upToBar(){
     clearHold(); holdUser=0;
     applyCls();
+    var before=Math.round(window.scrollY);
     requestAnimationFrame(function(){
       var t=target(); if(t==null) return;
+      savedY=before;
       setY(t);
-      /* nur innerhalb dieses einen Knopfdrucks nachhalten, falls ein anderer Baustein (z. B. v437-Ruecksetzer nach
-         eigenem Scrollen vor <10 s) die Seite direkt danach zurueckschiebt; Abbruch, sobald der Nutzer selbst scrollt */
+      raised=true; raisedY=t; setArrow();
+      holdTarget=t;
+      /* nur innerhalb dieses einen Knopfdrucks nachhalten, falls ein anderer Baustein die Seite direkt danach
+         zurueckschiebt; Abbruch, sobald der Nutzer selbst scrollt */
       [80,250,600,1200].forEach(function(d){ holdT.push(setTimeout(holdBack, d)); });
       holdT.push(setTimeout(clearHold, 1400));
     });
+  }
+  function downBack(){
+    clearHold(); holdUser=0;
+    var y=savedY;
+    if(y==null || !isFinite(y) || y<0 || y>maxY()+2) y=0; /* gespeicherte Position nicht mehr sinnvoll */
+    y=Math.min(y, maxY());
+    raised=false; setArrow();
+    setY(y);
+    holdTarget=y;
+    [80,250,600,1200].forEach(function(d){ holdT.push(setTimeout(holdBack, d)); });
+    holdT.push(setTimeout(clearHold, 1400));
+  }
+  function onUpClick(){ if(raised) downBack(); else upToBar(); }
+  window.addEventListener("scroll", function(){
+    if(!raised || raisedY==null) return;
+    if(Date.now()<progUntil) return; /* unser eigenes Scrollen */
+    if(Math.abs(window.scrollY-raisedY)>40) unraise();
+  }, {passive:true});
+  /* Stueckwechsel: steht die Playerzeile nicht mehr (nahe) oben, zurueck auf "\u2191" - ohne zu scrollen */
+  var lastPid=null;
+  function curPid(){ try{ return (typeof i!=="undefined" && i>=0 && PRAYERS[i]) ? PRAYERS[i].id : null; }catch(e){ return null; } }
+  function checkSong(){
+    var pid=curPid(); if(pid==null) return;
+    if(lastPid==null){ lastPid=pid; return; }
+    if(pid!==lastPid){ lastPid=pid; if(raised) setTimeout(function(){ if(!raised) return; var t=target(); if(t==null || Math.abs(window.scrollY-t)>40) unraise(); }, 400); }
   }
   ["wheel","touchmove"].forEach(function(t){ window.addEventListener(t, function(){ if(holdT.length) holdUser=1; }, {capture:true, passive:true}); });
   window.addEventListener("keydown", function(e){ if(holdT.length && /^(Arrow|Page|Home|End| )/.test(e.key)) holdUser=1; }, {capture:true, passive:true});
@@ -106,7 +149,7 @@
     if(!upBtn){
       upBtn=document.createElement("button"); upBtn.type="button"; upBtn.id="bpp559Up"; upBtn.textContent="\u2191";
       upBtn.title="Player nach oben"; upBtn.setAttribute("aria-label","Player nach oben"); /* (G+) Beschriftung nur Deutsch */
-      upBtn.addEventListener("click", function(e){ e.stopPropagation(); upToBar(); });
+      upBtn.addEventListener("click", function(e){ e.stopPropagation(); onUpClick(); });
     }
     r5.appendChild(upBtn); avoidTopRight(); return upBtn;
   }
@@ -121,7 +164,7 @@
     applyCls();
   }
   function tick(){
-    mkBtn(); mkUp(); avoidTopRight();
+    mkBtn(); mkUp(); avoidTopRight(); checkSong();
     var want=playing() && follow() && !fsOn() && !notesOn();
     if(want && !mode) enter();
     else if(!want && mode) leave();
@@ -134,7 +177,7 @@
   window.addEventListener("orientationchange", function(){ setTimeout(function(){ applyCls(); }, 500); });
   window.addEventListener("load", function(){ mkUp(); });
   if(document.readyState!=="loading") setTimeout(mkUp, 0); else document.addEventListener("DOMContentLoaded", mkUp);
-  window.bppV550api={ state:function(){ return {mode:mode, more:more, sy:window.scrollY, target:target(), compact:compact()}; }, up:upToBar };
+  window.bppV550api={ state:function(){ return {mode:mode, more:more, sy:window.scrollY, target:target(), compact:compact(), raised:raised, savedY:savedY}; }, up:upToBar };
 
   /* V5.58: Mitsingen (pinStanza) darf das Lyrics-Fenster setzen, aber nicht die Seite verschieben */
   function guardPin(){
