@@ -57,7 +57,7 @@
       if(/^1[a-d]$/.test(z.nr)) pre.push(z); else post.push(z);
     });
     var CH=(alt[2]&&alt[2].ch)||"D    D7+    D7    G";
-    function R(){ return { nr:"Refrain", ch:ref.ch, sa:ref.sa, ue:ref.ue, en:ref.en }; }
+    function R(){ var o={ nr:"Refrain", ch:ref.ch, sa:ref.sa, ue:ref.ue, en:ref.en }; if(ref.lineCh) o.lineCh=ref.lineCh.slice(); /* [Grok-Bot] V5.57b: Zeilenakkorde des zweizeiligen Kehrverses mitnehmen */ return o; }
     var out=pre.slice(); out.push(R());
     for(var k=2;k<=28;k++){
       var z=alt[k];
