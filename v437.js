@@ -23,7 +23,7 @@ window.BPP_BUILD="4.37"; window.BPP_SHOW="4.37";
   var lastUser=0;
   ["wheel","keydown","touchmove","pointerdown"].forEach(function(t){ window.addEventListener(t,function(e){ if(t==="keydown"&&!/^(Arrow|Page|Home|End| )/.test(e.key)) return; if(t==="pointerdown"&&e.target!==document.documentElement) return; lastUser=Date.now(); },{capture:true,passive:true}); });
   function wrap(){ if(typeof window.pinStanza!=="function"||window.pinStanza.__v437) return; var o=window.pinStanza;
-    var f=function(){ var sc=document.scrollingElement||document.documentElement, y=sc.scrollTop, r=o.apply(this,arguments); function back(){ if(Date.now()-lastUser<10000&&Math.abs(sc.scrollTop-y)>1) sc.scrollTop=y; } back(); Promise.resolve().then(function(){}).then(back); setTimeout(back,0); return r; }; /* v434 setzt verzoegert (Mikrotask) */
+    var f=function(){ var sc=document.scrollingElement||document.documentElement, y=sc.scrollTop, r=o.apply(this,arguments); function back(){ /* [Grok-Bot] V5.59: Ruecksetzer abgeschaltet - pinStanza verschiebt die Seite seit V5.58 nicht mehr; der Ruecksetzer verschob die Seite beim Stueckwechsel aber um einige px hin und her (Scroll-Anker-Ausgleich) */ } back(); Promise.resolve().then(function(){}).then(back); setTimeout(back,0); return r; }; /* v434 setzt verzoegert (Mikrotask) */
     f.__v437=1; window.pinStanza=f; try{ pinStanza=f; }catch(e){} }
   wrap(); setInterval(wrap,1000);
 })();
