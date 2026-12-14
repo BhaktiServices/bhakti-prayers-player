@@ -52,9 +52,13 @@
     if(btn){ btn.textContent=more?"\u25b2":"\u2026"; btn.setAttribute("aria-expanded", more?"true":"false"); }
     if(mode){ var bar=$(".bar"); if(bar) document.documentElement.style.setProperty("--bpp550-h", Math.round(bar.getBoundingClientRect().height)+"px"); }
   }
-  function setY(y){
+  function setY(y){ 
     progUntil=Date.now()+900;
-    try{ window.scrollTo({top:y, behavior:"smooth"}); }catch(e){ window.scrollTo(0,y); }
+    /* V5.58b: direkt setzen - ein laufendes/nachlaufendes Wisch-Scrollen am Handy brach weiches Scrollen manchmal ab */
+    /* V5.58b: Scroll-Waechter v424 wuerde das Ausrichten ohne Nutzereingabe in den letzten 1,5 s zuruecksetzen
+       (z. B. Auto-Weiter am Liedende, Auswahl aus Liste) -> kurz vorher eine (nicht vertraute) Eingabe melden */
+    try{ window.dispatchEvent(new Event("pointerdown")); }catch(e){}
+    var sc=document.scrollingElement||document.documentElement; sc.scrollTop=y; if(Math.abs(window.scrollY-y)>2) window.scrollTo(0,y);
   }
   function target(){
     var bar=$(".bar"); if(!bar) return null;
@@ -98,8 +102,41 @@
     var on=document.querySelector("#lyrics .stanza.on"); if(!on) return null;
     var all=document.querySelectorAll("#lyrics .stanza"); return Array.prototype.indexOf.call(all,on)+":"+(on.dataset.start||"");
   }
+  /* [Grok-Bot] V5.58b: Stueckwechsel (Weiter/Zurueck-Stueck, Auto-Weiter am Liedende, Auswahl aus Liste) -> einmal ausrichten */
+  var lastPid=null, songT=null, armed=false;
+  function curPid(){ try{ var a=A(); return (typeof i!=="undefined" && i>=0 && PRAYERS[i]) ? PRAYERS[i].id : (a&&a.getAttribute("data-prayer")); }catch(e){ return null; } }
+  setTimeout(function(){ armed=true; lastPid=curPid(); }, 2500);
+  var pendAt=0, pendT=[], pendUser=0;
+  function clearPend(){ pendT.forEach(clearTimeout); pendT=[]; pendAt=0; }
+  function markPending(){ clearPend(); pendAt=Date.now(); pendUser=0; }
+  function doAlign(){
+    if(!pendAt) return;
+    if(pendUser){ clearPend(); return; } /* Nutzer hat inzwischen selbst gescrollt */
+    aligned=false;
+    if(mode){ align(true); aligned=true; return; }
+    aligned=true; applyCls();
+    requestAnimationFrame(function(){ var t=target(); if(t!=null) setY(t); });
+  }
+  function songChanged(){
+    if(!pendAt || Date.now()-pendAt>8000) markPending(); /* Auto-Weiter o. ae. ohne Klick */
+    pendT.forEach(clearTimeout); pendT=[];
+    /* einmal ausrichten + Nachzuege nur innerhalb dieses Ereignisses, falls Layout/anderer Code es verschiebt */
+    [300,650,1100].forEach(function(d){ pendT.push(setTimeout(doAlign, d)); });
+    pendT.push(setTimeout(clearPend, 1600));
+  }
+  /* echter Nutzerklick auf Stueck-Weiter/-Zurueck oder Auswahl aus Kategorie/Liste */
+  function markSongNav(e){
+    var t=e.target; if(!t || !t.closest) return;
+    if(t.closest("#btnPNext, #btnPPrev, #bppFsPNext, #bppFsPPrev, #bppFsEndNext, #list .item, #list button")) markPending();
+  }
+  window.addEventListener("pointerdown", markSongNav, {capture:true, passive:true});
+  window.addEventListener("click", markSongNav, {capture:true, passive:true});
+  document.addEventListener("change", function(e){ var t=e.target; if(t && t.tagName==="SELECT" && t.closest && t.closest("#bppL1, #list")) markPending(); }, true);
+  ["wheel","touchmove"].forEach(function(t){ window.addEventListener(t, function(){ if(pendAt) pendUser=1; }, {capture:true, passive:true}); });
   function tick(){
     mkBtn();
+    var pid=curPid();
+    if(armed && pid!=null){ if(lastPid==null) lastPid=pid; else if(pid!==lastPid){ lastPid=pid; songChanged(); } }
     var want=playing() && follow() && !fsOn() && !notesOn();
     if(want && !mode) enter();
     else if(!want && mode) leave();
