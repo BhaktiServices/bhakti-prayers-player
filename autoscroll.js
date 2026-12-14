@@ -175,7 +175,7 @@ function pinStanza(){
   var sc=document.scrollingElement||document.documentElement;
   var anchor=first?(panel.querySelector(".songtitle")||panel):on; /* [Grok.com] beim Start den Titel zeigen */
   var ar=anchor.getBoundingClientRect();
-  if(ar.top<gap || ar.bottom>window.innerHeight-8) sc.scrollTop=Math.max(0, sc.scrollTop+(ar.top-gap));
+  /* [Grok-Bot] V5.58: Mitsingen verschiebt nur das Lyrics-Fenster, nicht mehr die Seite (Wunsch Claus 14.12.: nach Play frei scrollen) */
 }
 function autoLineFromTime(){
   if(!autoScroll || i<0) return;

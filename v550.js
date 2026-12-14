@@ -7,9 +7,13 @@
    die Seite gescrollt. v437 haelt nach Nutzer-Scroll 10 s die Seitenposition - deshalb richten wir nur aus, wenn der
    Nutzer >=5 s (tatsaechlich: wir pruefen 5 s) nichts getan hat, und wiederholen eine Ausrichtung nur, solange der
    Nutzer nicht selbst scrollt. */
+/* [Grok-Bot] V5.58: Titel bleibt sichtbar (darf weggescrollt, nicht ausgeblendet sein); Ausrichtung nur EINMAL nach aktivem Nutzer-Play
+   (Klick/Tipp auf Play, Taste P/Leertaste, Start-Tippflaeche) - nicht bei Autoplay/Weiter; kein Nachziehen, keine Neuausrichtung bei Strophenwechsel/Resize;
+   bei Pause kein Zurueckscrollen; Mitsingen (pinStanza) verschiebt die Seite nicht mehr, nur das Lyrics-Fenster. */
 (function(){
   if(window.bppV550) return; window.bppV550=1;
   var QUIET=5000, EVERY=3;
+  var userPlayAt=0, aligned=false;
   var mode=false, more=false, n=0, lastKey=null, lastUser=0, savedY=null, progUntil=0, realignT=[], sess=0;
   function $(s){ return document.querySelector(s); }
   function A(){ return document.getElementById("a"); }
@@ -23,7 +27,7 @@
   function compact(){ return innerWidth<1000 || innerHeight<560; }
   function landscape(){ return innerWidth>innerHeight && innerHeight<560; }
   var css=
-  "body.bpp550-on.bpp550-cp #lyrTitle{display:none!important}"+
+  /* [Grok-Bot] V5.58: Titel wird nicht mehr ausgeblendet (Wunsch Claus 14.12.) */
   "body.bpp550-on.bpp550-cp.bpp550-c #bppL5{display:none!important}"+
   "body.bpp550-on #lyrics{max-height:calc(100vh - var(--bpp550-h,80px) - 22px)!important;height:calc(100vh - var(--bpp550-h,80px) - 22px)!important}"+
   "#bpp550More{display:none;margin-left:auto;min-width:34px;padding:2px 8px;border-radius:8px;font-size:1rem;line-height:1.2}"+
@@ -36,7 +40,7 @@
     var l3=document.getElementById("bppL3"); if(!l3) return null;
     btn=document.createElement("button"); btn.type="button"; btn.id="bpp550More"; btn.textContent="\u2026";
     btn.title="Men\u00fc-Zeile ein/aus"; btn.setAttribute("aria-label","Men\u00fc-Zeile ein/aus");
-    btn.addEventListener("click", function(e){ e.stopPropagation(); more=!more; applyCls(); setTimeout(function(){ if(mode) align(true); }, 60); });
+    btn.addEventListener("click", function(e){ e.stopPropagation(); more=!more; applyCls(); /* V5.58 */ });
     l3.appendChild(btn); return btn;
   }
   function applyCls(){
@@ -59,6 +63,8 @@
   /* force=true: Start/Knopf, ohne 5-s-Pruefung */
   function align(force){
     if(!mode) return false;
+    if(aligned) return false; /* V5.58: nur einmal je Play-Klick */
+    aligned=true;
     if(!force && Date.now()-lastUser<QUIET) return false;
     applyCls();
     var my=sess;
@@ -68,30 +74,24 @@
       applyCls();
       var t=target(); if(t==null) return;
       setY(t);
-      /* nachziehen, falls Layout (Fonts, Lyrics-Hoehe) sich noch aendert oder anderer Code zurueckscrollt */
-      realignT.forEach(clearTimeout); realignT=[];
-      [350,900,1600].forEach(function(d){ realignT.push(setTimeout(function(){
-        if(!mode || my!==sess) return;
-        if(Date.now()-lastUser<Math.min(QUIET, d+200) && !force) return;
-        if(!force && Date.now()-lastUser<QUIET) return;
-        applyCls(); var t2=target(); if(t2!=null && Math.abs(window.scrollY-t2)>3) setY(t2);
-      }, d)); });
+      /* V5.58: kein Nachziehen mehr */
     }); });
     return true;
   }
   function enter(){
     if(mode) return;
-    mode=true; more=false; n=0; sess++; lastKey=curKey();
+    mode=true; more=false; n=0; sess++; lastKey=curKey(); aligned=false;
     savedY=window.scrollY;
     mkBtn(); applyCls();
-    setTimeout(function(){ if(mode) align(true); }, 250);
+    var byUser=(Date.now()-userPlayAt<1500); userPlayAt=0;
+    if(byUser) setTimeout(function(){ if(mode) align(true); }, 250); /* V5.58: nur nach Nutzer-Play */
   }
   function leave(){
     if(!mode) return;
     mode=false; more=false; sess++; realignT.forEach(clearTimeout); realignT=[];
     applyCls();
     /* normale Ansicht: zurueck zur Position vor dem Play-Modus, ausser der Nutzer hat selbst gescrollt */
-    if(savedY!=null && Date.now()-lastUser>1500){ var y=savedY; setTimeout(function(){ if(!mode) setY(y); }, 60); }
+    /* V5.58: bei Pause nicht zurueckscrollen */
     savedY=null;
   }
   function curKey(){
@@ -108,7 +108,7 @@
     var k=curKey();
     if(k!=null && lastKey!=null && k!==lastKey){
       n++;
-      if(n%EVERY===0) setTimeout(function(){ align(false); }, 450); /* nach pinStanza/v250 */
+      /* V5.58: keine Neuausrichtung bei Strophenwechsel */
     }
     if(k!=null) lastKey=k;
   }
@@ -121,7 +121,34 @@
   }
   ["wheel","touchmove","pointerdown","keydown"].forEach(function(t){ window.addEventListener(t, user, {capture:true, passive:true}); });
   window.addEventListener("scroll", function(){ if(Date.now()>progUntil && mode){ /* Scroll ohne unser Zutun = Nutzer (auch Schwung) */ if(!window.__bpp550prog) {} } }, {passive:true});
-  window.addEventListener("resize", function(){ if(mode){ applyCls(); setTimeout(function(){ align(false); }, 300); } });
-  window.addEventListener("orientationchange", function(){ if(mode){ setTimeout(function(){ applyCls(); align(false); }, 500); } });
+  window.addEventListener("resize", function(){ if(mode){ applyCls(); /* V5.58 */ } });
+  window.addEventListener("orientationchange", function(){ if(mode){ setTimeout(function(){ applyCls(); }, 500); } });
   window.bppV550api={ state:function(){ return {mode:mode, more:more, n:n, lastUserAgo:Date.now()-lastUser, sy:window.scrollY, target:target(), compact:compact()}; }, align:align };
+
+  /* V5.58: aktives Nutzer-Play erkennen */
+  function markPlay(e){
+    var t=e.target; if(!t || !t.closest) return;
+    if(t.closest("#bpp550More")) return;
+    var b=t.closest("#btnPlay, #bppTapPlay");
+    if(b && !playing()) userPlayAt=Date.now();
+  }
+  window.addEventListener("pointerdown", markPlay, {capture:true, passive:true});
+  window.addEventListener("click", markPlay, {capture:true, passive:true});
+  window.addEventListener("keydown", function(e){
+    var tg=e.target; if(tg && /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)) return;
+    if((e.key===" "||e.key==="p"||e.key==="P"||e.code==="Space")) userPlayAt=Date.now(); /* auch wenn ein frueherer Handler schon gestartet hat */
+  }, {capture:true, passive:true});
+  /* V5.58: Mitsingen (pinStanza) darf das Lyrics-Fenster setzen, aber nicht die Seite verschieben */
+  function guardPin(){
+    var f=window.pinStanza; if(typeof f!=="function" || f.__v558) return;
+    var g=function(){
+      var sc=document.scrollingElement||document.documentElement, y=sc.scrollTop;
+      var r=f.apply(this, arguments);
+      if(sc.scrollTop!==y) sc.scrollTop=y;
+      return r;
+    };
+    g.__v558=1; window.pinStanza=g; try{ pinStanza=g; }catch(e){}
+  }
+  guardPin(); setInterval(guardPin, 1000);
+  window.addEventListener("load", function(){ guardPin(); setTimeout(guardPin, 1500); });
 })();
