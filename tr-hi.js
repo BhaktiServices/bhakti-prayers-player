@@ -177,7 +177,7 @@ window.bppApplyAsht=function(T){
   var P=(typeof PRAYERS!=="undefined")&&PRAYERS.find(function(p){ return p.id==="ashtotram"; }); if(!P||!P.zeilen||P.zeilen.length!==108) return;
   P.zeilen.forEach(function(z,n){
     ["en","ue","fr","es","ru","hi"].forEach(function(f){ z[f]=T[f][n]||""; });
-    if(n===13) z.sa="14 o\u1e41 c\u0101rumbara dh\u0101rine nama\u1e25";
+    if(n===13) z.sa="o\u1e41 c\u0101rumbara dh\u0101rine nama\u1e25"; /* [Grok-Bot] V5.61: verirrte 14 entfernt */
   });
   P.quelle=(P.quelle||"")+" \u00b7 Namen und \u00dcbersetzung: Prathana S. 14\u201317";
 };
