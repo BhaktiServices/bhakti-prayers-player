@@ -37,6 +37,7 @@ window.BPP_BUILD="1.83";
     "#bppFs.on{display:block}#bppFsStage{position:absolute;left:3vw;right:3vw;top:5vh;bottom:4vh;display:flex;align-items:center;justify-content:center}"+
     "#bppFsBox{display:inline-block;text-align:center;line-height:1.22;max-width:100%}#bppFsBox .vl{white-space:nowrap}"+
     "#bppFsBox .fch{white-space:nowrap;color:#f0d24a; /* [Grok.com] Akkorde immer gelb */font-size:.42em;margin-bottom:.25em;letter-spacing:.04em}"+
+    "#bppFsBox .fch-pre{display:inline-block;color:#f0d24a;background:rgba(240,210,74,.16);border:1px solid rgba(240,210,74,.55);border-radius:.22em;padding:0 .26em;margin-right:.32em;font-weight:700;font-size:.78em;vertical-align:.04em;line-height:1.1}"+
     "#bppFsBox .ftr{white-space:normal;color:#a9a39a;font-size:.36em;line-height:1.3;margin:.7em auto 0;font-style:italic}"+
     "#bppFsTop{position:absolute;left:10px;right:10px;top:6px;font-size:13px;color:#8d877c;display:flex;justify-content:space-between;pointer-events:none}"+
     "#bppFsBar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;background:rgba(40,38,34,.92);padding:7px 9px;border-radius:12px;transition:opacity .4s;max-width:96vw}"+
@@ -139,7 +140,7 @@ window.BPP_BUILD="1.83";
   }
   function endOff(){ if(!endIs) return; endIs=false; if(ov) ov.classList.remove("end"); if(isOn) showBar(); }
   var ov, stage, box, top1, top2, bar, bPlay, bCh, bTr, wl=null, usedApi=false, isOn=false;
-  var manualK=0, page=0, holdUntil=0, lastKey="", curK=-1, hideT=null, fitCache={};
+  var manualK=0, page=0, holdUntil=0, lastKey="", curK=-1, lastGoodT=0, hideT=null, fitCache={};
   function P(){ return (typeof i!=="undefined" && i>=0)?PRAYERS[i]:null; }
   function groups(){ var p=P(); return p?stanzaGroups(p):[]; }
   function playing(){ return (typeof ytOn!=="undefined" && ytOn)?!!ytPlaying:!!(a && a.src && !a.paused); }
@@ -162,14 +163,42 @@ window.BPP_BUILD="1.83";
     if(s){ for(var j=0;j<s.length;j++){ if(s[j][1]===k && s[j][0]>t-1) return s[j][0]; } for(var j2=0;j2<s.length;j2++){ if(s[j2][1]===k) return s[j2][0]; } return null; }
     var m=marksOf(p); return (m && typeof m[k]==="number")?m[k]:null;
   }
+  function isSeekAllowed(){
+    try{ if(typeof window.bppSeekAllowed513==="function" && window.bppSeekAllowed513()) return true; }catch(e){}
+    if(Date.now()<holdUntil) return true;
+    try{ var m=+window.bppManualAt||0; if(m && Date.now()-m<4000) return true; }catch(e){}
+    return false;
+  }
   function autoK(){
+    /* [Grok-Bot] V5.61: bei laufender Wiedergabe nie auf Folie 1 (0) zurueckfallen; groessere Rueckspruenge nur bei echtem Seek */
     var gs=groups(); if(!gs.length) return 0;
     if(Date.now()<holdUntil) return manualK;
+    var seekOk=isSeekAllowed(), hasCur=(curK>=0 && curK<gs.length);
     if(timed() && playing()){
-      try{ var pr=songProgress(); if(pr && pr.gs){ var k=stanzaFromProgress(pr); return Math.max(0, Math.min(gs.length-1, k)); } }catch(e){}
+      try{
+        var t=nowT();
+        if(hasCur && t<=0.2 && lastGoodT>5 && !seekOk) return curK;
+        var pr=songProgress();
+        if(pr && pr.gs){
+          var k=Math.max(0, Math.min(gs.length-1, stanzaFromProgress(pr)));
+          if(hasCur && k<curK-1 && !seekOk){
+            if(!seqOf(P()) || t<lastGoodT-3) return curK;
+          }
+          if(t>0.2 || seekOk) lastGoodT=seekOk?t:Math.max(lastGoodT, t);
+          return k;
+        }
+      }catch(e){}
     }
-    if(autoScroll && playing()){ var c=currentGroupIndex(); if(c>=0) return c; }
-    return manualK;
+    if(autoScroll && playing()){
+      try{
+        var c=currentGroupIndex();
+        if(c>=0){
+          if(hasCur && c<curK-1 && !seekOk) return curK;
+          return c;
+        }
+      }catch(e){}
+    }
+    return hasCur?curK:manualK;
   }
   /* Inhalt einer Strophe: Verszeilen, Akkorde, Uebersetzung */
   function content(k){
@@ -185,7 +214,7 @@ window.BPP_BUILD="1.83";
       if(z.ch && !isR && !ze) chs.push(typeof shiftChordLine==="function"?shiftChordLine(z.ch, steps):z.ch);
       var t=""; try{ t=(window.lineText||function(x){ return x.ue||x.en||""; })(z); }catch(e){} if(t) trs.push(t); });
     var ch=(typeof uniqueChords==="function"?uniqueChords(chs):chs).join("   ");
-    if(p && (p.id==="ashtotram" || p.id==="ashtotram-abend") && lines.length){ var nn=k+1, ton=nn>=100?"E":(nn>=54?"D":""), ix=0; while(ix<lines.length && String(lines[ix]).charAt(0)==="\u00a7") ix++; if(lines[ix]) lines[ix]=nn+".  "+lines[ix]+(ton?"   "+ton:""); } /* [Grok.com] Nummer, ab 54 D, ab 100 E */
+    if(p && (p.id==="ashtotram" || p.id==="ashtotram-abend") && lines.length){ var ashCh=(typeof chMode!=="undefined")?(chMode!=="aus"):!!opt.ch; var nn=k+1, ton=(nn===1?"C":(nn===54?"D":(nn===100?"E":""))); if(ton && typeof shiftChordLine==="function") ton=shiftChordLine(ton, steps); var ix=0; while(ix<lines.length && String(lines[ix]).charAt(0)==="\u00a7") ix++; if(ashCh && ton && lines[ix]) lines[ix]="\u00a8"+ton+"\u00a8"+lines[ix]; ch=""; } /* [Grok-Bot] V5.61: C/D/E am Namensanfang (1, 54, 100) */
     return {lines:lines, ch:ch, tr:trs.join(" ")};
   }
   function wlen(s){ return String(s).replace(/[\s()0-9·.,;:!?'"–—-]/g,"").length||1; }
@@ -193,7 +222,7 @@ window.BPP_BUILD="1.83";
   function render(lines, ch, tr, fs){
     var h="";
     if(opt.ch && ch) h+="<div class='fch'>"+esc(ch)+"</div>";
-    h+=lines.map(function(s){ var c=String(s).charAt(0)==="\u00a7"; return "<div class='"+(c?"fch vl":"vl")+"'>"+esc(c?String(s).slice(1):s)+"</div>"; }).join("");
+    h+=lines.map(function(s){ s=String(s); var c=s.charAt(0)==="\u00a7"; if(!c && s.charAt(0)==="\u00a8"){ var p2=s.indexOf("\u00a8",1); if(p2>1) return "<div class='vl'><span class='fch-pre'>"+esc(s.slice(1,p2))+"</span>"+esc(s.slice(p2+1))+"</div>"; } return "<div class='"+(c?"fch vl":"vl")+"'>"+esc(c?s.slice(1):s)+"</div>"; }).join("");
     if(opt.tr && tr) h+="<div class='ftr'>"+esc(tr)+"</div>";
     box.innerHTML=h; box.style.fontSize=fs+"px";
     var tE=box.querySelector(".ftr"); if(tE){ tE.style.maxWidth=Math.max(200, stage.clientWidth*0.92)+"px"; var tf=Math.max(14, Math.min(fs*0.36, 34)); tE.style.fontSize=tf+"px"; }
@@ -209,7 +238,7 @@ window.BPP_BUILD="1.83";
   function minFs(){ return Math.max(22, Math.min(window.innerWidth, window.innerHeight)*0.055); }
   /* Seiten einer Strophe: eine oder zwei (Teilung an der Versgrenze mit moeglichst gleicher Laenge) */
   function pages(k){
-    var c=content(k), key=k+"|"+opt.ch+"|"+opt.tr+"|"+stage.clientWidth+"x"+stage.clientHeight+"|"+(typeof lang!=="undefined"?lang:"")+"|"+steps+"|"+(P()?P().id:"");
+    var c=content(k), cm=(typeof chMode!=="undefined"?chMode:""), key=k+"|"+opt.ch+"|"+cm+"|"+opt.tr+"|"+stage.clientWidth+"x"+stage.clientHeight+"|"+(typeof lang!=="undefined"?lang:"")+"|"+steps+"|"+(P()?P().id:"");
     if(fitCache[key]) return fitCache[key];
     var f=fitSize(c.lines, c.ch, c.tr), res;
     if(f>=minFs() || c.lines.length<2){ res=[{lines:c.lines, fs:f, share:1}]; }
@@ -236,12 +265,12 @@ window.BPP_BUILD="1.83";
   }
   function draw(force){
     if(!isOn) return;
-    var pid=P()?P().id:null; if(pid!==lastPid){ lastPid=pid; manualK=0; curK=-1; page=0; holdUntil=0; lastKey=""; endOff(); }
+    var pid=P()?P().id:null; if(pid!==lastPid){ lastPid=pid; manualK=0; curK=-1; lastGoodT=0; page=0; holdUntil=0; lastKey=""; endOff(); }
     syncNav();
     var gs=groups(); if(!gs.length){ box.innerHTML=""; return; }
     var k=autoK(); if(k!==curK){ if(!(Date.now()<holdUntil)) page=0; curK=k; manualK=k; }
     var pg=pages(k); page=autoPage(k, pg);
-    var key=k+"/"+page+"/"+JSON.stringify(pg[page].fs)+"/"+opt.ch+opt.tr;
+    var key=k+"/"+page+"/"+JSON.stringify(pg[page].fs)+"/"+opt.ch+(typeof chMode!=="undefined"?chMode:"")+opt.tr;
     var p=P(); top1.textContent=p?p.titel:""; var g=gs[k]; var nr=(p.id==="mukunda" || p.id==="ashtotram" || p.id==="ashtotram-abend")?String(k+1):(/^[\d]+$/.test(g.key)?g.key:String(p.zeilen[g.start].nr||"")); /* [Grok.com] MMS durchzaehlen */
     top2.textContent=nr+"  ·  "+(k+1)+"/"+gs.length+(pg.length>1?"  ·  "+(page+1)+"/2":"");
     syncPlay();
@@ -273,7 +302,7 @@ window.BPP_BUILD="1.83";
     holdUntil=Date.now()+864e5; lastKey=""; draw(); return true; };
   window.bppFsRelease=function(){ if(holdUntil>Date.now()+3e5){ holdUntil=0; lastKey=""; draw(); } };
   function seekTo(t){
-    t=Math.max(0,t);
+    t=Math.max(0,t); lastGoodT=t;
     try{ if(window.bppAllowSeek513) window.bppAllowSeek513("fs-seekTo", 2500); }catch(e){}
     if(typeof ytOn!=="undefined" && ytOn){ try{ yt.contentWindow.postMessage(JSON.stringify({event:"command",func:"seekTo",args:[t,true]}),"*"); }catch(e){} ytTime=t; }
     else { try{ a.currentTime=t; }catch(e){} }
@@ -325,7 +354,7 @@ window.BPP_BUILD="1.83";
   function lock(){ try{ if(navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request("screen").then(function(w){ wl=w; }).catch(function(){}); }catch(e){} }
   function open(){
     if(!P()) return; if(!ov) build();
-    isOn=true; ov.classList.add("on"); syncOpt(); fitCache={}; lastKey=""; curK=-1; holdUntil=0; lastPid=P().id; endIs=false; ov.classList.remove("end");
+    isOn=true; ov.classList.add("on"); syncOpt(); fitCache={}; lastKey=""; curK=-1; lastGoodT=0; holdUntil=0; lastPid=P().id; endIs=false; ov.classList.remove("end");
     try{ var c=currentGroupIndex(); manualK=c>=0?c:0; }catch(e){ manualK=0; }
     usedApi=false;
     try{ if(ov.requestFullscreen){ var pr=ov.requestFullscreen(); usedApi=true; if(pr && pr.catch) pr.catch(function(){ usedApi=false; }); } else if(ov.webkitRequestFullscreen){ ov.webkitRequestFullscreen(); usedApi=true; } }catch(e){ usedApi=false; }

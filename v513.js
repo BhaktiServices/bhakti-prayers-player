@@ -444,6 +444,7 @@ window.BPP_BUILD="5.13"; window.BPP_SHOW="5.13";
     backLog=[];
     window.bppSeekWatchdog513=0;
   };
+  window.bppSeekAllowed513=function(){ return now()<allowUntil; }; /* [Grok-Bot] V5.61 */
   window.bppMarkUserPlay513=function(){ window.bppUserPlay513=1; };
 
   function markResume(){
