@@ -15,7 +15,7 @@ window.BPP_BUILD="4.20"; window.BPP_SHOW="4.20";
   function rateOf(id){ try{ var m=JSON.parse(ls("bpp-rate")||"{}")||{}; return typeof m[id]==="number"?m[id]:1; }catch(e){ return 1; } }
   function hasSpn(){ var b=document.getElementById("bppRec402"); return !!(b&&b.style.display!=="none"); }
   function recGovinda(){ try{ var v=parseInt(ls("bpp-svd-govinda"),10); if(v===2) return "hq2"; if(v===1) return "hq"; }catch(e){} if(ls("bpp-svd-govinda")==="0"||ls("bpp-prabhus-govinda")==="prabhus") return "pbj"; return "hq"; }
-  function recOf(id){ if(id==="govinda") return recGovinda(); if(ls("bpp-spn-"+id)==="spn"&&hasSpn()) return "spn"; if(id==="ashtotram"||id==="ashtotram-abend") return "pbj"; if(RECS[id]) return ls(recKey(id))==="prabhus"?"pbj":"mtj"; return hasSpn()?"mtj":""; }
+  function recOf(id){ if(id==="govinda") return recGovinda(); if(id==="ganesha-mantra"||id==="gayatri") return "hq"; if(ls("bpp-spn-"+id)==="spn"&&hasSpn()) return "spn"; if(id==="ashtotram"||id==="ashtotram-abend") return "pbj"; if(RECS[id]) return ls(recKey(id))==="prabhus"?"pbj":"mtj"; return hasSpn()?"mtj":""; }
   function link(){
     var P=cur(), u=location.origin+location.pathname; if(!P) return u;
     var q=new URLSearchParams(); q.set("p",P.id);
