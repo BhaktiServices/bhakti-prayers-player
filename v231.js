@@ -31,7 +31,7 @@
         var P=PRAYERS[idx], st=resume?songState(P.id):{};
         if(resume && st){
           if(typeof st.showDe==="boolean"){ showDe=st.showDe; document.body.classList.toggle("show-de", showDe); }
-          if(typeof st.showCh==="boolean"){ showCh=st.showCh; document.body.classList.toggle("show-ch", showCh); }
+          if(typeof st.showCh==="boolean"){ try{ if(typeof applyCh==="function") applyCh(); }catch(e){} } /* [Grok-Bot] V5.63: Akkorde nur ueber chMode/applyCh */
           if(st.lang) lang=st.lang;
           if(typeof st.tempo2==="number") scrollTempo2=st.tempo2;
           if(typeof st.splitTime==="number") splitTime=st.splitTime;

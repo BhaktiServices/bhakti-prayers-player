@@ -164,7 +164,7 @@
       v.innerHTML=build(t,an,raw); v.classList.add("c361"); if(col) [].forEach.call(v.querySelectorAll(".k361"),function(k){ k.style.color=col; });
       v.__k361=steps+"|"+v.textContent; ch=1; });
     if(ch){ try{ var S=document.getElementById("bppFsStage"), bh=B.scrollHeight, sh2=S?S.clientHeight:0; if(S&&bh>sh2&&sh2>0){ var f=parseFloat(getComputedStyle(B).fontSize); B.style.fontSize=(f*sh2/bh*0.96)+"px"; } }catch(e){} } }
-  function tick(){ if(!on()) return; try{ std(); }catch(e){} try{ fs(); }catch(e){} }
+  function tick(){ if(!on()){ try{ var L=document.getElementById("lyrics"); if(L&&L.querySelector(".k361,.c361")&&typeof paintLyrics==="function") paintLyrics(); }catch(e){} return; } /* [Grok-Bot] V5.63: Silben-Akkorde ausserhalb Zeile-Modus entfernen */ try{ std(); }catch(e){} try{ fs(); }catch(e){} }
   setInterval(tick,250);
   /* [Grok-Bot] V4.31: paintLyrics baut #lyrics bei jedem Strophenwechsel neu (alte .lch-Akkordzeile) - bisher erst bis zu 250 ms spaeter ersetzt = Springen.
      Jetzt sofort per MutationObserver (laeuft vor dem naechsten Bild). Gleiches fuer die Grossansicht. */
