@@ -2,7 +2,7 @@
    Datei/Prayer + Fortschritt; Fertig-/Fehler-Meldung unten links.
    Ein Besitzer: Zähler/Knopf/Meldung aus audit() (bppAudit487). Kein zweiter
    Download-Lauf, kein Body-Polling, keine neuen Playback-Wrapper. critical=false. */
-window.BPP_BUILD="4.91"; window.BPP_SHOW="4.91";
+/* [Grok-Bot] V5.65: Knopf auch fuer v481/v483 markieren (sonst klonen sie ihn alle 400 ms zurueck und melden mit eigener Liste "vollstaendig"). BPP_BUILD/SHOW nicht mehr ueberschreiben (zentral in index.html). */
 (function(){
   if(window.bppV491) return; window.bppV491=1;
   var AUD="bpp-audio-v2";
@@ -86,7 +86,7 @@ window.BPP_BUILD="4.91"; window.BPP_SHOW="4.91";
   }
   function setBusyUi(label){
     var b=liveBtn(); if(!b) return null;
-    b._bpp491=1; b._bpp466dl=1; b._bpp311=1; b._v311=1; b._bpp487=1;
+    b._bpp491=1; b._bpp481=1; b._bpp483=1; b._bpp466dl=1; b._bpp311=1; b._v311=1; b._bpp487=1;
     b.classList.add("busy","gold","on");
     b.setAttribute("aria-busy","true");
     b.style.removeProperty("display");
@@ -231,9 +231,9 @@ window.BPP_BUILD="4.91"; window.BPP_SHOW="4.91";
     if(b._bpp491) return;
     try{
       var n=b.cloneNode(true);
-      n._bpp491=1; n._bpp466dl=1; n._bpp311=1; n._v311=1; n._bpp487=1;
+      n._bpp491=1; n._bpp481=1; n._bpp483=1; n._bpp466dl=1; n._bpp311=1; n._v311=1; n._bpp487=1;
       b.parentNode.replaceChild(n,b); b=n;
-    }catch(e){ b._bpp491=1; b._bpp466dl=1; b._bpp311=1; b._v311=1; b._bpp487=1; }
+    }catch(e){ b._bpp491=1; b._bpp481=1; b._bpp483=1; b._bpp466dl=1; b._bpp311=1; b._v311=1; b._bpp487=1; }
     b.addEventListener("click", go, true);
   }
 

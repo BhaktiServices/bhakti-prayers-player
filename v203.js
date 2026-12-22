@@ -28,6 +28,8 @@ window.BPP_SW="sw.js?v=203";
   var el=null;
   function show(t, done){
     if(!document.body) return;
+    /* [Grok-Bot] V5.65: Seit V4.91 besitzt v491.js die Offline-Anzeige (#bppOff, Liste aus bppAudit487). v203 zeichnete hier mit eigener alter Liste (37) eine zweite Pille unten rechts -> Widerspruch zu oben. Jetzt nur noch an v491 weiterreichen. */
+    if(window.bppV491 || window.bppV487){ try{ var f=window.bppOfflineRefresh491||window.bppOfflineRefresh487; if(typeof f==="function") f(); }catch(e){} return; }
     if(!el){ el=document.createElement("div"); el.id="bppOff";
       el.style.cssText="position:fixed;right:6px;bottom:6px;z-index:30;font:11px/1.3 system-ui,sans-serif;color:#cbb89a;background:rgba(26,20,16,.85);border:1px solid #3d2f26;border-radius:8px;padding:2px 7px;pointer-events:none;opacity:.85";
       document.body.appendChild(el); }

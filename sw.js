@@ -3,7 +3,7 @@
    ohne Netz aus dem Cache. Alte App-Caches werden beim Aktivieren geloescht.
    MP3 aus audio/: liegen im Cache "bpp-audio-v2" (Client v203/v481/v483). Abspielen cache-first mit Range-Antworten (206),
    damit Spulen geht; bei Treffer kein Netz (auch online). Nicht im Cache: Netz. YouTube/fremde Server am SW vorbei. V4.83: kein Sonder-Netz-First mehr fuer guru-stotram-abend. */
-var VER="5443"; // [Grok-Bot] V5.64: Aufraeumen Stufe 1 (60 tote JS/Stubs entfernt, CORE bereinigt)
+var VER="5444"; // [Grok-Bot] V5.65: Offline-Anzeige eine Quelle (v203-Pille aus, Knopf-Klonen v481/v483 gestoppt)
 // [Grok-Bot] V5.61: Gross-Ansicht Govinda Ruecksprung-Schutz (v183/v513), Ashtottaram Akkorde C/D/E am Namensanfang (v189/v183) + 14 bei Nr. 14 entfernt (tr-hi/v432)
 // [Grok-Bot] V5.55 Akkordpositionen Vishnu-Arati ab Str. 2 + Akkordfolgen "F   G" auf Wortanfaenge (v365, preview-555)
 // [Grok-Bot] V5.54 IAST-Korrekturen (11 Stellen, Lookup-Keys mitgezogen, preview-554)
