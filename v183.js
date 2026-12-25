@@ -94,12 +94,14 @@ window.BPP_BUILD="1.83";
   function cycleRep(){ rep=(rep+1)%3; try{ localStorage.setItem(RL, String(rep)); }catch(e){} syncNav(); }
   function onEnded(){
     if(typeof i==="undefined" || i<0 || endFor===i) return; endFor=i;
-    if(rep===1){ setTimeout(function(){
+    /* [Grok-Bot] V5.66: kein Timer mehr am Ende (vorher 500 ms bei Prayer-Wiederholung, 900 ms bei Liste). Bei ausgeschaltetem Bildschirm
+       friert Android/Chrome die App in dieser Pause leicht ein -> sofort im ended-Ereignis weiterschalten (bleibt im Nutzer-/Medien-Kontext). */
+    if(rep===1){
         try{ if(window.bppAllowSeek513) window.bppAllowSeek513("prayer-loop", 2500); }catch(e){}
         if(typeof ytOn!=="undefined" && ytOn){ startPrayer({idx:i, head:curSec().head}); }
-        else { endFor=-1; try{ a.currentTime=0; markPlayOrigin(); a.play().then(syncPlayBtn).catch(function(){ syncPlayBtn(); }); }catch(e){} }
-      }, 500); return; }
-    if(rep===2){ var nb=neighbor(1, true); if(nb){ setTimeout(function(){ try{ if(window.bppAllowSeek513) window.bppAllowSeek513("prayer-list-loop", 2500); }catch(e){} startPrayer(nb); }, 900); return; } }
+        else { endFor=-1; try{ window.__bppAutoNext=Date.now(); }catch(e){} try{ a.currentTime=0; markPlayOrigin(); a.play().then(syncPlayBtn).catch(function(){ syncPlayBtn(); }); }catch(e){} }
+        return; }
+    if(rep===2){ var nb=neighbor(1, true); if(nb){ try{ window.__bppAutoNext=Date.now(); }catch(e){} try{ if(window.bppAllowSeek513) window.bppAllowSeek513("prayer-list-loop", 2500); }catch(e){} startPrayer(nb); return; } }
     endOn();
   }
   document.addEventListener("DOMContentLoaded", function(){ var au=document.getElementById("a"); if(!au) return;
@@ -384,4 +386,35 @@ window.BPP_BUILD="1.83";
   }
   function label(){ var b=document.getElementById("btnFs"); if(!b) return; if(b.textContent!==T(0)) b.textContent=T(0); b.title=T(1); b.disabled=!P(); }
   document.addEventListener("DOMContentLoaded", function(){ addBtn(); addMain(); setInterval(function(){ label(); if(!isOn) syncNav(); }, 1000); });
+  /* [Grok-Bot] V5.66: naechstes Listen-Stueck sanft vorwaermen (Hintergrund-Wiedergabe).
+     Nur im Listen-Modus (rep===2), nur online, nur wenn das laufende Stueck weit ist (>=70 % oder <=20 s vor Ende),
+     nur Dateien bis 8 MB (Content-Length), nicht bei Datensparmodus. Ergebnis kommt in den Offline-Speicher bpp-audio-v2
+     (nur wenn dort noch nicht vorhanden), damit der Wechsel ohne Netz-Wartezeit startet. Hoechstens ein Versuch je Stueck. */
+  (function(){
+    var AUD="bpp-audio-v2", done={}, busy=false, MAXB=8*1024*1024;
+    function key(u){ try{ var x=new URL(u,location.href); if(x.origin!==location.origin) return null; return x.origin+x.pathname; }catch(e){ return null; } }
+    function warm(){
+      try{
+        if(busy || rep!==2 || navigator.onLine===false || !("caches" in window)) return;
+        var c=navigator.connection; if(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType||""))) return;
+        var au=document.getElementById("a"); if(!au || au.paused || au.ended || !isFinite(au.duration) || au.duration<=0) return;
+        if(!(au.currentTime>=au.duration*0.7 || au.duration-au.currentTime<=20)) return;
+        var nb=neighbor(1,true); if(!nb || nb.idx===i) return;
+        var P=PRAYERS[nb.idx], u=P&&P.audio, k=u&&key(u); if(!k || done[k]) return;
+        done[k]=1; busy=true;
+        caches.open(AUD).then(function(ca){ return ca.match(k).then(function(hit){
+          if(hit) return;
+          return fetch(k,{credentials:"same-origin"}).then(function(r){
+            var n=+(r.headers.get("Content-Length")||0);
+            if(!r.ok || r.status!==200 || !n || n>MAXB){ try{ if(r.body&&r.body.cancel) r.body.cancel(); }catch(e){} return; }
+            return r.blob().then(function(b){ if(b.size>MAXB) return; return ca.put(k, new Response(b,{status:200,headers:{"Content-Type":r.headers.get("Content-Type")||"audio/mpeg","Content-Length":String(b.size),"Accept-Ranges":"bytes"}})); });
+          });
+        }); }).catch(function(){}) .then(function(){ busy=false; });
+      }catch(e){ busy=false; }
+    }
+    document.addEventListener("DOMContentLoaded", function(){ var au=document.getElementById("a"); if(!au) return;
+      au.addEventListener("timeupdate", warm);
+      au.addEventListener("playing", function(){ try{ if(window.__bppAutoNext) window.__bppAutoNext=0; }catch(e){} });
+    });
+  })();
 })();

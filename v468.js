@@ -175,10 +175,24 @@ window.BPP_SHOW = "4.68";
     } catch (e) {}
   }
 
+  function autoNext() { /* [Grok-Bot] V5.66: automatischer Listen-/Wiederhol-Wechsel laeuft (v183) */
+    try { return !!window.__bppAutoNext && Date.now() - window.__bppAutoNext < 10000; } catch (e) { return false; }
+  }
+
+  function endedInRepeat() { /* [Grok-Bot] V5.66: Liedende bei Wiederholen (Prayer/Liste/Alle): das pause/ended-Ereignis kommt vor dem Weiterschalten */
+    try {
+      var a = audioEl();
+      if (!a || !a.ended) return false;
+      var r = window.bppPrayerNav && bppPrayerNav.rep ? bppPrayerNav.rep() : 0;
+      return r === 1 || r === 2;
+    } catch (e) { return false; }
+  }
+
   function state() {
     try {
       if (ytMode()) return;
-      ms.playbackState = isMp3Playing() ? "playing" : hasMp3Src() ? "paused" : "none";
+      /* [Grok-Bot] V5.66: beim automatischen Wechsel nicht kurz auf "paused" fallen (Android beendet sonst die Hintergrund-Wiedergabe) */
+      ms.playbackState = isMp3Playing() || autoNext() || endedInRepeat() ? "playing" : hasMp3Src() ? "paused" : "none";
     } catch (e) {}
   }
 

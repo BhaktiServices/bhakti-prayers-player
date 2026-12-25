@@ -58,6 +58,45 @@ window.BPP_BUILD="5.39"; window.BPP_SHOW="5.39";
   var CDN="https://cdn.jsdelivr.net/gh/BhaktiServices/bhakti-prayers-player@main/";
   function lg(){ return (typeof lang!=="undefined"&&TAG[lang])?lang:"en"; }
   function K(id){ return "bpp-svd-"+id; }
+  /* [Grok-Bot] V5.66: Govinda HQ 1 zusaetzlich als LQ (audio/svd-govinda-1-lq.mp3, gleiche Aufnahme, mono 56 kbit/s wie die
+     uebrigen Offline-Dateien, gleiche Dauer und Zeitachse wie svd-govinda-1.mp3 -> Zeitmarken PROP["govinda"]["1"] unveraendert).
+     Eigener Knopf "Rec: LQ" (Wahl in localStorage "bpp-govinda-lq"=1). Automatisch statt HQ 1, wenn HQ 1 nicht verfuegbar ist
+     (offline und HQ 1 nicht im Offline-Speicher, oder HQ 1 laedt nicht) und die LQ-Datei vorhanden ist. */
+  var LQ_G="audio/svd-govinda-1-lq.mp3", HQ1_G="audio/svd-govinda-1.mp3", KLQ="bpp-govinda-lq";
+  var lqHave=null, hq1Have=null, hq1Failed=false, lqProbe=0;
+  function lqSel(){ try{ return localStorage.getItem(KLQ)==="1"; }catch(e){ return false; } }
+  function setLq(on){ try{ if(on) localStorage.setItem(KLQ,"1"); else localStorage.removeItem(KLQ); }catch(e){} }
+  function akey(u){ try{ var x=new URL(u,location.href); return x.origin+x.pathname; }catch(e){ return u; } }
+  function probe(){
+    if(!("caches" in window)){ lqHave=false; hq1Have=false; return; }
+    var now=Date.now(); if(now-lqProbe<1500) return; lqProbe=now;
+    caches.open("bpp-audio-v2").then(function(c){ return Promise.all([c.match(akey(LQ_G)), c.match(akey(HQ1_G))]); }).then(function(r){
+      var l=!!r[0], h=!!r[1];
+      window.__bppGovLqAvail566=l;
+      if(lqHave!==null && (l!==lqHave || h!==hq1Have)){ lqHave=l; hq1Have=h; reapply(); } else { lqHave=l; hq1Have=h; }
+    }).catch(function(){});
+  }
+  function lqAuto(){ /* HQ 1 gewaehlt, aber HQ 1 nicht verfuegbar */
+    if(lqSel()) return false;
+    if(hq1Failed) return navigator.onLine!==false || lqHave===true; /* online liegt LQ auf dem Server; offline nur aus dem Speicher */
+    if(navigator.onLine===false && hq1Have===false && lqHave===true) return true;
+    return false;
+  }
+  function lqUse(id,s){ return id==="govinda" && (lqSel() || (s===1 && lqAuto())); }
+  function reapply(){ try{ var p=cur(); if(!p||p.id!=="govinda") return; var a=document.getElementById("a"); if(!a) return;
+      var want=p.audio, have=strip(a.getAttribute("src")||""); if(!want||!have) return;
+      if(strip(new URL(have,location.href).pathname).slice(-String(want).length)===want) return;
+      if(!lqUse("govinda",sel("govinda"))) return;
+      var t=a.currentTime||0, was=!a.paused; a.src=want; if(t>0) a.addEventListener("loadedmetadata",function f(){ a.removeEventListener("loadedmetadata",f); try{ a.currentTime=t; }catch(e){} });
+      if(was) a.play().catch(function(){}); }catch(e){} }
+  /* [Grok-Bot] V5.66: Govinda zweite Prabhu-Aufnahme "Rec: Pbj 2" = audio/govinda-prabhus-wol.mp3 (Telegram "Waves of Love Prayers",
+     Titel "Govinda Prayer (prabhu) 2", 128 kbit/s stereo, 11:29). Andere Darbietung als Rec: Pbj 1 (Wellenform-Abgleich ohne Uebereinstimmung,
+     Dauer 689 s vs. 672 s) -> KEINE Zeitmarken uebernommen, marksFile/seqFile leer, Hinweis "Timing folgt". Wahl: localStorage "bpp-govinda-pbj2"=1.
+     Tippen auf Rec: Pbj: HQ/LQ -> Pbj 1 -> Pbj 2 -> Pbj 1 ... */
+  var PBJ2_G="audio/govinda-prabhus-wol.mp3", KPBJ2="bpp-govinda-pbj2";
+  function pbj2Sel(){ try{ return localStorage.getItem(KPBJ2)==="1"; }catch(e){ return false; } }
+  function setPbj2(on){ try{ if(on) localStorage.setItem(KPBJ2,"1"); else localStorage.removeItem(KPBJ2); }catch(e){} }
+  function pbj2Use(){ return pbj2Sel() && !lqSel() && sel("govinda")===0; }
   var NO_MTJ={"govinda":1}; /* [Grok-Bot] Govinda: Mtj entfernt, HQ 1/2 und Pbj bleiben; Standard HQ 1 */
   function sel(id){ try{ var v=parseInt(localStorage.getItem(K(id)),10); var n=(CF[id]||[]).length; if(v>=1&&v<=n) return v; if(!NO_MTJ[id]) return 0; var raw=localStorage.getItem(K(id)); var pb=false; try{ pb=localStorage.getItem("bpp-prabhus-"+id)==="prabhus"; }catch(x){} if(raw==="0"||pb) return 0; return 1; }catch(e){ return NO_MTJ[id]?1:0; } }
   function setSel(id,v){ try{ if(NO_MTJ[id]&&(!v||v<1)){ localStorage.setItem(K(id),"0"); try{ localStorage.setItem("bpp-prabhus-"+id,"prabhus"); }catch(x){} return; } if(v) localStorage.setItem(K(id),String(v)); else localStorage.removeItem(K(id)); }catch(e){} }
@@ -72,12 +111,12 @@ window.BPP_BUILD="5.39"; window.BPP_SHOW="5.39";
     PRAYERS.forEach(function(P){ var id=P.id; if(!id) return;
       if(CF[id]){
         var S=function(){ return sel(id); };
-        chain(P,"audio",function(v){ var s=S(); return s?CF[id][s-1]:v; });
-        chain(P,"audioAlt",function(v){ var s=S(); return s?[CDN+CF[id][s-1]]:v; });
-        chain(P,"youtube",function(v){ return S()?null:v; });
-        chain(P,"youtubeStart",function(v){ return S()?0:v; });
-        chain(P,"preferFile",function(v){ return S()?true:v; });
-        ["marksFile","seqFile","marksYt","seqYt"].forEach(function(k){ chain(P,k,function(v){ var s=S(); if(!s||SAME[id]) return v; var pr=proposed(id,s); return (k==="marksFile"&&pr)?pr.slice():[]; }); });
+        chain(P,"audio",function(v){ var s=S(); if(lqUse(id,s)) return LQ_G; if(id==="govinda"&&pbj2Use()) return PBJ2_G; return s?CF[id][s-1]:v; });
+        chain(P,"audioAlt",function(v){ var s=S(); if(lqUse(id,s)) return [LQ_G]; if(id==="govinda"&&pbj2Use()) return [PBJ2_G]; return s?[CDN+CF[id][s-1]]:v; });
+        chain(P,"youtube",function(v){ return (S()||(id==="govinda"&&(lqSel()||pbj2Use())))?null:v; });
+        chain(P,"youtubeStart",function(v){ return (S()||(id==="govinda"&&(lqSel()||pbj2Use())))?0:v; });
+        chain(P,"preferFile",function(v){ return (S()||(id==="govinda"&&(lqSel()||pbj2Use())))?true:v; });
+        ["marksFile","seqFile","marksYt","seqYt"].forEach(function(k){ chain(P,k,function(v){ var s=S(); if(lqSel()&&id==="govinda") s=1; /* V5.66: LQ = HQ 1, gleiche Marken */ if(id==="govinda"&&pbj2Use()) return []; /* V5.66: Pbj 2 ohne Zeitmarken (Timing folgt) */ if(!s||SAME[id]) return v; var pr=proposed(id,s); return (k==="marksFile"&&pr)?pr.slice():[]; }); });
       }
       if(id==="final-prayers"){ /* [Grok-Bot] V5.46: Str. 19 gemeinsamer Text in v546.js, keine HQ-Sonderfassung */
         chain(P,"quelle",function(v){ var t=typeof v==="string"?v:""; if(!S()||!t) return v; return t.replace(/ \u00b7 Ton: Sunday Prayers \([^)]*\)/," \u00b7 Ton: Rec: HQ = Studio-Aufnahme SVD (svd-vishnu-arati.mp3, 192 kbit/s, nur Str. 1\u201313)"); },"q"); }
@@ -107,6 +146,9 @@ window.BPP_BUILD="5.39"; window.BPP_SHOW="5.39";
     if(!b){ b=document.createElement("button"); b.type="button"; b.id="bppSvd535"; b.className="bppRec svd535";
       
       b.addEventListener("click",function(e){ e.stopPropagation(); var q=cur(); if(!q||!CF[q.id]) return;
+        if(q.id==="govinda") setPbj2(false); /* V5.66 */
+        if(q.id==="govinda"&&lqSel()){ setLq(false); try{ localStorage.setItem(K("govinda"),"1"); }catch(x){} /* V5.66: von LQ zurueck auf HQ 1 */
+          var w0=false; try{ w0=(typeof isPlaying==="function")&&isPlaying(); }catch(x){} try{ play(PRAYERS.indexOf(q),true,w0); }catch(x){} return; }
         var s=sel(q.id), n=CF[q.id].length; if(SAME[q.id]&&!s){ try{ localStorage.setItem("bpp-prabhus-"+q.id,"prabhus"); }catch(x){} } setSel(q.id,s>=n?0:s+1);
         var was=false; try{ was=(typeof isPlaying==="function")&&isPlaying(); }catch(x){}
         try{ putSong(q.id,{line:0,time:0}); }catch(x){} try{ play(PRAYERS.indexOf(q),true,was); }catch(x){} }); }
@@ -114,7 +156,9 @@ window.BPP_BUILD="5.39"; window.BPP_SHOW="5.39";
     var s=sel(p.id), n=CF[p.id].length;
     b.textContent="Rec: HQ"+(s&&n>1?" "+s:""); b.setAttribute("aria-pressed",s?"true":"false"); b.title=TIP[lg()];
     b.style.display=""; recMark(!!s);
+    lqBtn(t,p,b,s);
     var pr=s?proposed(p.id,s):null; tg.textContent=TAG[lg()]; tg.style.display=(s&&!pr&&!SAME[p.id]&&many(p))?"":"none"; if(pr) b.title=TIP2[lg()]; if(SAME[p.id]) b.title=TIP3[lg()];
+    pbj2Paint(p); /* V5.66: nach dem Setzen des Timing-Hinweises */
     if(b.parentNode!==t){ var sh=document.getElementById("bppShare"); if(sh&&sh.parentNode===t) t.insertBefore(b,sh); else t.appendChild(b); }
     if(tg.parentNode!==t||tg.previousSibling!==b) t.insertBefore(tg,b.nextSibling);
     mtjBtn(t,p,b,tg,s); }
@@ -130,10 +174,66 @@ window.BPP_BUILD="5.39"; window.BPP_SHOW="5.39";
     m.title=MTJ_TIP[lg()]||MTJ_TIP.en; m.setAttribute("aria-pressed",s?"false":"true"); m.style.display="";
     if(m.parentNode!==t||m.previousSibling!==tg) t.insertBefore(m,tg.nextSibling); }
   document.addEventListener("click",function(e){ /* andere Rec-Tasten (Mtj/Pbj/SPN) schalten SVD aus */
-    try{ var el=e.target&&e.target.closest?e.target.closest(".bppRec,#bppRec402,#bppRec408"):null; if(!el||el.id==="bppSvd535"||el.id==="bppRecMtj537") return;
-      var p=cur(); if(p&&CF[p.id]&&sel(p.id)){ setSel(p.id,0);
+    try{ var el=e.target&&e.target.closest?e.target.closest(".bppRec,#bppRec402,#bppRec408"):null; if(!el||el.id==="bppSvd535"||el.id==="bppRecMtj537"||el.id==="bppRecLq566") return;
+      if(lqSel()){ setLq(false); }
+      var p=cur();
+      if(p&&p.id==="govinda"&&el.id==="bppRec408"){ /* V5.66: Pbj 1 / Pbj 2 */
+        var pbjOn=(sel("govinda")===0 && !lqSel());
+        if(pbjOn && !pbj2Sel()){ setPbj2(true); e.stopPropagation(); e.preventDefault();
+          var w1=false; try{ w1=(typeof isPlaying==="function")&&isPlaying(); }catch(x){} try{ putSong("govinda",{line:0,time:0}); }catch(x){} try{ play(PRAYERS.indexOf(p),true,w1); }catch(x){} return; }
+        setPbj2(false);
+      } else if(p&&p.id==="govinda") setPbj2(false);
+      if(p&&CF[p.id]&&sel(p.id)){ setSel(p.id,0);
         if(SAME[p.id]){ e.stopPropagation(); e.preventDefault(); /* HQ aus: auf Rec: Pbj zurueck (nicht weiterschalten) */
           var was=false; try{ was=(typeof isPlaying==="function")&&isPlaying(); }catch(x){} try{ putSong(p.id,{line:0,time:0}); }catch(x){} try{ play(PRAYERS.indexOf(p),true,was); }catch(x){} } } }catch(x){} },true);
+  /* [Grok-Bot] V5.66: Knopf "Rec: LQ" fuer Govinda (LQ-Fassung von HQ 1) */
+  var LQTIP={"de":"HQ 1 in kleiner Datei (LQ, mono 56 kbit/s) – für offline. Gleiche Aufnahme und gleiche Zeiten wie Rec: HQ 1.",
+            "en":"HQ 1 as a small file (LQ, mono 56 kbit/s) – for offline use. Same recording and same timings as Rec: HQ 1."};
+  (function(){ var st=document.createElement("style"); st.id="bppLqCss566";
+    st.textContent="#bppRecLq566{background:#c5c9d0!important;border:1px solid rgba(30,35,64,.25)!important;color:#141a33!important;opacity:.85}"+
+      "#bppRecLq566.on{background:#D6BF90!important;border:1px solid #9a7b34!important;color:#1a1410!important;opacity:1}"+
+      "html.bppLqOn566 #bppSvd535{background:#c5c9d0!important;border:1px solid rgba(30,35,64,.25)!important;color:#141a33!important;opacity:.85}";
+    (document.head||document.documentElement).appendChild(st); })();
+  function lqBtn(t,p,b,s){
+    var l=document.getElementById("bppRecLq566"), h=document.documentElement;
+    pbj2Paint(p);
+    if(p.id!=="govinda"){ if(l) l.style.display="none"; h.classList.remove("bppLqOn566"); return; }
+    probe();
+    if(!l){ l=document.createElement("button"); l.type="button"; l.id="bppRecLq566"; l.className="bppRec lq566"; l.textContent="Rec: LQ";
+      l.addEventListener("click",function(e){ e.stopPropagation(); var q=cur(); if(!q||q.id!=="govinda") return;
+        var on=!lqSel(); setLq(on); setPbj2(false); if(on && sel("govinda")!==1){ try{ localStorage.setItem(K("govinda"),"1"); }catch(x){} }
+        var was=false; try{ was=(typeof isPlaying==="function")&&isPlaying(); }catch(x){}
+        var a=document.getElementById("a"), t0=0; try{ t0=a.currentTime||0; }catch(x){}
+        try{ play(PRAYERS.indexOf(q),true,was); }catch(x){}
+        if(t0>1){ try{ a.addEventListener("loadedmetadata",function f(){ a.removeEventListener("loadedmetadata",f); try{ if(t0<a.duration-2) a.currentTime=t0; }catch(y){} }); }catch(x){} }
+      }); }
+    var on=lqSel();
+    l.style.display=""; l.classList.toggle("on",on); l.setAttribute("aria-pressed",on?"true":"false"); l.title=LQTIP[lg()]||LQTIP.en;
+    h.classList.toggle("bppLqOn566",on);
+    if(l.parentNode!==t||l.previousSibling!==b) t.insertBefore(l,b.nextSibling);
+  }
+  function pbj2Paint(p){
+    try{ var b=document.getElementById("bppRec408"); if(!b||!p||p.id!=="govinda") return;
+      var pbjOn=(sel("govinda")===0 && !lqSel());
+      var txt=pbjOn?(pbj2Sel()?"Rec: Pbj 2":"Rec: Pbj 1"):"Rec: Pbj";
+      if(b.textContent!==txt) b.textContent=txt;
+      if(!b.__pbj2obs566){ b.__pbj2obs566=1; new MutationObserver(function(){ var q=cur(); if(q&&q.id==="govinda") pbj2Paint(q); }).observe(b,{childList:true,characterData:true,subtree:true}); } /* V5.66: v415 setzt "Rec: Pbj" alle 300 ms zurueck */
+      if(pbj2Use()){ var tg=document.getElementById("bppSvdTag535"); if(tg){ var tt=TAG[lg()]; if(tg.textContent!==tt) tg.textContent=tt; if(tg.style.display==="none") tg.style.display=""; } }
+    }catch(e){}
+  }
+  /* V5.66: HQ 1 laedt nicht -> LQ nehmen (wenn LQ gewaehlt ist, bleibt es dabei) */
+  (function(){ var a=document.getElementById("a"); if(!a) return;
+    a.addEventListener("error",function(){
+      try{ var p=cur(); if(!p||p.id!=="govinda"||lqSel()||sel("govinda")!==1) return;
+        var src=strip(a.getAttribute("src")||a.currentSrc||""); if(!/svd-govinda-1\.mp3$/.test(src)) return;
+        hq1Failed=true;
+        var go=function(){ if(!lqUse("govinda",1)) return; var t0=a.currentTime||0; a.src=LQ_G; if(t0>0) a.addEventListener("loadedmetadata",function f(){ a.removeEventListener("loadedmetadata",f); try{ a.currentTime=t0; }catch(e){} }); a.play().catch(function(){}); };
+        if(lqHave===null){ probe(); setTimeout(go,400); } else go();
+      }catch(e){}
+    },true);
+    a.addEventListener("playing",function(){ try{ var src=strip(a.currentSrc||""); if(/svd-govinda-1\.mp3$/.test(src)) hq1Failed=false; }catch(e){} });
+  })();
+  setInterval(probe,5000); probe();
   window.bppSvd535=function(){ var p=cur(); return {id:p&&p.id,sel:p?sel(p.id):0,audio:p&&p.audio,marks:p&&p.marksFile,seq:p&&p.seqFile,yt:p&&p.youtube}; };
   function wrapS(){ /* Rec: SVD: ohne Zeitvorschlag keine geschaetzte Strophenfolge (Anzeige bleibt bei Strophe 1); mit Vorschlag: nach der letzten Marke keine Schaetzung. Eigene Zeiten (N/Klick auf Strophe) gelten weiter. */
     var f=window.bppStarts; if(typeof f!=="function"||f.__v535) return;

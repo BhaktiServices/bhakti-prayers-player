@@ -29,8 +29,24 @@ window.BPP_BUILD="4.59"; window.BPP_SHOW="4.59";
       if(u&&u.indexOf("?")>=0) history.replaceState(null,"",u);
     }catch(e){}
   }
+  /* [Grok-Bot] V5.66: im Listen-Modus (Wiederholen Liste/Alle, rep===2) nicht am Liedende bzw. beim automatischen Wechsel neu laden,
+     solange die Liste weiterlaeuft - sonst bricht die Wiedergabe bei ausgeschaltetem Bildschirm ab. Nach echtem Stopp (Pause) wie bisher. */
+  function listRunning(){
+    try{
+      var list=false;
+      if(window.bppPrayerNav&&typeof bppPrayerNav.rep==="function") list=bppPrayerNav.rep()===2;
+      var m=null; try{ m=localStorage.getItem("bpp-rep435"); }catch(e){}
+      if(m==="list"||m==="all") list=true;
+      if(!list) return false;
+      if(window.__bppAutoNext && Date.now()-window.__bppAutoNext<10000) return true;
+      var a=document.getElementById("a");
+      return !!(a&&a.ended);
+    }catch(e){ return false; }
+  }
   function doReload(){
-    if(reloading) return; reloading=1;
+    if(reloading) return;
+    if(listRunning()) return;
+    reloading=1;
     keepState();
     try{
       if(navigator.serviceWorker&&navigator.serviceWorker.controller){

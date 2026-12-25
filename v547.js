@@ -35,6 +35,8 @@
       if(typeof i==="undefined"||i<0||typeof PRAYERS==="undefined") return;
       var P=PRAYERS[i], a=document.getElementById("a"); if(!P||!a||!a.error) return;
       var id=P.id, sel=hqSel(id); if(!sel) return;
+      /* [Grok-Bot] V5.66: Govinda HQ 1 -> v535 nimmt zuerst die LQ-Fassung derselben Aufnahme (gleiche Zeiten); erst wenn LQ fehlt, wie bisher Pbj */
+      if(id==="govinda"&&sel===1&&window.__bppGovLqAvail566) return;
       var key=id+"|"+(a.currentSrc||a.getAttribute("src")); if(tried[key]) return; tried[key]=1;
       var prev={svd:ls("bpp-svd-"+id),pb:ls("bpp-prabhus-"+id),spn:ls("bpp-spn-"+id)};
       setStd(id);

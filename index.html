@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#041236"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BPPlayer"><!-- [Grok-Bot] V3.41 -->
 <title>Bhakti Prayers Player V5.21</title>
 <script>/* [Grok-Bot] V3.30: zentrale Version - aeltere Skripte (V1.66 usw.) koennen Kopf und Titel nicht mehr kurz ueberschreiben */
-window.BPP_VERSION="5.65"; window.BPP_BUILD=window.BPP_SHOW=window.BPP_VERSION; /* [Grok-Bot] V5.64: Build/Anzeige zentral (29 Versions-Stubs entfernt) */
+window.BPP_VERSION="5.66"; window.BPP_BUILD=window.BPP_SHOW=window.BPP_VERSION; /* [Grok-Bot] V5.64: Build/Anzeige zentral (29 Versions-Stubs entfernt) */
 /* [Grok-Bot] V5.33: lokale Skripte, die nicht laden (z. B. Netz nach dem Ruhemodus weg), fuer den Mischstand-Schutz merken */
 window.bppScriptFail533=[]; window.addEventListener("error",function(e){ try{ var t=e&&e.target; if(t&&t.tagName==="SCRIPT"&&t.src&&t.src.indexOf(location.origin)===0) window.bppScriptFail533.push(t.src); }catch(x){} },true);
 window.BPP_YT_ENABLED=false; /* [Grok-Bot] V5.13: YouTube vorerst aus; Schalter, Code bleibt */
@@ -574,9 +574,14 @@ function play(idx, resume, auto){ /* [Grok.com] auto false = kein Autostart */
   if(P.zeilen.length && pendingSeek && a.duration && pendingSeek>a.duration-4) pendingSeek=0;
   document.getElementById("now").textContent=P.titel;
   document.getElementById("hint").textContent=(lang==="en"?(P.hinweisEn||P.hinweis):(P.hinweisDe||P.hinweis))||"";
-  a.pause();
-  a.removeAttribute("src");
-  a.load();
+  /* [Grok-Bot] V5.66: automatischer Listen-/Wiederhol-Wechsel (__bppAutoNext, v183): Quelle nicht erst leeren und pausieren,
+     sondern direkt auf die neue Datei umschalten (showFile) - keine Pause-Luecke, in der Android die App im Hintergrund einfriert. */
+  var autoNext=false; try{ autoNext=!!window.__bppAutoNext && (Date.now()-window.__bppAutoNext)<10000 && auto!==false && !(window.BPP_YT_ENABLED!==false && P.youtube && !(P.preferFile && P.audio)) && !!P.audio; }catch(e){}
+  if(!autoNext){
+    a.pause();
+    a.removeAttribute("src");
+    a.load();
+  }
   try{ yt.src=""; ytOn=false; }catch(e){} /* [Grok.com] alter Ton darf nicht weiterlaufen */
   a.setAttribute("data-prayer", P.id);
   if(auto!==false){
@@ -884,14 +889,14 @@ layoutLyrics();
 <script src="v455.js?v=1"></script><!-- [Grok-Bot] V4.55 Orte: Land immer in Klammern (bppFmtOrt in v366) -->
 <script src="v456.js?v=458"></script><!-- [Grok-Bot] V4.56/V4.58: Offline-Tipp + Lautstaerke (Fix: kein 0, Mobil aus) -->
 <script src="v457.js?v=475"></script><!-- [Grok-Bot] V4.65: Statistik default ein, Fusszeilen-Knopf, Zustand merken, Worldwide-Ueberschrift -->
-<script src="v459.js?v=1"></script><!-- [Grok-Bot] V4.59: Auto-Update version.json + Reload -->
+<script src="v459.js?v=566"></script><!-- [Grok-Bot] V4.59: Auto-Update version.json + Reload -->
 <script src="v460.js?v=515"></script><!-- [Grok-Bot] V4.60: Stil unter Sprachwahl (rechtsbuendig gestapelt) -->
 <script src="v461.js?v=465"></script><!-- [Grok-Bot] V4.61: Menue+ ohne DL/Install (nur Fusszeile); Support oben; + Fokus -->
 <script src="v462.js?v=465"></script><!-- [Grok-Bot] V4.62: Menue+-Zeile ohne DL/Install (Wd, Spalten, Menue) -->
 <script src="v463.js?v=475"></script><!-- [Grok-Bot] V4.66: Offline/Install-Buttons ausserhalb #bppOff (pointer-events) -->
 <script src="v466.js?v=476"></script><!-- [Grok-Bot] V4.66: Klick-Fix Download/Install, Handler, Desktop-Install-Hinweis --><!-- [Grok-Bot] V4.66: eine Positionsquelle Fusszeile (Offline/DL/Install, Historie/Quellen/Support, Statistik) -->
 <script src="v467.js?v=1"></script><!-- [Grok-Bot] V4.67: Hanuman Mtj Sync-Datei sync/hanuman-mtj.json, neu vermessen -->
-<script src="v468.js?v=1"></script><!-- [Grok-Bot] V4.68: Media Session API (Android-Benachrichtigung / iOS Sperrbildschirm) -->
+<script src="v468.js?v=566"></script><!-- [Grok-Bot] V4.68: Media Session API (Android-Benachrichtigung / iOS Sperrbildschirm) -->
 <script src="v469.js?v=2"></script><!-- [Grok-Bot] V4.69: Start immer zum Titel scrollen; Auto-Strophen-Scroll bis Play/Nutzer -->
 <script src="v470.js?v=4902"></script><!-- [Grok-Bot] V4.70: Offline immer auf MP3; YT-Timeout ~4s; bpp-src erhalten -->
 <script src="v471.js?v=2"></script><!-- [Grok-Bot] V4.71: Nrsimha Kavaca Rec Mtj Sync sync/nrsimha-mtj.json neu vermessen -->
@@ -909,7 +914,7 @@ layoutLyrics();
 <script src="v484.js?v=1"></script><!-- [Grok-Bot] V4.84: Rec-Farben Mtj blau / Pbj violett, Gold-Ring aktiv -->
 <script src="v485.js?v=1"></script><!-- [Grok-Bot] V4.85: Rec-Farben Mtj rosa / Pbj blau, Gold-Ring aktiv -->
 <script src="v486.js?v=4901"></script><!-- [Grok-Bot] V4.86: Offline naechstes Stueck – Cache vor YT (v248), SW offline cache-first -->
-<script src="v487.js?v=4912"></script><!-- [Grok-Bot] V4.87: Offline-Zaehler/Toast/Knopf eine Quelle (audit MP3) -->
+<script src="v487.js?v=566"></script><!-- [Grok-Bot] V4.87: Offline-Zaehler/Toast/Knopf eine Quelle (audit MP3) -->
 <script src="v491mem.js?v=8"></script><!-- [Grok-Bot] V4.91: letzte Position merken/fortsetzen, ein Start-Besitzer -->
 <script src="v491.js?v=3"></script><!-- [Grok-Bot] V4.91: Download aktiv+unten-links Fortschritt/Fertig -->
 <script src="v504.js?v=1"></script><!-- [Grok-Bot] V5.04: Resume-Seek nur einmal (kein 1s-Loop) -->
@@ -932,11 +937,11 @@ layoutLyrics();
 <script src="v532.js?v=1"></script><!-- [Grok-Bot] V5.32: Normalansicht und Groß zeigen dieselbe Strophennummer -->
 <script src="v533.js?v=2"></script><!-- [Grok-Bot] V5.33: Mitsingen bleibt nach Ruhemodus an der Aufnahme (Wächter + Aufwachen) -->
 <script src="v534.js?v=1"></script><!-- [Grok-Bot] V5.34: Groß bleibt bei der Aufnahme und passt nach dem Drehen in die Breite -->
-<script src="v535.js?v=17"></script><!-- [Grok-Bot] V5.35: neue Studio-Aufnahmen Samstag SVD (192 kbit/s): gleiche Darbietung = bessere Datei, sonst Zusatz-Taste Rec: SVD -->
+<script src="v535.js?v=566"></script><!-- [Grok-Bot] V5.35: neue Studio-Aufnahmen Samstag SVD (192 kbit/s): gleiche Darbietung = bessere Datei, sonst Zusatz-Taste Rec: SVD -->
 <script src="v546.js?v=5"></script><!-- [Grok-Bot] V5.46d Vishnu-Arati Str. 18 (nach Merge): Leerzeile und (all) vor Mahavatara -->
 <script src="v540.js?v=2"></script><!-- [Grok-Bot] V5.40: Meine Gebete (eigene Liste) + Repeat Liste ueberarbeitet -->
 <script src="v541.js?v=4"></script><!-- [Grok-Bot] V5.41: festes Menue Meine Gebete + Taste Bearbeiten/Fertig -->
-<script src="v547.js?v=1"></script><!-- [Grok-Bot] V5.48: offline ohne gespeicherte HQ-Datei automatisch auf die gespeicherte Aufnahme (Pbj/Mtj); Rec-Tasten verlieren keine Klicks mehr -->
+<script src="v547.js?v=566"></script><!-- [Grok-Bot] V5.48: offline ohne gespeicherte HQ-Datei automatisch auf die gespeicherte Aufnahme (Pbj/Mtj); Rec-Tasten verlieren keine Klicks mehr -->
 <script src="v550.js?v=6"></script><!-- [Grok-Bot] V5.50: Play-Modus - oben nur Playerzeile, Lyrics mit viel Platz; Ausrichtung bei Start und jedem 3. Strophenwechsel -->
 <script src="v551.js?v=1"></script><!-- [Grok-Bot] V5.51: Versionsanzeige folgt BPP_VERSION; EN-Oberflaeche ohne deutsche Resttexte -->
 <script src="v552.js?v=1"></script><!-- [Grok-Bot] V5.52: Hanuman Calisa - siya vara / ramaji getrennt, Refrain nach je zwei Strophen, Sync Mtj/Pbj/HQ neu geprueft -->
@@ -964,6 +969,10 @@ layoutLyrics();
       fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0;
         function go(){
           if(playing()){ var a=document.getElementById("a"); if(a) a.addEventListener("pause",go,{once:true}); return; }
+          /* [Grok-Bot] V5.66: nicht zwischen zwei Gebeten einer laufenden Liste neu laden (automatischer Wechsel / Liedende im Listen-Modus) */
+          try{ var lr=false; if(window.bppPrayerNav&&typeof bppPrayerNav.rep==="function") lr=bppPrayerNav.rep()===2; var mm=localStorage.getItem("bpp-rep435"); if(mm==="list"||mm==="all") lr=true;
+            var aa=document.getElementById("a"); var an=!!window.__bppAutoNext&&(Date.now()-window.__bppAutoNext)<10000;
+            if(lr&&(an||(aa&&aa.ended))){ if(aa) aa.addEventListener("play",function(){ aa.addEventListener("pause",go,{once:true}); },{once:true}); return; } }catch(e){}
           try{ sessionStorage.setItem(K,String(Date.now())); }catch(e){}
           try{ if(typeof persistNow==="function") persistNow(); }catch(e){}
           var done=function(){ location.reload(); };
