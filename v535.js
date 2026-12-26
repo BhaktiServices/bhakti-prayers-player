@@ -237,7 +237,10 @@ window.BPP_BUILD="5.39"; window.BPP_SHOW="5.39";
   window.bppSvd535=function(){ var p=cur(); return {id:p&&p.id,sel:p?sel(p.id):0,audio:p&&p.audio,marks:p&&p.marksFile,seq:p&&p.seqFile,yt:p&&p.youtube}; };
   function wrapS(){ /* Rec: SVD: ohne Zeitvorschlag keine geschaetzte Strophenfolge (Anzeige bleibt bei Strophe 1); mit Vorschlag: nach der letzten Marke keine Schaetzung. Eigene Zeiten (N/Klick auf Strophe) gelten weiter. */
     var f=window.bppStarts; if(typeof f!=="function"||f.__v535) return;
-    var w=function(p){ var st=f.apply(this,arguments); try{ var c=cur(); if(c&&CF[c.id]&&!SAME[c.id]&&sel(c.id)&&Array.isArray(st)){
+    var w=function(p){ var st=f.apply(this,arguments); try{ var c=cur();
+        /* [Grok-Bot] V5.67: Govinda Rec: Pbj 2 ohne Zeitmarken ("Timing folgt") - gleiches Prinzip wie SVD ohne Zeitvorschlag: keine geschaetzte Strophenfolge. */
+        var p2=false; try{ p2=!!(c&&c.id==="govinda"&&pbj2Use()&&!(c.marksFile&&c.marksFile.length)&&!(c.seqFile&&c.seqFile.length)); }catch(x){}
+        if(c&&((CF[c.id]&&!SAME[c.id]&&sel(c.id))||p2)&&Array.isArray(st)){
         var u=(typeof bppUserMarks==="function")?bppUserMarks(c.id):{}; if(Object.keys(u).length) return st;
         var pr=proposed(c.id,sel(c.id)), last=-1; if(pr) pr.forEach(function(x,g){ if(typeof x==="number") last=g; });
         return st.map(function(x,g){ return g<=last?x:(g?1e7+g:0); }); } }catch(e){} return st; };

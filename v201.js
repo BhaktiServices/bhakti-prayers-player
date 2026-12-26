@@ -37,6 +37,16 @@ window.BPP_BUILD="2.01";
     var a=document.getElementById("a");
     try{ if(a && isFinite(a.duration) && a.duration>0 && navigator.mediaSession.setPositionState) navigator.mediaSession.setPositionState({duration:a.duration, playbackRate:a.playbackRate||1, position:Math.min(a.currentTime||0, a.duration)}); }catch(e){}
   }
+  /* [Grok-Bot] V5.67: gleiche Schutzpruefung wie v468 - beim automatischen Listen-/Wiederhol-Wechsel (bzw. Liedende mit Wiederholen)
+     nicht auf "paused" fallen (Android beendet sonst die Hintergrund-Wiedergabe). Echte manuelle Pause geht weiter sofort auf "paused". */
+  function bppKeepPlaying567(){
+    try{
+      if(window.__bppAutoNext && Date.now()-window.__bppAutoNext<10000) return true;
+      var x=document.getElementById("a"); if(!x || !x.ended) return false;
+      var r=(window.bppPrayerNav && bppPrayerNav.rep) ? bppPrayerNav.rep() : 0;
+      return r===1 || r===2;
+    }catch(e){ return false; }
+  }
   function setupMS(){
     if(!("mediaSession" in navigator)) return;
     var a=document.getElementById("a"), ms=navigator.mediaSession;
@@ -52,7 +62,7 @@ window.BPP_BUILD="2.01";
     h("seekto", function(d){ if(a && a.src && d && typeof d.seekTime==="number") a.currentTime=d.seekTime; pos(); });
     if(a){
       a.addEventListener("play", function(){ meta(); ms.playbackState="playing"; pos(); });
-      a.addEventListener("pause", function(){ ms.playbackState="paused"; pos(); });
+      a.addEventListener("pause", function(){ if(!bppKeepPlaying567()) ms.playbackState="paused"; pos(); }); /* V5.67 */
       a.addEventListener("loadedmetadata", function(){ meta(); pos(); });
       a.addEventListener("ratechange", pos); a.addEventListener("seeked", pos);
     }

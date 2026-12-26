@@ -76,7 +76,7 @@ if(document.readyState==="loading"){ document.write('<script src="v179.js?v=181"
 /* [Grok-Bot] V1.80: Giridhari Arati mit den Mira-Strophen der Aufnahme, Uebersetzung und Abfolge (v180.js). */
 if(document.readyState==="loading"){ document.write('<script src="v180.js?v=181"><\/script>'); }
 /* [Grok-Bot] V1.81-V1.83: Ganzseiten-Modus zum Mitlesen (v183.js ersetzt v181/v182: Ende-Bildschirm, voriges/naechstes Prayer, Wiederholen). */
-if(document.readyState==="loading"){ document.write('<script src="v183.js?v=566"><\/script>'); }
+if(document.readyState==="loading"){ document.write('<script src="v183.js?v=567"><\/script>'); }
 /* [Grok-Bot] V1.84: Govinda-MP3 (CD, gleiche Melodie wie YouTube) und voriges/naechstes Prayer im Vollbild immer sichtbar (v184.js). */
 if(document.readyState==="loading"){ document.write('<script src="v184.js?v=186"><\/script>'); }
 /* [Grok-Bot] V1.85-V1.87: Mitlesen (Ashtotram Name fuer Name, geschaetzte Marken je Quelle, alte Strophen-Tipps entschaerft), Vollbild-Menue nur nach Tippen,
@@ -108,7 +108,7 @@ if(document.readyState==="loading"){ document.write('<script src="v199.js?v=199"
 /* [Grok-Bot] V2.00: Hanuman Chalisa - Refrain "ramaji se rama rama kahiyo" (2x) als eigene Strophe nach jeder 2. Strophe, letzte Zeile jeder 2. Strophe 2x, Abfolge angepasst (v200.js). */
 if(document.readyState==="loading"){ document.write('<script src="v200.js?v=203"><\/script>'); }
 /* [Grok-Bot] V2.01: App-Installation (manifest.json, sw.js, Symbole), Media Session fuer Benachrichtigung/Sperrbildschirm, Play-Tasten oben in der Leiste (v201.js). */
-if(document.readyState==="loading"){ document.write('<script src="v201.js?v=203"><\/script>'); }
+if(document.readyState==="loading"){ document.write('<script src="v201.js?v=567"><\/script>'); }
 /* [Grok-Bot] V2.02: Grossbild-Tippmenue blendet schneller aus: 4 s nach letzter Beruehrung, 1,5 s nach Tastendruck (v194.js?v=202, v202.js). */
 if(document.readyState==="loading"){ document.write('<script src="v202.js?v=202"><\/script>'); }
 /* [Grok-Bot] V2.03: Offline - App-Dateien und alle MP3 aus audio/ im Cache (Service Worker sw.js?v=203, Range fuer Spulen), Fortschritt "Offline: n/N" (v203.js). */
@@ -116,7 +116,7 @@ if(document.readyState==="loading"){ document.write('<script src="v203.js?v=333"
 /* [Grok-Bot] V2.04: Statistik wie im Tadatmya-Vedanta-Player (Aufrufe, Hoerzeit, Orte, aktiv in TOP 10), Namensraum bpp-clbuerger- (v204.js). */
 if(document.readyState==="loading"){ document.write('<script src="v204.js?v=370"><\/script>'); }
 /* [Grok-Bot] V2.05: Android-Benachrichtigung/Sperrbildschirm: Media Session mit PNG-Artwork, Status, Position, Handlern, laufend aktualisiert (v205.js). */
-if(document.readyState==="loading"){ document.write('<script src="v205.js?v=206"><\/script>'); }
+if(document.readyState==="loading"){ document.write('<script src="v205.js?v=567"><\/script>'); }
 /* [Grok-Bot] V2.06: Wiederholen ganze Liste und Ende-Angebot "Naechstes" laufen durch alle Gebete (v183.js?v=213, v206.js). */
 if(document.readyState==="loading"){ document.write('<script src="v206.js?v=206"><\/script>'); }
 /* [Grok-Bot] V2.07: Spultasten -30 -10 +10 +30 auch im Grossbild, Strophe zurueck/vor mit eigenen Symbolen, Offline-Fehler mit Dateinamen (v207.js, v203.js?v=207). */

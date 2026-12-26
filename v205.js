@@ -58,7 +58,17 @@ window.BPP_BUILD="2.05";
     if(!force && ms.metadata && lastTitle===t && ms.metadata.artwork && ms.metadata.artwork.length && /^data:image\/png/.test(ms.metadata.artwork[0].src)) return;
     try{ ms.metadata=new MediaMetadata({title:t, artist:who||"BPPlayer", album:"BPPlayer \u00b7 Bhakti Prayers"+(yt()?" (YouTube)":""), artwork:ART}); lastTitle=t; }catch(e){}
   }
-  function state(){ try{ ms.playbackState=playing() ? "playing" : ((a() && a().src) || yt() ? "paused" : "none"); }catch(e){} }
+  /* [Grok-Bot] V5.67: gleiche Schutzpruefung wie v468 - beim automatischen Listen-/Wiederhol-Wechsel (bzw. Liedende mit Wiederholen)
+     nicht auf "paused" fallen (Android beendet sonst die Hintergrund-Wiedergabe). Echte manuelle Pause geht weiter sofort auf "paused". */
+  function bppKeepPlaying567(){
+    try{
+      if(window.__bppAutoNext && Date.now()-window.__bppAutoNext<10000) return true;
+      var x=document.getElementById("a"); if(!x || !x.ended) return false;
+      var r=(window.bppPrayerNav && bppPrayerNav.rep) ? bppPrayerNav.rep() : 0;
+      return r===1 || r===2;
+    }catch(e){ return false; }
+  }
+  function state(){ try{ ms.playbackState=(playing() || (!yt() && bppKeepPlaying567())) ? "playing" : ((a() && a().src) || yt() ? "paused" : "none"); }catch(e){} } /* V5.67 */
   function pos(){
     var x=a(); if(!ms.setPositionState) return;
     try{

@@ -404,11 +404,17 @@ window.BPP_BUILD="1.83";
         done[k]=1; busy=true;
         caches.open(AUD).then(function(ca){ return ca.match(k).then(function(hit){
           if(hit) return;
+          /* [Grok-Bot] V5.67: Groesse vorab per HEAD pruefen - ueber 8 MB gar keinen GET starten. Ohne Content-Length (oder HEAD-Fehler) greift der bisherige Abbruch nach den GET-Headern. */
+          return fetch(k,{method:"HEAD",credentials:"same-origin"}).then(function(h){
+            var hn=+(h.headers.get("Content-Length")||0);
+            if(h.ok && hn>MAXB) return null;
+            return true;
+          },function(){ return true; }).then(function(go){ if(!go) return;
           return fetch(k,{credentials:"same-origin"}).then(function(r){
             var n=+(r.headers.get("Content-Length")||0);
             if(!r.ok || r.status!==200 || !n || n>MAXB){ try{ if(r.body&&r.body.cancel) r.body.cancel(); }catch(e){} return; }
             return r.blob().then(function(b){ if(b.size>MAXB) return; return ca.put(k, new Response(b,{status:200,headers:{"Content-Type":r.headers.get("Content-Type")||"audio/mpeg","Content-Length":String(b.size),"Accept-Ranges":"bytes"}})); });
-          });
+          }); });
         }); }).catch(function(){}) .then(function(){ busy=false; });
       }catch(e){ busy=false; }
     }
