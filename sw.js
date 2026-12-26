@@ -3,7 +3,7 @@
    ohne Netz aus dem Cache. Alte App-Caches werden beim Aktivieren geloescht.
    MP3 aus audio/: liegen im Cache "bpp-audio-v2" (Client v203/v481/v483). Abspielen cache-first mit Range-Antworten (206),
    damit Spulen geht; bei Treffer kein Netz (auch online). Nicht im Cache: Netz. YouTube/fremde Server am SW vorbei. V4.83: kein Sonder-Netz-First mehr fuer guru-stotram-abend. */
-var VER="5447"; // [Grok-Bot] V5.68: Verschlankung Stufe 1+2 - doppelte v203-Ladung, tote v193/v198/v200/v202/v208/v218/v484 entfernt; Offline-Speicher nur noch v491 (v481/v483/v487 entfernt) // [Grok-Bot] V5.67: Media Session bleibt beim Wechsel auf playing, Pbj 2 ohne Schaetzung, Vorladen mit HEAD. V5.66: Hintergrund-Wiedergabe ohne Pause beim Listen-Wechsel, Govinda LQ offline
+var VER="5448"; // [Grok-Bot] V5.69: Wiederholen-Taste: Prayer -> 1 Gebet, Liste -> Gebete gesamt (8 Sprachen); VER 5448 // [Grok-Bot] V5.68: Verschlankung Stufe 1+2 - doppelte v203-Ladung, tote v193/v198/v200/v202/v208/v218/v484 entfernt; Offline-Speicher nur noch v491 (v481/v483/v487 entfernt) // [Grok-Bot] V5.67: Media Session bleibt beim Wechsel auf playing, Pbj 2 ohne Schaetzung, Vorladen mit HEAD. V5.66: Hintergrund-Wiedergabe ohne Pause beim Listen-Wechsel, Govinda LQ offline
 // [Grok-Bot] V5.65: Offline-Anzeige eine Quelle (v203-Pille aus, Knopf-Klonen v481/v483 gestoppt)
 // [Grok-Bot] V5.61: Gross-Ansicht Govinda Ruecksprung-Schutz (v183/v513), Ashtottaram Akkorde C/D/E am Namensanfang (v189/v183) + 14 bei Nr. 14 entfernt (tr-hi/v432)
 // [Grok-Bot] V5.55 Akkordpositionen Vishnu-Arati ab Str. 2 + Akkordfolgen "F   G" auf Wortanfaenge (v365, preview-555)
