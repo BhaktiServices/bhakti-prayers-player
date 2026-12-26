@@ -2,6 +2,7 @@
    Datei/Prayer + Fortschritt; Fertig-/Fehler-Meldung unten links.
    Ein Besitzer: Zähler/Knopf/Meldung aus audit() (bppAudit487). Kein zweiter
    Download-Lauf, kein Body-Polling, keine neuen Playback-Wrapper. critical=false. */
+/* [Grok-Bot] V5.68: Stufe 2 - v491 einziger Besitzer des Offline-Speichers: Liste/audit aus v487, Cache-Index und Prayer-Wechsel-Offline-Kopie aus v483 uebernommen; v481/v483/v487 entfernt. */
 /* [Grok-Bot] V5.65: Knopf auch fuer v481/v483 markieren (sonst klonen sie ihn alle 400 ms zurueck und melden mit eigener Liste "vollstaendig"). BPP_BUILD/SHOW nicht mehr ueberschreiben (zentral in index.html). */
 (function(){
   if(window.bppV491) return; window.bppV491=1;
@@ -134,10 +135,63 @@
     try{ window.__bppAudHave=window.__bppAudHave||{}; (lastAudit.haveKeys||[]).forEach(function(k){ window.__bppAudHave[k]=1; }); }catch(e){}
   }
 
-  function audit(){
-    if(typeof window.bppAudit487==="function") return window.bppAudit487();
-    return Promise.resolve({have:0,total:0,complete:false,missing:[],haveKeys:[]});
+  /* [Grok-Bot] V5.68: 54-Dateien-Liste und Pruefung (audit) aus v487 hierher uebernommen - v491 ist einziger Besitzer. */
+  var ALL_MP3=["audio/arati-cd13.mp3","audio/ashtotram-prabhus.mp3","audio/bhajare.mp3","audio/bhu-suktam-spn-live.mp3","audio/bhu-suktam.mp3","audio/closing-morning.mp3","audio/durga-chalisa.mp3","audio/final-prayers-sunday2.mp3","audio/ganesha-mantra.mp3","audio/gayatri.mp3","audio/giridhari-arati.mp3","audio/govinda-prabhus2.mp3","audio/svd-govinda-1-lq.mp3",/* [Grok-Bot] V5.66: Govinda HQ 1 als LQ fuer offline */"audio/govinda-spn-live.mp3","audio/guru-stotram-abend.mp3","audio/guru-stotram-abend2.mp3","audio/guru-stotram-abend3.mp3","audio/guru-stotram-prabhus.mp3","audio/guru-stotram-prabhus2.mp3","audio/guru-stotram.mp3","audio/guruji-gayatri.mp3","audio/hanuman-kanaka.mp3","audio/hanuman-prabhus.mp3","audio/hanuman.mp3","audio/kavacham-b.mp3","audio/kavacham.mp3","audio/lakshmi-arati-spn-live.mp3","audio/lakshmi-arati.mp3","audio/mukunda.mp3","audio/narasimha-abend.mp3","audio/narasimha-prabhus.mp3","audio/narasimha-prabhus2.mp3","audio/narasimha-spn-live.mp3","audio/narasimha.mp3","audio/narayana-suktam.mp3","audio/nila-suktam-spn-live.mp3","audio/nila-suktam.mp3","audio/panduranga-arati.mp3","audio/purusa-suktam.mp3","audio/ramanuja-prabhus.mp3","audio/ramanuja.mp3","audio/saprem.mp3","audio/sri-suktam-spn-live.mp3","audio/sri-suktam.mp3","audio/suprabhatam-prabhus.mp3","audio/suprabhatam-ra.mp3","audio/suprabhatam-spn-live.mp3","audio/suprabhatam.mp3","audio/vaishnava-mantra-mtj.mp3","audio/vaishnava-mantra.mp3","audio/vishnu-arati-spn-live.mp3","audio/vishnu-sahasranama.mp3","audio/vishwananda-chalisa-2026-timbre.mp3"];
+  function listMp3(){
+    var seen={}, out=[];
+    function add(p){ var k=audioKey(p); if(k&&!seen[k]){ seen[k]=1; out.push(k); } }
+    ALL_MP3.forEach(add);
+    try{ (PRAYERS||[]).forEach(function(P){ if(!P) return; add(P.audio); (P.audioAlt||[]).forEach(add); }); }catch(e){}
+    return out;
   }
+
+  function audit(){
+    if(!("caches" in window)){
+      var empty={have:0,total:0,complete:false,missing:[],haveKeys:[]};
+      return Promise.resolve(empty);
+    }
+    var keys=listMp3();
+    return caches.open(AUD).then(function(c){
+      /* Query-Keys migrieren */
+      return c.keys().then(function(ks){
+        var chain=Promise.resolve();
+        ks.forEach(function(req){
+          chain=chain.then(function(){
+            var u; try{ u=new URL(req.url); }catch(e){ return; }
+            if(!/\/audio\/[^\/]+\.mp3$/i.test(u.pathname) || !u.search) return;
+            var clean=u.origin+u.pathname;
+            return c.match(req).then(function(res){
+              if(!res) return;
+              return c.match(clean).then(function(ex){
+                var p=ex?Promise.resolve():c.put(clean, res.clone());
+                return p.then(function(){ return c.delete(req); });
+              });
+            });
+          });
+        });
+        return chain.then(function(){
+          var have=0, missing=[], haveKeys=[];
+          function one(i){
+            if(i>=keys.length) return Promise.resolve({have:have,total:keys.length,complete:have>=keys.length&&keys.length>0,missing:missing,haveKeys:haveKeys});
+            var k=keys[i];
+            return c.match(k, {ignoreSearch:true}).then(function(h){
+              if(!h){ missing.push(k); return one(i+1); }
+              /* V4.88: keine MP3-Bodies im Status-Poll lesen (54 Dateien ~160 MB).
+                 Downloads speichern eine verifizierte Content-Length; Alt-Eintraege ohne
+                 Laenge werden nur beim naechsten expliziten Download erneuert. */
+              var n=+(h.headers.get("Content-Length")||0);
+              if(h.status===200 && n>4096){ have++; haveKeys.push(k); }
+              else missing.push(k);
+              return one(i+1);
+            });
+          }
+          return one(0);
+        });
+      });
+    }).catch(function(){ return {have:0,total:keys.length,complete:false,missing:keys.slice(),haveKeys:[]}; });
+  }
+
+
   function refresh(){ return audit().then(paintStatus); }
 
   function putOne(c, url){
@@ -247,6 +301,60 @@
     }catch(e){}
   }
 
+
+  /* [Grok-Bot] V5.68: aus v483 uebernommen - Index gecachter MP3 (__bppAudHave) und Prayer-Wechsel nutzt Offline-Kopie (auch online). */
+  /* Index gecachter Audio-Keys (ohne Query) – für Play-Entscheidung synchron */
+  window.__bppAudHave=window.__bppAudHave||{};
+  function refreshHave(){
+    if(!("caches" in window)) return Promise.resolve();
+    return caches.open(AUD).then(function(c){ return c.keys(); }).then(function(ks){
+      var H={};
+      ks.forEach(function(q){
+        try{ var u=new URL(q.url); if(/\/audio\/[^\/]+\.mp3$/i.test(u.pathname)) H[u.origin+u.pathname]=1; }catch(e){}
+      });
+      window.__bppAudHave=H;
+      return H;
+    }).catch(function(){ return window.__bppAudHave; });
+  }
+
+  /* Prayer-Wechsel: Cache-Kopie nutzen (auch online), kein YT wenn MP3 offline da */
+  function forceOfflinePlay(P){
+    if(!P||!P.audio) return false;
+    var k=audioKey(P.audio);
+    if(!k) return false;
+    if(!(window.__bppAudHave&&window.__bppAudHave[k])) return false;
+    try{ P.preferFile=true; }catch(e){}
+    return true;
+  }
+  function wrapPlay(){
+    var op=window.play;
+    if(typeof op!=="function"||op._bpp483) return;
+    var w=function(idx, resume, auto){
+      try{
+        var P=PRAYERS&&PRAYERS[idx];
+        var forced=forceOfflinePlay(P);
+        var r=op.apply(this, arguments);
+        if(forced && auto!==false && P && typeof showFile==="function"){
+          try{
+            if(typeof ytOn!=="undefined"&&ytOn) showFile(P);
+            else {
+              var a=document.getElementById("a");
+              var src=(a&&(a.getAttribute("src")||a.currentSrc))||"";
+              if(!src || /youtube/i.test(src)) showFile(P);
+            }
+          }catch(e){}
+        }
+        return r;
+      }catch(e){ throw e; }
+    };
+    bppWrapMarkers489(w,op); w._bpp483=1; window.play=w;
+  }
+  wrapPlay();
+  setInterval(wrapPlay, 500);
+  refreshHave();
+  setInterval(refreshHave, 8000);
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", refreshHave);
+
   window.bppOfflineRun=function(){ runDownload(); };
   window.bppOfflineEnsure481=runDownload;
   window.bppOfflineEnsure483=runDownload;
@@ -255,6 +363,9 @@
   window.bppDlGo481=go; window.bppDlGo483=go; window.bppDlGo487=go; window.bppDlGo491=go;
   window.bppOfflineRefresh491=refresh;
   window.bppAudit491=audit;
+  window.bppAudit487=audit; /* [Grok-Bot] V5.68: alter Name bleibt fuer Aufrufer/Tests (v487 entfernt) */
+  window.bppOfflineRefresh487=refresh;
+  window.bppV487=window.bppV487||1; /* v486-Nachlauf bleibt wie bisher aus */
 
   bind(); mutePrev(); refresh();
   setInterval(function(){ bind(); mutePrev(); if(busy){ paintBtn(lastAudit); if(lastMsg) setStatus(lastMsg); } else paintStatus(lastAudit); }, 400);
