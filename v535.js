@@ -187,11 +187,11 @@ window.BPP_BUILD="5.39"; window.BPP_SHOW="5.39";
         if(SAME[p.id]){ e.stopPropagation(); e.preventDefault(); /* HQ aus: auf Rec: Pbj zurueck (nicht weiterschalten) */
           var was=false; try{ was=(typeof isPlaying==="function")&&isPlaying(); }catch(x){} try{ putSong(p.id,{line:0,time:0}); }catch(x){} try{ play(PRAYERS.indexOf(p),true,was); }catch(x){} } } }catch(x){} },true);
   /* [Grok-Bot] V5.66: Knopf "Rec: LQ" fuer Govinda (LQ-Fassung von HQ 1) */
-  var LQTIP={"de":"HQ 1 in kleiner Datei (LQ, mono 56 kbit/s) – für offline. Gleiche Aufnahme und gleiche Zeiten wie Rec: HQ 1.",
-            "en":"HQ 1 as a small file (LQ, mono 56 kbit/s) – for offline use. Same recording and same timings as Rec: HQ 1."};
+  var LQTIP={"de":"Aufnahme Matajis (kleine Datei, mono 56 kbit/s) – für offline. Gleiche Aufnahme und gleiche Zeiten wie Rec: HQ 1.",
+            "en":"Recording Matajis (small file, mono 56 kbit/s) – for offline use. Same recording and same timings as Rec: HQ 1."};
   (function(){ var st=document.createElement("style"); st.id="bppLqCss566";
     st.textContent="#bppRecLq566{background:#c5c9d0!important;border:1px solid rgba(30,35,64,.25)!important;color:#141a33!important;opacity:.85}"+
-      "#bppRecLq566.on{background:#D6BF90!important;border:1px solid #9a7b34!important;color:#1a1410!important;opacity:1}"+
+      "#bppRecLq566.on{background:rgb(176,71,122)!important;border:1px solid rgb(138,52,94)!important;color:#fff!important;opacity:1}"+
       "html.bppLqOn566 #bppSvd535{background:#c5c9d0!important;border:1px solid rgba(30,35,64,.25)!important;color:#141a33!important;opacity:.85}";
     (document.head||document.documentElement).appendChild(st); })();
   function lqBtn(t,p,b,s){
@@ -199,7 +199,7 @@ window.BPP_BUILD="5.39"; window.BPP_SHOW="5.39";
     pbj2Paint(p);
     if(p.id!=="govinda"){ if(l) l.style.display="none"; h.classList.remove("bppLqOn566"); return; }
     probe();
-    if(!l){ l=document.createElement("button"); l.type="button"; l.id="bppRecLq566"; l.className="bppRec lq566"; l.textContent="Rec: LQ";
+    if(!l){ l=document.createElement("button"); l.type="button"; l.id="bppRecLq566"; l.className="bppRec lq566"; l.textContent="Rec: Mtj";
       l.addEventListener("click",function(e){ e.stopPropagation(); var q=cur(); if(!q||q.id!=="govinda") return;
         var on=!lqSel(); setLq(on); setPbj2(false); if(on && sel("govinda")!==1){ try{ localStorage.setItem(K("govinda"),"1"); }catch(x){} }
         var was=false; try{ was=(typeof isPlaying==="function")&&isPlaying(); }catch(x){}
