@@ -53,7 +53,7 @@ window.BPP_BUILD="3.79"; window.BPP_SHOW="3.79";
   function apply(){ var h=document.documentElement, th=eff();
     ["morgen","abend","nacht","swami","rishi","brahmachari"].forEach(function(x){ h.classList.toggle("th-"+x, x===th); });
     h.classList.toggle("th-dim", mode==="auto" && dim());
-    var m=document.querySelector('meta[name="theme-color"]'); if(m){ var C={morgen:"#F6F0E2",abend:"#1E130B",nacht:"#041236",swami:"#F6D09A",rishi:"#2C0B12",brahmachari:"#F0D020"}; var c=C[th]||"#041236"; if(m.content!==c) m.content=c; }
+    var m=document.querySelector('meta[name="theme-color"]'); if(m){ var C={morgen:"#F6F0E2",abend:"#1E130B",nacht:"#041236",swami:"#FF7A00",rishi:"#B00020",brahmachari:"#F0D020"}; var c=C[th]||"#041236"; if(m.content!==c) m.content=c; }
     btn(); }
   function btn(){ var box=document.querySelector("#bppTopRight460 .lang")||document.querySelector("header .lang")||document.querySelector(".lang.l307"); if(!box) return; var b=document.getElementById("bppTheme");
     if(!b){ b=document.createElement("button"); b.type="button"; b.id="bppTheme"; b.onclick=function(e){ e.stopPropagation(); mode=MODES[(MODES.indexOf(mode)+1)%MODES.length]; set("bpp-theme",mode); apply(); };

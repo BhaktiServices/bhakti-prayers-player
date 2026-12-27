@@ -53,12 +53,12 @@ window.BPP_BUILD="5.27"; window.BPP_SHOW="5.27";
     thAll("th-abend",":not(.act358)","#2a1c12","#e6d2b4","#4a3220")+
     thAll("th-abend",".bppNoRec","#2a1c12","#e6d2b4","#4a3220")+
     thAll("th-abend",".act358","#E2B864","#1E130B","#E2B864")+
-    thAll("th-swami",":not(.act358)","#a87a4e","#1f1208","#7a5530")+
-    thAll("th-swami",".bppNoRec","#a87a4e","#1f1208","#7a5530")+
+    thAll("th-swami",":not(.act358)","#C45100","#1f1208","#8A3300")+
+    thAll("th-swami",".bppNoRec","#C45100","#1f1208","#8A3300")+
     thAll("th-swami",".act358","#9A2E00","#FFF8F0","#7A1F00")+
-    thAll("th-rishi",":not(.act358)","#3a1018","#fdecec","#5a1e28")+
-    thAll("th-rishi",".bppNoRec","#3a1018","#fdecec","#5a1e28")+
-    thAll("th-rishi",".act358","#E8C070","#2C0B12","#E8C070")+
+    thAll("th-rishi",":not(.act358)","#6A0014","#fdecec","#8A0018")+
+    thAll("th-rishi",".bppNoRec","#6A0014","#fdecec","#8A0018")+
+    thAll("th-rishi",".act358","#E8C070","#4A000D","#E8C070")+
     thAll("th-brahmachari",":not(.act358)","#8a6a08","#fff4c8","#6b4a00")+
     thAll("th-brahmachari",".bppNoRec","#8a6a08","#fff4c8","#6b4a00")+
     thAll("th-brahmachari",".act358","#1F1840","#FFD84A","#1F1840");

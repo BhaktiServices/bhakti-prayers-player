@@ -18,34 +18,34 @@ html.bpp-yt-off body.menu-full .bar #bppSrc195,
 html.bpp-yt-off body.menu-full .bar #btnSrcYt{display:none!important}
 
 /* Stil-Knopf: #bppTopRight460 #bppTheme (2 IDs) schlug theme-Regeln; hier höher */
-html.th-swami #bppTopRight460 #bppTheme,html.th-swami #bppTheme{border-color:#7A1F00!important;color:#7A1F00!important;background:transparent!important}
+html.th-swami #bppTopRight460 #bppTheme,html.th-swami #bppTheme{border-color:#2A0A00!important;color:#2A0A00!important;background:transparent!important}
 html.th-rishi #bppTopRight460 #bppTheme,html.th-rishi #bppTheme{border-color:#F0C9A0!important;color:#F0C9A0!important;background:transparent!important}
 html.th-brahmachari #bppTopRight460 #bppTheme,html.th-brahmachari #bppTheme{border-color:#5C3200!important;color:#5C3200!important;background:transparent!important}
 html.th-morgen #bppTopRight460 #bppTheme,html.th-morgen #bppTheme{border-color:#5e420c!important;color:#5e420c!important}
 
 /* Tonart / Tonhöhe / Tempo: Inline color:#e8c57a schlägt ohne !important */
-html.th-swami #xpLab,html.th-swami #capoLab,html.th-swami #scLab{color:#7A1F00!important}
+html.th-swami #xpLab,html.th-swami #capoLab,html.th-swami #scLab{color:#2A0A00!important}
 html.th-rishi #xpLab,html.th-rishi #capoLab,html.th-rishi #scLab{color:#F0C9A0!important}
 html.th-brahmachari #xpLab,html.th-brahmachari #capoLab,html.th-brahmachari #scLab{color:#5C3200!important}
 
 /* Selects inkl. 1,0× – v189 dunkler Grund darf auf hellen Stilen nicht gewinnen */
 html.th-swami select#selRate,html.th-swami select#selRate option{background:#FFF1DC!important;color:#1F1208!important}
-html.th-swami select#selRate.off1,html.th-swami select#selRate.cur{color:#7A1F00!important;border-color:#7A1F00!important;background:#FFF1DC!important}
+html.th-swami select#selRate.off1,html.th-swami select#selRate.cur{color:#2A0A00!important;border-color:#2A0A00!important;background:#FFF1DC!important}
 html.th-brahmachari select#selRate,html.th-brahmachari select#selRate option{background:#FFF3A8!important;color:#1A1400!important}
 html.th-brahmachari select#selRate.off1,html.th-brahmachari select#selRate.cur{color:#5C3200!important;border-color:#5C3200!important;background:#FFF3A8!important}
-html.th-rishi select#selRate,html.th-rishi select#selRate option{background:#3E121C!important;color:#FDECEC!important}
-html.th-rishi select#selRate.off1,html.th-rishi select#selRate.cur{color:#E8C070!important;border-color:#E8C070!important;background:#3E121C!important}
+html.th-rishi select#selRate,html.th-rishi select#selRate option{background:#7A0016!important;color:#FDECEC!important}
+html.th-rishi select#selRate.off1,html.th-rishi select#selRate.cur{color:#E8C070!important;border-color:#E8C070!important;background:#7A0016!important}
 
 /* Hilfe-Überschriften, die sonst auf #e0b45a bleiben */
-html.th-swami #bppHelp h2,html.th-swami #bppHelp b,html.th-swami #bppHelp a{color:#7A1F00!important}
+html.th-swami #bppHelp h2,html.th-swami #bppHelp b,html.th-swami #bppHelp a{color:#2A0A00!important}
 html.th-brahmachari #bppHelp h2,html.th-brahmachari #bppHelp b,html.th-brahmachari #bppHelp a{color:#5C3200!important}
 html.th-rishi #bppHelp h2,html.th-rishi #bppHelp b,html.th-rishi #bppHelp a{color:#E8C070!important}
 
 /* Placeholder, Hinweise, deaktivierte Labels */
-html.th-swami .hint,html.th-swami .quelle,html.th-swami #hint,html.th-swami ::placeholder{color:#5A3518!important}
+html.th-swami .hint,html.th-swami .quelle,html.th-swami #hint,html.th-swami ::placeholder{color:#2E1404!important}
 html.th-brahmachari .hint,html.th-brahmachari .quelle,html.th-brahmachari #hint,html.th-brahmachari ::placeholder{color:#4A3800!important}
 html.th-rishi .hint,html.th-rishi .quelle,html.th-rishi #hint,html.th-rishi ::placeholder{color:#E8C8CC!important}
-html.th-swami button:disabled,html.th-swami [disabled],html.th-swami .off{color:#5A3518!important;opacity:.75}
+html.th-swami button:disabled,html.th-swami [disabled],html.th-swami .off{color:#2E1404!important;opacity:.75}
 html.th-brahmachari button:disabled,html.th-brahmachari [disabled],html.th-brahmachari .off{color:#4A3800!important;opacity:.75}
 html.th-rishi button:disabled,html.th-rishi [disabled],html.th-rishi .off{color:#E8C8CC!important;opacity:.8}
 

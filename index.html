@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#041236"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BPPlayer"><!-- [Grok-Bot] V3.41 -->
 <title>Bhakti Prayers Player V5.21</title>
 <script>/* [Grok-Bot] V3.30: zentrale Version - aeltere Skripte (V1.66 usw.) koennen Kopf und Titel nicht mehr kurz ueberschreiben */
-window.BPP_VERSION="5.69"; window.BPP_BUILD=window.BPP_SHOW=window.BPP_VERSION; /* [Grok-Bot] V5.64: Build/Anzeige zentral (29 Versions-Stubs entfernt) */
+window.BPP_VERSION="5.70"; window.BPP_BUILD=window.BPP_SHOW=window.BPP_VERSION; /* [Grok-Bot] V5.64: Build/Anzeige zentral (29 Versions-Stubs entfernt) */
 /* [Grok-Bot] V5.33: lokale Skripte, die nicht laden (z. B. Netz nach dem Ruhemodus weg), fuer den Mischstand-Schutz merken */
 window.bppScriptFail533=[]; window.addEventListener("error",function(e){ try{ var t=e&&e.target; if(t&&t.tagName==="SCRIPT"&&t.src&&t.src.indexOf(location.origin)===0) window.bppScriptFail533.push(t.src); }catch(x){} },true);
 window.BPP_YT_ENABLED=false; /* [Grok-Bot] V5.13: YouTube vorerst aus; Schalter, Code bleibt */
@@ -165,7 +165,7 @@ body.show-ch .rowline .rch{display:block}
 /* [Grok.com] Startbild, sichtbar bis ein Gebet gewaehlt ist */
 </style>
 <link rel="stylesheet" href="theme-atmabhog.css?v=3"><!-- [Grok-Bot] V3.34 atmabhog-Theme -->
-<link rel="stylesheet" href="theme-v379.css?v=1"><!-- [Grok-Bot] V3.79 drei Stile --><link rel="stylesheet" href="theme-v380.css?v=2"><!-- [Grok-Bot] V3.80 Lesbarkeit --><link rel="stylesheet" href="theme-v381.css?v=2"><!-- [Grok-Bot] V3.81 Fusszeile --><link rel="stylesheet" href="theme-v385.css?v=1"><!-- [Grok-Bot] V3.85 Ueberschrift indisch --><link rel="stylesheet" href="theme-v514.css?v=2"><!-- [Grok-Bot] V5.14 Swami/Rishi/Brahmachari --><link rel="stylesheet" href="theme-v515.css?v=8"><!-- [Grok-Bot] V5.15 Kontrast + YT-Knopf --><script>try{var m=localStorage.getItem("bpp-theme");if(m&&m!=="auto")document.documentElement.classList.add("th-"+m);}catch(e){}</script>
+<link rel="stylesheet" href="theme-v379.css?v=1"><!-- [Grok-Bot] V3.79 drei Stile --><link rel="stylesheet" href="theme-v380.css?v=2"><!-- [Grok-Bot] V3.80 Lesbarkeit --><link rel="stylesheet" href="theme-v381.css?v=2"><!-- [Grok-Bot] V3.81 Fusszeile --><link rel="stylesheet" href="theme-v385.css?v=1"><!-- [Grok-Bot] V3.85 Ueberschrift indisch --><link rel="stylesheet" href="theme-v514.css?v=3"><!-- [Grok-Bot] V5.14 Swami/Rishi/Brahmachari --><link rel="stylesheet" href="theme-v515.css?v=9"><!-- [Grok-Bot] V5.15 Kontrast + YT-Knopf --><script>try{var m=localStorage.getItem("bpp-theme");if(m&&m!=="auto")document.documentElement.classList.add("th-"+m);}catch(e){}</script>
 </head>
 <body tabindex="0">
 <header>
@@ -837,7 +837,7 @@ layoutLyrics();
 <!-- [Grok-Bot] V3.73: v372.js ersetzt durch v373.js -->
 <script src="v373.js?v=376"></script><!-- [Grok-Bot] V3.73 Handy: Gross kurz quer, dann frei drehbar -->
 <script src="v378.js?v=2"></script><!-- [Grok-Bot] V3.78 ✎ in Überarbeitung, Hilfe-Reihenfolge -->
-<script src="v379.js?v=10"></script><!-- [Grok-Bot] V3.79 Stile Auto/Morgen/Abend/Nacht + V5.14 Swami/Rishi/Brahmachari -->
+<script src="v379.js?v=11"></script><!-- [Grok-Bot] V3.79 Stile Auto/Morgen/Abend/Nacht + V5.14 Swami/Rishi/Brahmachari -->
 <script src="v381.js?v=397"></script><!-- [Grok-Bot] V3.81 Gross: Uebersetzung-Knopf, X immer sichtbar -->
 <script src="v382.js?v=1"></script><!-- [Grok-Bot] V3.82 Atma Bhog unter dem Titel -->
 <script src="v383.js?v=4"></script><!-- [Grok-Bot] V3.83 Gross: nur unterer Uebersetzungs-Knopf -->
@@ -889,7 +889,7 @@ layoutLyrics();
 <script src="v456.js?v=458"></script><!-- [Grok-Bot] V4.56/V4.58: Offline-Tipp + Lautstaerke (Fix: kein 0, Mobil aus) -->
 <script src="v457.js?v=475"></script><!-- [Grok-Bot] V4.65: Statistik default ein, Fusszeilen-Knopf, Zustand merken, Worldwide-Ueberschrift -->
 <script src="v459.js?v=566"></script><!-- [Grok-Bot] V4.59: Auto-Update version.json + Reload -->
-<script src="v460.js?v=515"></script><!-- [Grok-Bot] V4.60: Stil unter Sprachwahl (rechtsbuendig gestapelt) -->
+<script src="v460.js?v=516"></script><!-- [Grok-Bot] V4.60: Stil unter Sprachwahl (rechtsbuendig gestapelt) -->
 <script src="v461.js?v=465"></script><!-- [Grok-Bot] V4.61: Menue+ ohne DL/Install (nur Fusszeile); Support oben; + Fokus -->
 <script src="v462.js?v=465"></script><!-- [Grok-Bot] V4.62: Menue+-Zeile ohne DL/Install (Wd, Spalten, Menue) -->
 <script src="v463.js?v=475"></script><!-- [Grok-Bot] V4.66: Offline/Install-Buttons ausserhalb #bppOff (pointer-events) -->
@@ -916,15 +916,15 @@ layoutLyrics();
 <script src="v510.js?v=9"></script><!-- [Grok-Bot] V5.10/V5.20/V5.21: Mitsingen-Marken; Groß-Fit aus -->
 <script src="v511.js?v=521"></script><!-- [Grok-Bot] V5.11/V5.21: Standard-Spalten nach Breite; Groß-2-Spalten aus -->
 <script src="v513.js?v=9"></script><!-- [Grok-Bot] V5.13/V5.18: Seek-Watchdog, manuelle/Repeat-Seeks frei -->
-<script src="v514.js?v=1"></script><!-- [Grok-Bot] V5.14: Stile Swami, Rishi, Brahmachari -->
-<script src="v515.js?v=11"></script><!-- [Grok-Bot] V5.15/V5.21: YT aus, Kontrast, Kopf ≤430px; Groß-Layout aus -->
+<script src="v514.js?v=2"></script><!-- [Grok-Bot] V5.14: Stile Swami, Rishi, Brahmachari -->
+<script src="v515.js?v=12"></script><!-- [Grok-Bot] V5.15/V5.21: YT aus, Kontrast, Kopf ≤430px; Groß-Layout aus -->
 <script src="v518.js?v=1"></script><!-- [Grok-Bot] V5.18: manuelle Sprünge + Wiederholen am Watchdog vorbei --><script src="v520.js?v=2"></script><!-- [Grok-Bot] V5.20: Mitsingen lückenhafte Marken --><script src="v521.js?v=2"></script><!-- [Grok-Bot] V5.21: Groß/Anzeige wie V4.91, Noten aus, heutige Fixes behalten -->
 <script src="v522.js?v=4"></script><!-- [Grok-Bot] V5.22: native Audio-Leiste = manuelle Seeks, Mitlesen folgt currentTime -->
 <script src="v523.js?v=1"></script><!-- [Grok-Bot] V5.23: Groß-Strophenwechsel ohne Rückblende der alten Strophe -->
 <script src="v524.js?v=2"></script><!-- [Grok-Bot] V5.24: Groß-Naht auch bei altem follow.js/v195-Cache -->
 <script src="v525.js?v=2"></script><!-- [Grok-Bot] V5.25: Lyrics nach Prayer-Ende/Weiter sichtbar, Bye fängt Nächstes nicht ab -->
 <script src="v526.js?v=4"></script><!-- [Grok-Bot] V5.26: Mitsingen/Übersetzung/Akkorde/Tagesleiste fest beschriftet, Zustand über Farbe -->
-<script src="v527.js?v=1"></script><!-- [Grok-Bot] V5.27: Play gold während Wiedergabe, Pause dunkler -->
+<script src="v527.js?v=2"></script><!-- [Grok-Bot] V5.27: Play gold während Wiedergabe, Pause dunkler -->
 <script src="v528.js?v=1"></script><!-- [Grok-Bot] V5.28: Mitsingen-Farben in allen Themes, Play umgedreht (Play gold / Pause silber) -->
 <script src="v529.js?v=1"></script><!-- [Grok-Bot] V5.29: Mitsingen bleibt beim Auto-Weiter der Tagesliste, Follow und Play/Pause steuern die laufende Aufnahme -->
 <script src="v530.js?v=1"></script><!-- [Grok-Bot] V5.30: nach 1-Prayer-Wiederholung folgt die Normalansicht wieder den Lyrics -->

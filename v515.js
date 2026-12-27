@@ -8,7 +8,7 @@ window.BPP_BUILD="5.15"; window.BPP_SHOW="5.15";
 (function(){
   if(window.bppV515) return; window.bppV515=1;
   if(!document.querySelector('link[href^="theme-v515.css"]')){
-    var l=document.createElement("link"); l.rel="stylesheet"; l.href="theme-v515.css?v=8"; document.head.appendChild(l);
+    var l=document.createElement("link"); l.rel="stylesheet"; l.href="theme-v515.css?v=9"; document.head.appendChild(l);
   }
 
   /* [Grok-Bot] V5.21: nur Kopf-Überlappungsfix ≤430px + Platzhalter; kein Groß-Layout, keine Noten */
