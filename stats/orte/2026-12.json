@@ -2,6 +2,671 @@
  "monat": "2026-12",
  "orte": [
   {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "35b67beed5da",
+   "first": 1798436258395,
+   "last": 1798436258395
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "c6e4c70877cb",
+   "first": 1798436253672,
+   "last": 1798436253672
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "abfbbed90a72",
+   "first": 1798436249556,
+   "last": 1798436249556
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "8962150e1eea",
+   "first": 1798436239122,
+   "last": 1798436239122
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "5b44977c6733",
+   "first": 1798436224465,
+   "last": 1798436224465
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "fca43114d73d",
+   "first": 1798436216342,
+   "last": 1798436216342
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "0ab8adfb465d",
+   "first": 1798436209617,
+   "last": 1798436209617
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "41f4adcdf4e8",
+   "first": 1798436202856,
+   "last": 1798436202856
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "13f071bf7c86",
+   "first": 1798436194820,
+   "last": 1798436194820
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "27a3d8aa1640",
+   "first": 1798436190307,
+   "last": 1798436190307
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "d44edbe1df23",
+   "first": 1798436179591,
+   "last": 1798436179591
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "d9b55ea8e9d2",
+   "first": 1798436175072,
+   "last": 1798436175072
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "783d58df04f0",
+   "first": 1798436148001,
+   "last": 1798436148001
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "89bc53b99d4c",
+   "first": 1798436119655,
+   "last": 1798436119655
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "02ddbf52cc9a",
+   "first": 1798436085105,
+   "last": 1798436085105
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "2f9d41924fb5",
+   "first": 1798436049813,
+   "last": 1798436049813
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "c9b84e48b3f0",
+   "first": 1798436022627,
+   "last": 1798436022627
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "93271a86872e",
+   "first": 1798436001147,
+   "last": 1798436001147
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "99175162f659",
+   "first": 1798435996153,
+   "last": 1798435996153
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "628bf8f73d34",
+   "first": 1798435988929,
+   "last": 1798435988929
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "a3a6089be88a",
+   "first": 1798435981689,
+   "last": 1798435981689
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "dda9eb4875a3",
+   "first": 1798435968086,
+   "last": 1798435968086
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "a2200818a4bf",
+   "first": 1798435959001,
+   "last": 1798435959001
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "596b9243b7d7",
+   "first": 1798435952246,
+   "last": 1798435952246
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "3767bce1a049",
+   "first": 1798435946426,
+   "last": 1798435946426
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "32736ebbfa93",
+   "first": 1798435844190,
+   "last": 1798435844190
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "0763fe0eda4b",
+   "first": 1798435837452,
+   "last": 1798435837452
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "cc05ecc52e78",
+   "first": 1798435830729,
+   "last": 1798435830729
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "d3af91d05aca",
+   "first": 1798435823946,
+   "last": 1798435823946
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "5a2f43304529",
+   "first": 1798435774499,
+   "last": 1798435774499
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "4e3a7d6ba311",
+   "first": 1798435767742,
+   "last": 1798435767742
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "9b194051ec97",
+   "first": 1798435760804,
+   "last": 1798435760804
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "60977290587f",
+   "first": 1798435753970,
+   "last": 1798435753970
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "4e933f2f4f2b",
+   "first": 1798435729179,
+   "last": 1798435729179
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "4af254e1d854",
+   "first": 1798435693167,
+   "last": 1798435693167
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "bbf6c30b1cb7",
+   "first": 1798435687568,
+   "last": 1798435687568
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "f77f036e5e1e",
+   "first": 1798435682025,
+   "last": 1798435682025
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "99032398b56b",
+   "first": 1798435674585,
+   "last": 1798435674585
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "370222494c9d",
+   "first": 1798435666986,
+   "last": 1798435666986
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "89a481517007",
+   "first": 1798435659456,
+   "last": 1798435659456
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "fa71aa46da40",
+   "first": 1798435575034,
+   "last": 1798435575034
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "334912e412b2",
+   "first": 1798434870961,
+   "last": 1798434870961
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "0b645d4aa32d",
+   "first": 1798434831692,
+   "last": 1798434831692
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "97c0342c47c7",
+   "first": 1798434816518,
+   "last": 1798434816518
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "71ec82a52af9",
+   "first": 1798434781943,
+   "last": 1798434781943
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "498363b870d8",
+   "first": 1798434634003,
+   "last": 1798434634003
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "5c22b350c8b9",
+   "first": 1798434486658,
+   "last": 1798434486658
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "0c03e7e7e5c7",
+   "first": 1798434482870,
+   "last": 1798434482870
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "4dfe43e77bb6",
+   "first": 1798434460151,
+   "last": 1798434460151
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "1c23cecedf8c",
+   "first": 1798434454657,
+   "last": 1798434454657
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "c78741dfbf16",
+   "first": 1798434448587,
+   "last": 1798434448587
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "4b7998cad0a9",
+   "first": 1798434440479,
+   "last": 1798434440479
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "0a7f6e2b504e",
+   "first": 1798434434842,
+   "last": 1798434434842
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "ec648a81178e",
+   "first": 1798434426497,
+   "last": 1798434426497
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "e3da2ca26ac2",
+   "first": 1798434420594,
+   "last": 1798434420594
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "e665359960e9",
+   "first": 1798434412474,
+   "last": 1798434412474
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "b86238ffe10b",
+   "first": 1798434404963,
+   "last": 1798434404963
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "723b88fa1363",
+   "first": 1798434368870,
+   "last": 1798434368870
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "e01efbeddb52",
+   "first": 1798434363291,
+   "last": 1798434363291
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "dda2f4c0fe86",
+   "first": 1798434357760,
+   "last": 1798434357760
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "cca23a5f7bb2",
+   "first": 1798434350289,
+   "last": 1798434350289
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "8c3975181386",
+   "first": 1798434342792,
+   "last": 1798434342792
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "8877fceb0386",
+   "first": 1798434335170,
+   "last": 1798434335170
+  },
+  {
+   "c": "Wiesbaden",
+   "o": "DE",
+   "d": "88169e16f089",
+   "first": 1796594800829,
+   "last": 1798434090793
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "c3e3fbc20931",
+   "first": 1798413173706,
+   "last": 1798413173706
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "38c549b37a71",
+   "first": 1798413165752,
+   "last": 1798413165752
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "dc6575a1a1a7",
+   "first": 1798413148832,
+   "last": 1798413148832
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "4cd2f68c6aed",
+   "first": 1798413140702,
+   "last": 1798413140702
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "1021d46e0ae0",
+   "first": 1798413133889,
+   "last": 1798413133889
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "32eb1743b858",
+   "first": 1798413125791,
+   "last": 1798413125791
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "36e2fe5db733",
+   "first": 1798413118067,
+   "last": 1798413118067
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "13cfd80accdd",
+   "first": 1798413110864,
+   "last": 1798413110864
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "b3a756cd4551",
+   "first": 1798413102533,
+   "last": 1798413102533
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "bd75676247f2",
+   "first": 1798413095218,
+   "last": 1798413095218
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "26097002e580",
+   "first": 1798413086776,
+   "last": 1798413086776
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "09a461fae898",
+   "first": 1798413033383,
+   "last": 1798413033383
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "237ee95aac19",
+   "first": 1798413023824,
+   "last": 1798413023824
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "96f739cea187",
+   "first": 1798413014316,
+   "last": 1798413014316
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "65d5d9dc1f89",
+   "first": 1798413005059,
+   "last": 1798413005059
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "ce17b194a2aa",
+   "first": 1798412932818,
+   "last": 1798412932818
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "3458c5c3afee",
+   "first": 1798412926602,
+   "last": 1798412926602
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "097b0182d4f4",
+   "first": 1798412921871,
+   "last": 1798412921871
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "28b4c6cedb61",
+   "first": 1798412916231,
+   "last": 1798412916231
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "017adb4b0b8e",
+   "first": 1798412909650,
+   "last": 1798412909650
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "ec78bc284a3e",
+   "first": 1798412905185,
+   "last": 1798412905185
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "1e2b5c9c889e",
+   "first": 1798412900055,
+   "last": 1798412900055
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "fea9661a8a47",
+   "first": 1798412893347,
+   "last": 1798412893347
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "b4a0af2ae7c5",
+   "first": 1798412887166,
+   "last": 1798412887166
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "d5105596e1e9",
+   "first": 1798412835735,
+   "last": 1798412835735
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "1be51db1a773",
+   "first": 1798412829269,
+   "last": 1798412829269
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "29ece05224ef",
+   "first": 1798412820530,
+   "last": 1798412820530
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "9d65b8c8f2e0",
+   "first": 1798412816865,
+   "last": 1798412816865
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "2154d413a251",
+   "first": 1798412777742,
+   "last": 1798412794948
+  },
+  {
+   "c": "Frankfurt am Main",
+   "o": "DE",
+   "d": "f7a9ef3d81b1",
+   "first": 1798412766336,
+   "last": 1798412766336
+  },
+  {
+   "c": "São Paulo",
+   "o": "BR",
+   "d": "09516e402ddc",
+   "first": 1796257040065,
+   "last": 1798412062732
+  },
+  {
    "c": "",
    "o": "ES",
    "d": "89d4cb93642c",
@@ -14,13 +679,6 @@
    "d": "dbd700f5edd2",
    "first": 1796107178116,
    "last": 1798406405751
-  },
-  {
-   "c": "São Paulo",
-   "o": "BR",
-   "d": "09516e402ddc",
-   "first": 1796257040065,
-   "last": 1798397135455
   },
   {
    "c": "Berlin",
@@ -4158,13 +4816,6 @@
    "d": "6170fcdf5be0",
    "first": 1796597032045,
    "last": 1796597079715
-  },
-  {
-   "c": "Wiesbaden",
-   "o": "DE",
-   "d": "88169e16f089",
-   "first": 1796594800829,
-   "last": 1796594800829
   },
   {
    "c": "Mainz",
