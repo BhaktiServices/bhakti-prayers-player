@@ -30,7 +30,7 @@ window.BPP_BUILD="5.39"; window.BPP_SHOW="5.39";
     "gayatri":["audio/svd-gayatri.mp3"],
     "final-prayers":["audio/svd-vishnu-arati.mp3"], /* [Grok-Bot] V5.42: Viṣṇu Bhagavān Āratī mit Final Prayers: Rec: HQ = svd-vishnu-arati (nur Āratī + Chākar-Teil, ca. 5:08, ohne Final Prayers); Standard bleibt Mtj */
     "kavacham":["audio/svd-kavacham-1.mp3","audio/svd-kavacham-2.mp3"],
-    "ganesha-mantra":["audio/svd-ganesha-1.mp3","audio/svd-ganesha-2.mp3"] /* [Grok-Bot] V5.71: SVD-Schnitte 12_Ganesha+Gayatri+Narasimha V2 (0-24,75 s) = HQ 1, 04_Ganesha+Gayatri+Krishna (0-22,00 s) = HQ 2; ohne Zeitmarken (Timing folgt); Standard bleibt die bisherige Aufnahme */
+    "ganesha-mantra":["audio/svd-ganesha-1.mp3"] /* [Grok-Bot] V5.71: SVD-Schnitt 12_Ganesha+Gayatri+Narasimha V2 (0-24,75 s) = Rec: HQ (192 kbit/s); ohne Zeitmarken (Timing folgt). Schnitt 04 ist jetzt Rec: Pbj (GAN_PBJ). Standard HQ */
   };
   var PROP={"kavacham":{"1":[5.0,25.1,45.0,65.1,85.1,105.3,125.3,145.3,165.2,185.4,205.4,225.5,245.4,265.2,284.9,304.7,323.9,341.6,359.0,376.1,392.9,409.0,425.1,440.7,456.2,471.2,486.2,500.9,515.6,530.3,544.4,558.6,572.7,593.0,606.8,620.5,634.1,654.1,676.9,699.2,721.0,742.8,764.6,786.4,807.6,825.3,839.2,853.9,867.6,881.1,921.5,938.9,951.8,958.5,979.0],"2":[23.7,42.8,61.6,80.2,98.7,117.1,135.3,153.7,171.9,190.1,208.2,226.2,244.3,262.3,280.3,297.3,314.2,330.9,347.4,364.0,380.4,396.8,413.2,429.4,445.7,462.0,478.2,494.2,510.2,526.3,542.0,557.6,573.2,604.2,623.5,642.9,662.6,690.5,704.6,719.0,733.3,747.5,761.9,776.2,790.3,804.2,817.5,832.0,845.9,859.4,null,null,925.5,null,null]},"hanuman":{"1":[6.8, 30.6, 49.4, 58.6, 84.4, 107.9, 131.6, 154.4, 177.6, 200.6, 223.4, 246.0, 267.3, 288.2, 308.9, 329.6, 349.9, 370.0, 386.1, 402.0, 417.9, 433.6, 448.5, 463.1, 478.1, 507.0, 540.2]},"guru-stotram":{"1":[27.0,43.3,60.7,78.9,96.8,114.7,132.8,150.9,169.1,187.1,205.4,223.3,241.7,260.6]},"vishnu-arati":{"1":[1.2,24.0,47.1,70.1,93.2,116.3,139.2,161.9,184.6,207.6,228.4,null,null]},"govinda":{"1":[null,34.6,61.6,88.3,115.0,141.9,168.9,195.8,222.7,249.6,276.5,302.4,328.1,353.7,379.2,404.7,429.9,455.1,480.1,505.1,530.2,555.3,580.2,605.1,629.7,654.5,679.1,703.9,730.5],"2":[null,25.2,49.7,73.2,97.0,120.6,144.2,167.9,191.4,215.3,239.5,263.6,288.0,312.4,336.8,360.8,384.7,408.7,432.8,456.9,481.0,505.0,528.9,552.8,576.6,600.7,624.8,649.0,674.8]},"vishnu-sahasranama":{"1":[5.2,14.0,23.1,31.7,40.6,49.3,58.3,74.9,86.6,95.7,106.3,114.7,123.3,132.4,141.5,149.8,158.6,167.4,176.2,185.4,194.6,203.6,212.6,308.7,328.4,363.3,374.8,393.0,406.3,421.2,429.7,446.3,455.0,463.7,472.4,480.9,489.2,497.7,506.2,515.0,523.7,532.2,540.6,549.4,558.1,566.6,574.9,583.4,592.0,600.5,608.8,617.4,626.0,634.4,643.1,651.8,660.2,668.7,681.6,694.3,703.0,711.5,720.0,728.7,737.5,745.9,754.5,763.5,772.0,780.5,789.2,798.1,806.7,815.1,823.9,832.1,840.9,849.6,858.4,866.9,875.4,884.0,892.5,901.3,909.9,918.0,926.7,935.0,943.7,952.7,961.2,969.6,977.9,986.6,995.2,1004.0,1012.4,1020.7,1028.8,1037.6,1046.4,1054.8,1063.7,1072.4,1081.4,1090.2,1098.7,1107.3,1115.6,1124.1,1132.6,1141.3,1150.1,1158.6,1167.1,1175.7,1184.1,1192.5,1200.6,1209.0,1217.4,1225.9,1234.0,1242.4,1250.6,1259.1,1267.5,1275.9,1284.4,1292.8,1301.4,1309.9,1318.3,1327.2,1336.5,1343.5,1352.2,1360.8,1391.0,1399.2,1407.5,1415.6,1424.2,1432.7,1441.2,1450.0,1458.7,1467.0,1475.5,1483.9,1492.3,1500.9,1509.6,1518.2,1526.2,1534.4,1540.8,1548.6,1556.5,1562.2,1577.3,1588.5,1605.6,1620.8,1650.3,1666.0,1677.4,1687.0,1693.3,1701.0]}}; /* proposed: Zeitvorschlag (Sekunden je Strophe, null = ohne Marke) */
   PROP["final-prayers"]={"1":PROP["vishnu-arati"]["1"].concat([null,null,null,null,null,null,null,null,null])}; /* [Grok-Bot] V5.47: 22 Str.; V5.45 wie Vishnu Arati (13 Str., HQ-Marken 1-11); Str. 12-22 ohne Marken (HQ ohne Final Prayers). Alte Str.-17-Marke (null) entfernt, alte 16 behalten. */
@@ -98,7 +98,13 @@ window.BPP_BUILD="5.39"; window.BPP_SHOW="5.39";
   function pbj2Sel(){ try{ return localStorage.getItem(KPBJ2)==="1"; }catch(e){ return false; } }
   function setPbj2(on){ try{ if(on) localStorage.setItem(KPBJ2,"1"); else localStorage.removeItem(KPBJ2); }catch(e){} }
   function pbj2Use(){ return pbj2Sel() && !lqSel() && sel("govinda")===0; }
-  var NO_MTJ={"govinda":1}; /* [Grok-Bot] Govinda: Mtj entfernt, HQ 1/2 und Pbj bleiben; Standard HQ 1 */
+  /* [Grok-Bot] V5.71: Ganesha-Mantra: bisherige Aufnahme (Rec: Mtj) geloescht; Rec: Pbj = SVD-Schnitt 04_Ganesha+Gayatri+Krishna (0-22,00 s),
+     wie die uebrigen Pbj-Aufnahmen mono 56 kbit/s, 44,1 kHz, Hochpass 80 Hz, -16 LUFS (audio/ganesha-mantra-pbj.mp3, offline gespeichert).
+     Ohne Zeitmarken (die Marken der alten Aufnahme gelten nicht fuer die neuen Aufnahmen). Standard Rec: HQ. */
+  var GAN="ganesha-mantra", GAN_PBJ="audio/ganesha-mantra-pbj.mp3";
+  try{ if(localStorage.getItem(K(GAN))==="2"){ localStorage.setItem(K(GAN),"0"); localStorage.setItem("bpp-prabhus-"+GAN,"prabhus"); } }catch(e){} /* alte Wahl "HQ 2" aus der ersten V5.71-Vorschau -> Rec: Pbj */
+  function ganPbj(){ return sel(GAN)===0; }
+  var NO_MTJ={"govinda":1,"ganesha-mantra":1}; /* [Grok-Bot] Govinda: Mtj entfernt, HQ 1/2 und Pbj bleiben; Standard HQ 1. V5.71: Ganesha-Mantra ebenso, Mtj entfernt, Standard HQ */
   function sel(id){ try{ var v=parseInt(localStorage.getItem(K(id)),10); var n=(CF[id]||[]).length; if(v>=1&&v<=n) return v; if(!NO_MTJ[id]) return 0; var raw=localStorage.getItem(K(id)); var pb=false; try{ pb=localStorage.getItem("bpp-prabhus-"+id)==="prabhus"; }catch(x){} if(raw==="0"||pb) return 0; return 1; }catch(e){ return NO_MTJ[id]?1:0; } }
   function setSel(id,v){ try{ if(NO_MTJ[id]&&(!v||v<1)){ localStorage.setItem(K(id),"0"); try{ localStorage.setItem("bpp-prabhus-"+id,"prabhus"); }catch(x){} return; } if(v) localStorage.setItem(K(id),String(v)); else localStorage.removeItem(K(id)); }catch(e){} }
   function strip(u){ return String(u||"").split("?")[0]; }
@@ -112,12 +118,12 @@ window.BPP_BUILD="5.39"; window.BPP_SHOW="5.39";
     PRAYERS.forEach(function(P){ var id=P.id; if(!id) return;
       if(CF[id]){
         var S=function(){ return sel(id); };
-        chain(P,"audio",function(v){ var s=S(); if(lqUse(id,s)) return LQ_G; if(id==="govinda"&&pbj2Use()) return PBJ2_G; return s?CF[id][s-1]:v; });
-        chain(P,"audioAlt",function(v){ var s=S(); if(lqUse(id,s)) return [LQ_G]; if(id==="govinda"&&pbj2Use()) return [PBJ2_G]; return s?[CDN+CF[id][s-1]]:v; });
-        chain(P,"youtube",function(v){ return (S()||(id==="govinda"&&(lqSel()||pbj2Use())))?null:v; });
-        chain(P,"youtubeStart",function(v){ return (S()||(id==="govinda"&&(lqSel()||pbj2Use())))?0:v; });
-        chain(P,"preferFile",function(v){ return (S()||(id==="govinda"&&(lqSel()||pbj2Use())))?true:v; });
-        ["marksFile","seqFile","marksYt","seqYt"].forEach(function(k){ chain(P,k,function(v){ var s=S(); if(lqSel()&&id==="govinda") s=1; /* V5.66: LQ = HQ 1, gleiche Marken */ if(id==="govinda"&&pbj2Use()) return []; /* V5.66: Pbj 2 ohne Zeitmarken (Timing folgt) */ if(!s||SAME[id]) return v; var pr=proposed(id,s); return (k==="marksFile"&&pr)?pr.slice():[]; }); });
+        chain(P,"audio",function(v){ var s=S(); if(lqUse(id,s)) return LQ_G; if(id==="govinda"&&pbj2Use()) return PBJ2_G; if(id===GAN&&!s) return GAN_PBJ; /* V5.71 */ return s?CF[id][s-1]:v; });
+        chain(P,"audioAlt",function(v){ var s=S(); if(lqUse(id,s)) return [LQ_G]; if(id==="govinda"&&pbj2Use()) return [PBJ2_G]; if(id===GAN&&!s) return [GAN_PBJ]; /* V5.71 */ return s?[CDN+CF[id][s-1]]:v; });
+        chain(P,"youtube",function(v){ return (S()||(id==="govinda"&&(lqSel()||pbj2Use()))||(id===GAN&&!S()))?null:v; });
+        chain(P,"youtubeStart",function(v){ return (S()||(id==="govinda"&&(lqSel()||pbj2Use()))||(id===GAN&&!S()))?0:v; });
+        chain(P,"preferFile",function(v){ return (S()||(id==="govinda"&&(lqSel()||pbj2Use()))||(id===GAN&&!S()))?true:v; });
+        ["marksFile","seqFile","marksYt","seqYt"].forEach(function(k){ chain(P,k,function(v){ var s=S(); if(lqSel()&&id==="govinda") s=1; /* V5.66: LQ = HQ 1, gleiche Marken */ if(id==="govinda"&&pbj2Use()) return []; /* V5.66: Pbj 2 ohne Zeitmarken (Timing folgt) */ if(id===GAN&&!s) return []; /* V5.71: Ganesha Rec: Pbj ohne Zeitmarken */ if(!s||SAME[id]) return v; var pr=proposed(id,s); return (k==="marksFile"&&pr)?pr.slice():[]; }); });
       }
       if(id==="final-prayers"){ /* [Grok-Bot] V5.46: Str. 19 gemeinsamer Text in v546.js, keine HQ-Sonderfassung */
         chain(P,"quelle",function(v){ var t=typeof v==="string"?v:""; if(!S()||!t) return v; return t.replace(/ \u00b7 Ton: Sunday Prayers \([^)]*\)/," \u00b7 Ton: Rec: HQ = Studio-Aufnahme SVD (svd-vishnu-arati.mp3, 192 kbit/s, nur Str. 1\u201313)"); },"q"); }
@@ -162,9 +168,20 @@ window.BPP_BUILD="5.39"; window.BPP_SHOW="5.39";
     pbj2Paint(p); /* V5.66: nach dem Setzen des Timing-Hinweises */
     if(b.parentNode!==t){ var sh=document.getElementById("bppShare"); if(sh&&sh.parentNode===t) t.insertBefore(b,sh); else t.appendChild(b); }
     if(tg.parentNode!==t||tg.previousSibling!==b) t.insertBefore(tg,b.nextSibling);
-    mtjBtn(t,p,b,tg,s); }
+    mtjBtn(t,p,b,tg,s); ganPbjBtn(t,p,tg); }
+  /* [Grok-Bot] V5.71: Knopf "Rec: Pbj" fuer das Ganesha-Mantra (Kennung bppRec..., damit v485 die Pbj-Farbe Blau #1f4e86 setzt; bei aktivem HQ silber wie die anderen Rec-Tasten) */
+  var GAN_TIP={"de":"Aufnahme Prabhujis (kleine Datei, mono 56 kbit/s) – für offline.","en":"Recording Prabhujis (small file, mono 56 kbit/s) – for offline use."};
+  function ganPbjBtn(t,p,tg){ var m=document.getElementById("bppRecGanPbj571");
+    if(p.id!==GAN){ if(m) m.style.display="none"; return; }
+    if(!m){ m=document.createElement("button"); m.type="button"; m.id="bppRecGanPbj571"; m.className="bppRec"; m.textContent="Rec: Pbj";
+      m.addEventListener("click",function(e){ e.stopPropagation(); var q=cur(); if(!q||q.id!==GAN) return; var aG=document.getElementById("a"), srcG=String((aG&&(aG.currentSrc||aG.getAttribute("src")))||""); if(ganPbj()&&/ganesha-mantra-pbj\.mp3/.test(srcG)) return; /* V5.71: der Klick-Faenger oben setzt schon sel 0, daher Quelle pruefen */ setSel(GAN,0);
+        var was=false; try{ was=(typeof isPlaying==="function")&&isPlaying(); }catch(x){}
+        try{ putSong(GAN,{line:0,time:0}); }catch(x){} try{ play(PRAYERS.indexOf(q),true,was); }catch(x){} }); }
+    var on=ganPbj(); m.title=GAN_TIP[lg()]||GAN_TIP.en; m.setAttribute("aria-pressed",on?"true":"false"); m.style.display="";
+    var ref=(tg&&tg.parentNode===t)?tg:document.getElementById("bppSvd535");
+    if(ref&&ref.parentNode===t){ if(m.parentNode!==t||m.previousSibling!==ref) t.insertBefore(m,ref.nextSibling); } else if(m.parentNode!==t) t.appendChild(m); }
   /* V5.37: Gayatri (Guruji): die bisherige Aufnahme (hohe Frauenstimme) bekommt den Knopf "Rec: Mtj" wie die anderen Gebete; "Rec: HQ" daneben. Keine neue Aufnahme, keine Zeiten. */
-  var MTJ_ONLY={"guruji-gayatri":1,"gayatri":1,"final-prayers":1,"ganesha-mantra":1}; /* [Grok-Bot] V5.71: Ganesha-Mantra wie Gayatri: bisherige Aufnahme = Rec: Mtj */
+  var MTJ_ONLY={"guruji-gayatri":1,"gayatri":1,"final-prayers":1};
   var MTJ_TIP={"de":"Aufnahme Matajis","en":"Recording Matajis","fr":"Enregistrement Matajis","es":"Grabación Matajis","ru":"Запись Матаджис","hi":"माताजीस रिकॉर्डिंग","pt":"Gravação Matajis"};
   function mtjBtn(t,p,b,tg,s){ var m=document.getElementById("bppRecMtj537");
     if(!MTJ_ONLY[p.id]){ if(m) m.style.display="none"; return; }
