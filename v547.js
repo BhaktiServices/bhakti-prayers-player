@@ -26,10 +26,10 @@
   }
   function setStd(id){ /* gleiche Schluessel wie v535 setSel(id,0) */
     if(id==="govinda"){ ls("bpp-svd-govinda","0"); ls("bpp-prabhus-govinda","prabhus"); ls("bpp-spn-govinda","alt"); }
-    else if(id==="ganesha-mantra"){ ls("bpp-svd-ganesha-mantra","0"); ls("bpp-prabhus-ganesha-mantra","prabhus"); } /* [Grok-Bot] V5.71: Ganesha ohne Mtj, Standard-Aufnahme offline = Rec: Pbj */
+    else if(id==="ganesha-mantra"||id==="gayatri"){ ls("bpp-svd-"+id,"0"); ls("bpp-prabhus-"+id,"prabhus"); } /* V5.74: auch Gayatri ohne Mtj, offline = Rec: Pbj */ /* [Grok-Bot] V5.71: Ganesha ohne Mtj, Standard-Aufnahme offline = Rec: Pbj */
     else ls("bpp-svd-"+id,null);
   }
-  function restore(id,prev){ if(id==="govinda"){ ls("bpp-svd-govinda",prev.svd); ls("bpp-prabhus-govinda",prev.pb); ls("bpp-spn-govinda",prev.spn); } else if(id==="ganesha-mantra"){ ls("bpp-svd-ganesha-mantra",prev.svd); ls("bpp-prabhus-ganesha-mantra",prev.pb); } else ls("bpp-svd-"+id,prev.svd); }
+  function restore(id,prev){ if(id==="govinda"){ ls("bpp-svd-govinda",prev.svd); ls("bpp-prabhus-govinda",prev.pb); ls("bpp-spn-govinda",prev.spn); } else if(id==="ganesha-mantra"||id==="gayatri"){ ls("bpp-svd-"+id,prev.svd); ls("bpp-prabhus-"+id,prev.pb); } else ls("bpp-svd-"+id,prev.svd); }
   function check(){
     try{
       if(navigator.onLine!==false) return;
