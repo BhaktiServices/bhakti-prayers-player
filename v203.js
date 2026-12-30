@@ -10,7 +10,7 @@ window.BPP_SW="sw.js?v=203";
 (function(){
   if(window.bppV203) return; window.bppV203=1;
   var AUD="bpp-audio-v2"; /* [Grok-Bot] V3.40: alle MP3 neu bearbeitet -> neuer Audio-Cache, alte Kopien werden verworfen */
-  var FILES=[/* [Grok-Bot] V3.90 arati-cd13 entfernt */"ashtotram","bhajare","final-prayers-sunday2" /* [Grok-Bot] V3.91 gekuerzt, statt final-prayers-sunday (V3.89 statt closing-morning) */,"ganesha-mantra","gayatri","giridhari-arati","govinda","guru-stotram-abend3" /* [Grok.com] ohne Om, ersetzt guru-stotram-abend; [Grok-Bot] V2.20: abend3 wie order.js */,
+  var FILES=[/* [Grok-Bot] V3.90 arati-cd13 entfernt */"ashtotram","bhajare","final-prayers-sunday2" /* [Grok-Bot] V3.91 gekuerzt, statt final-prayers-sunday (V3.89 statt closing-morning) */,"ganesha-mantra-pbj" /* [Grok-Bot] V5.71: statt ganesha-mantra */,"gayatri","giridhari-arati","govinda","guru-stotram-abend3" /* [Grok.com] ohne Om, ersetzt guru-stotram-abend; [Grok-Bot] V2.20: abend3 wie order.js */,
     "guru-stotram","guruji-gayatri","hanuman","kavacham-b","kavacham","lakshmi-arati","mukunda","narasimha","durga-chalisa","panduranga-arati","saprem","narasimha-abend" /* [Grok-Bot] V3.33 */,"ramanuja","suprabhatam","vaishnava-mantra"]
     .map(function(n){ return "audio/"+n+".mp3"; });
   var base=location.href.replace(/[?#].*$/,"").replace(/[^\/]*$/,"");
@@ -21,7 +21,8 @@ window.BPP_SW="sw.js?v=203";
       if(u.origin!==location.origin || !/\/audio\/[^\/]+\.mp3$/i.test(u.pathname)) return;
       var k=u.origin+u.pathname; if(!seen[k]){ seen[k]=1; out.push(k); } }
     FILES.forEach(add);
-    try{ PRAYERS.forEach(function(P){ add(P.audio); (P.audioAlt||[]).forEach(add); }); }catch(e){}
+    var addP=function(p){ if(/(^|\/)audio\/svd-ganesha-1\.mp3$/i.test(String(p||"").split("?")[0])) return; add(p); }; /* [Grok-Bot] V5.71: Ganesha Rec: HQ nicht offline */
+    try{ PRAYERS.forEach(function(P){ addP(P.audio); (P.audioAlt||[]).forEach(addP); }); }catch(e){}
     return out;
   }
   /* Anzeige */
