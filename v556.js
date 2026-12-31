@@ -82,6 +82,7 @@
     }
     a.addEventListener("loadedmetadata", onMeta, {once:true}); a.addEventListener("error", onErr);
     tmo=setTimeout(function(){ finish(false); }, 12000);
+    try{ if(window.__bppAutoNext && (now()-window.__bppAutoNext)<15000) window.__bppAutoNext=now(); }catch(e){} /* [Grok-Bot] V5.75: MediaSession beim Auto-Next-Heilen auf playing halten */
     try{ a.pause(); }catch(e){}
     try{ a.preload="auto"; a.load(); }catch(e){ finish(false); return false; }
     return true;
@@ -97,16 +98,28 @@
       var ct=a.currentTime||0;
       if(Math.abs(ct-t0)>0.4 && a.readyState>=2) return; /* laeuft */
       if(a.error){ heal("verify-error:"+a.error.code, true); return; }
-      if(++n>=16){ if(!document.hidden) heal("verify-stall", true); return; }
+      if(++n>=16){
+        /* [Grok-Bot] V5.75: Bei automatischem Listen-Wechsel (autoNext) auch im Hintergrund einmal heilen */
+        var an=false; try{ an=!!(window.__bppAutoNext && (now()-window.__bppAutoNext)<15000); }catch(e){}
+        if(!document.hidden || (an && !verify._bgHealedSrc[src0])){
+          if(document.hidden) verify._bgHealedSrc[src0]=1;
+          heal(document.hidden?"verify-stall-bg":"verify-stall", true);
+        }
+        return;
+      }
       setTimeout(tick, 500);
     })();
   }
+  verify._bgHealedSrc={};
   function onReject(err, callAt, srcAtCall){
     try{
       var nm=err&&err.name;
       if(nm==="NotAllowedError") return;                 /* kein Nutzer-Tipp: Browser-Regel, nicht heilen */
       if(yt() || healing || srcAttr()!==srcAtCall || !a.paused) return;
-      if(pauseEvAt>=callAt-30 || emptiedAt>=callAt-30) return; /* absichtlich pausiert / Quelle gewechselt */
+      var an=false; try{ an=!!(window.__bppAutoNext && (now()-window.__bppAutoNext)<15000); }catch(e){}
+      /* [Grok-Bot] V5.75: a.src=... feuert direkt vor a.play() immer "emptied" - das ist KEIN Nutzer-Abbruch.
+         Nur echte Pause-Ereignisse ausserhalb von autoNext unterdruecken das Heilen. */
+      if(!an && pauseEvAt>=callAt-30) return;
       heal("reject:"+nm, true);
     }catch(e){}
   }

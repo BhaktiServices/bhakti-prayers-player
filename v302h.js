@@ -44,6 +44,7 @@ de:{
  '<li>Hat ein Gebet mehrere Aufnahmen, stehen neben dem Titel Tasten wie '+K("Rec: HQ")+', '+K("Rec: Mtj")+', '+K("Rec: Pbj")+' oder '+K("Rec: SPN")+'. Ein Tipp wechselt die Aufnahme.</li>'+
  '<li>'+K("Rec: HQ")+' ist die Aufnahme in hoher Qualität (gold = gewählt). HQ ist für das Hören online gedacht. Ist HQ offline nicht gespeichert, spielt der BPP die gespeicherte Aufnahme.</li>'+
  '<li>Mtj (rosa) und Pbj (blau) sind die kleineren Aufnahmen. Sie werden auch offline gespeichert.</li>'+
+ '<li>Deine zuletzt gewählte Stimme (HQ, Mtj oder Pbj) übernimmt der Player automatisch für die nächsten Gebete, wenn es diese Aufnahme dort gibt. Fehlt sie bei einem Gebet, spielt dessen Standardaufnahme weiter.</li>'+
  '</ul></section>'+
  '<section><h3>Wiederholen</h3>'+
  '<p>Die Taste neben '+K("▶|")+' zeigt den aktuellen Modus. Jeder Tipp schaltet weiter:</p>'+
@@ -126,6 +127,7 @@ en:{
  '<li>If a prayer has several recordings, buttons such as '+K("Rec: HQ")+', '+K("Rec: Mtj")+', '+K("Rec: Pbj")+' or '+K("Rec: SPN")+' appear next to the title. A tap switches the recording.</li>'+
  '<li>'+K("Rec: HQ")+' is the high-quality recording (gold = selected). HQ is meant for listening online. If HQ is not saved offline, the BPP plays the saved recording.</li>'+
  '<li>Mtj (pink) and Pbj (blue) are the smaller recordings. They are also saved for offline use.</li>'+
+ '<li>Your last chosen voice (HQ, Mtj or Pbj) is automatically carried over to the next prayers whenever that recording exists. If a prayer does not have it, its default recording plays instead.</li>'+
  '</ul></section>'+
  '<section><h3>Repeat</h3>'+
  '<p>The button next to '+K("▶|")+' shows the current mode. Each tap moves to the next one:</p>'+

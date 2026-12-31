@@ -308,6 +308,116 @@ window.BPP_BUILD="5.39"; window.BPP_SHOW="5.39";
       g.items.forEach(function(x,k){ if(x.i===null||x.i===undefined) return; var P=PRAYERS[+x.i]; if(!P||!DOT[P.id]) return;
         if(!/ \u25CF$/.test(x.t)) x.t=x.t+" \u25CF"; var o=se.options[k+1]; if(!o) return;
         if(!o.hasAttribute("data-svd")) o.setAttribute("data-svd","1"); if(!/ \u25CF$/.test(o.textContent)) o.textContent=o.textContent+" \u25CF"; }); }); }
-  hook(); wrapS(); setInterval(function(){ hook(); wrapS(); place(); addExtras(); dots(); },300);
-  window.addEventListener("load",function(){ hook(); place(); });
+  /* [Grok-Bot] V5.75: Globale Stimmen-Vorliebe (HQ / Mtj / Pbj) ueber Gebets- und Listen-Wechsel hinweg.
+     Merkt sich die zuletzt aktiv gewaehlte Rec-Taste in localStorage "bpp-voice-pref" und wendet sie beim Wechsel
+     auf das naechste Gebet an, SOFERN dieses Gebet diese Aufnahme hat; fehlt sie, spielt die Standardaufnahme weiter (kein Stopp). */
+  var KPREF="bpp-voice-pref";
+  var HAS_MTJ_PBJ={"guru-stotram":1,"suprabhatam":1,"kavacham":1,"hanuman":1};
+  function getPref(){ try{ var v=localStorage.getItem(KPREF); return (v==="mtj"||v==="pbj"||v==="hq")?v:null; }catch(e){ return null; } }
+  function setPref(v){ try{ if(v==="mtj"||v==="pbj"||v==="hq") localStorage.setItem(KPREF,v); else localStorage.removeItem(KPREF); }catch(e){} }
+  function lsSet(k,v){ try{ if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} }
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function recKey(id){ return id==="guru-stotram"?"bpp-gs-rec":"bpp-prabhus-"+id; }
+  function applyVoicePref(id){
+    try{
+      var pref=getPref(); if(!pref || !id) return;
+      if(pref==="mtj"){
+        if(HAS_MTJ_PBJ[id]){
+          if(CF[id]) setSel(id, 0);
+          lsSet(recKey(id), id==="guru-stotram"?"frau":"alt");
+        } else if(MTJ_ONLY[id]){
+          setSel(id, 0);
+        } else if(id==="govinda"){
+          setPbj2(false); setLq(true);
+          try{ localStorage.setItem(K("govinda"),"1"); }catch(x){}
+        } else if(id==="narasimha"){
+          setSel(id, 0);
+        }
+        /* Gebete ohne Mtj (z. B. ashtotram, ganesha-mantra, gayatri, ramanuja): Standard lassen, nicht stoppen */
+      } else if(pref==="pbj"){
+        if(HAS_MTJ_PBJ[id]){
+          if(CF[id]) setSel(id, 0);
+          lsSet(recKey(id), "prabhus");
+        } else if(PBJ_ALT[id]){
+          setSel(id, 0);
+        } else if(id==="govinda"){
+          setLq(false); setSel("govinda", 0);
+          lsSet("bpp-prabhus-govinda", "prabhus");
+          lsSet("bpp-spn-govinda", "alt");
+        } else if(CF[id] && !NO_MTJ[id]){
+          /* kein Pbj vorhanden (z. B. guruji-gayatri, final-prayers, narasimha, vishnu-arati, vishnu-sahasranama): Standardaufnahme */
+          setSel(id, 0);
+        }
+      } else if(pref==="hq"){
+        if(CF[id] && navigator.onLine!==false){
+          if(id==="govinda"){ setLq(false); setPbj2(false); }
+          if(SAME[id]) lsSet("bpp-prabhus-"+id, "prabhus");
+          if(!sel(id)) setSel(id, 1);
+        }
+      }
+    }catch(e){}
+  }
+  /* Reine Vorschau der Audio-URL fuer v183 warm() ohne localStorage zu aendern */
+  window.bppPrefAudio575=function(P){
+    try{
+      if(!P || !P.id) return P && P.audio;
+      var id=P.id, pref=getPref();
+      if(!pref) return P.audio;
+      if(pref==="hq" && CF[id] && navigator.onLine!==false) return CF[id][0];
+      if(pref==="pbj"){
+        if(PBJ_ALT[id]) return PBJ_ALT[id];
+        if(id==="govinda") return pbj2Sel()?PBJ2_G:"audio/govinda-prabhus2.mp3";
+      }
+      if(pref==="mtj" && id==="govinda") return LQ_G;
+      return P.audio;
+    }catch(e){ return P && P.audio; }
+  };
+  /* Aktive Nutzer-Wahl ueber Rec-Tasten merken */
+  document.addEventListener("click",function(e){
+    try{
+      var el=e.target&&e.target.closest?e.target.closest("#bppSvd535,#bppRecMtj537,#bppRecLq566,#bppRecGanPbj571,#bppRecGayPbj574,#bppRec387,#bppRec408,#bppRec415,#bppRec453"):null;
+      if(!el) return;
+      var p=cur(); if(!p||!p.id) return;
+      var id=p.id, bid=el.id;
+      setTimeout(function(){
+        try{
+          if(bid==="bppRecMtj537"){ setPref("mtj"); return; }
+          if(bid==="bppRecLq566"){ setPref(lqSel()?"mtj":"hq"); return; }
+          if(bid==="bppRecGanPbj571" || bid==="bppRecGayPbj574"){ setPref("pbj"); return; }
+          if(bid==="bppSvd535"){
+            if(CF[id] && sel(id)>0){ setPref("hq"); return; }
+            if(NO_MTJ[id] || lsGet(recKey(id))==="prabhus") setPref("pbj");
+            else setPref("mtj");
+            return;
+          }
+          if(id==="govinda" && bid==="bppRec408"){ setPref("pbj"); return; }
+          if(lsGet(recKey(id))==="prabhus") setPref("pbj"); else setPref("mtj");
+        }catch(x){}
+      }, 0);
+    }catch(x){}
+  }, true);
+  /* Beim Wechsel auf ein anderes Gebet die globale Stimmen-Vorliebe anwenden (nicht beim Klick auf eine Rec-Taste desselben Gebets) */
+  var initUrlRec=false;
+  try{ var q0=new URLSearchParams(location.search); initUrlRec=!!(q0.get("rec")&&q0.get("p")); }catch(e){}
+  function wrapPlayVoice(){
+    var f=window.play;
+    if(typeof f!=="function" || f.__v575voice) return;
+    var w=function(idx){
+      try{
+        var curIdx=(typeof i==="number")?i:-1;
+        var P=(typeof PRAYERS!=="undefined"&&PRAYERS[idx])?PRAYERS[idx]:null;
+        if(P && P.id && idx!==curIdx){
+          if(initUrlRec){ initUrlRec=false; }
+          else { applyVoicePref(P.id); }
+        }
+      }catch(e){}
+      return f.apply(this, arguments);
+    };
+    if(typeof bppWrapMarkers489==="function") bppWrapMarkers489(w,f);
+    w.__v575voice=1;
+    window.play=w;
+  }
+  window.bppVoicePref575={ get:getPref, set:setPref, apply:applyVoicePref };
+  hook(); wrapS(); wrapPlayVoice(); setInterval(function(){ hook(); wrapS(); wrapPlayVoice(); place(); addExtras(); dots(); },300);
+  window.addEventListener("load",function(){ hook(); wrapPlayVoice(); place(); });
 })();

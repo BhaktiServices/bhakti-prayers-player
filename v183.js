@@ -398,9 +398,12 @@ window.BPP_BUILD="1.83";
         if(busy || rep!==2 || navigator.onLine===false || !("caches" in window)) return;
         var c=navigator.connection; if(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType||""))) return;
         var au=document.getElementById("a"); if(!au || au.paused || au.ended || !isFinite(au.duration) || au.duration<=0) return;
-        if(!(au.currentTime>=au.duration*0.7 || au.duration-au.currentTime<=20)) return;
+        /* [Grok-Bot] V5.75: Naechstes Stueck im Listen-Modus schon ab Start/50% vorwaermen (bevor Bildschirm aus / timeupdate gedrosselt)
+           und bei Netz-Fehler done[k] wieder freigeben, damit ein neuer Versuch moeglich bleibt. */
         var nb=neighbor(1,true); if(!nb || nb.idx===i) return;
-        var P=PRAYERS[nb.idx], u=P&&P.audio, k=u&&key(u); if(!k || done[k]) return;
+        var P=PRAYERS[nb.idx];
+        var u=(P && typeof window.bppPrefAudio575==="function") ? (window.bppPrefAudio575(P) || P.audio) : (P && P.audio);
+        var k=u&&key(u); if(!k || done[k]) return;
         done[k]=1; busy=true;
         caches.open(AUD).then(function(ca){ return ca.match(k).then(function(hit){
           if(hit) return;
@@ -415,12 +418,12 @@ window.BPP_BUILD="1.83";
             if(!r.ok || r.status!==200 || !n || n>MAXB){ try{ if(r.body&&r.body.cancel) r.body.cancel(); }catch(e){} return; }
             return r.blob().then(function(b){ if(b.size>MAXB) return; return ca.put(k, new Response(b,{status:200,headers:{"Content-Type":r.headers.get("Content-Type")||"audio/mpeg","Content-Length":String(b.size),"Accept-Ranges":"bytes"}})); });
           }); });
-        }); }).catch(function(){}) .then(function(){ busy=false; });
+        }); }).catch(function(){ delete done[k]; }).then(function(){ busy=false; });
       }catch(e){ busy=false; }
     }
     document.addEventListener("DOMContentLoaded", function(){ var au=document.getElementById("a"); if(!au) return;
       au.addEventListener("timeupdate", warm);
-      au.addEventListener("playing", function(){ try{ if(window.__bppAutoNext) window.__bppAutoNext=0; }catch(e){} });
+      au.addEventListener("playing", function(){ try{ if(window.__bppAutoNext) window.__bppAutoNext=0; }catch(e){} setTimeout(warm, 800); });
     });
   })();
 })();
