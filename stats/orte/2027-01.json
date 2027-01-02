@@ -2,6 +2,13 @@
  "monat": "2027-01",
  "orte": [
   {
+   "c": "Puerto Vallarta",
+   "o": "MX",
+   "d": "7f90d7c337a2",
+   "first": 1798858860313,
+   "last": 1798863827148
+  },
+  {
    "c": "Ludwigshafen am Rhein",
    "o": "DE",
    "d": "dbd700f5edd2",
